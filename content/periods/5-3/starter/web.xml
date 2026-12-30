@@ -1,0 +1,16 @@
+<web-app>
+
+  <servlet>
+    <servlet-name>welcome</servlet-name>
+    <servlet-class>WelcomeServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>welcome</servlet-name>
+    <url-pattern>/welcome</url-pattern>
+  </servlet-mapping>
+
+  <!-- 1. Add a servlet with the name "events" and the class EventsServlet. -->
+
+  <!-- 2. Add a servlet-mapping from the name "events" to the address /events. -->
+
+</web-app>

@@ -1,0 +1,89 @@
+{
+  "id": "2-7",
+  "unit": 2,
+  "order": 7,
+  "title": "The last seat sold twice",
+  "short": "Last seat twice",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Synchronization"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "bugHunt": true,
+  "brief": "Counter A and Counter B both sold seat 50. Two students are now arguing at the gate. Please make sure one seat is sold only once.",
+  "lesson": {
+    "paragraphs": [
+      "Both threads run the same steps: **check** if a seat is free, then **sell** it. If thread B checks after A has checked but before A has sold, both see one free seat. Both sell it. This is a **race condition**. It depends on timing, so it may appear only on a busy day.",
+      "`synchronized` makes the steps one unit. Every object has a **lock**. A thread that enters a synchronized method takes the lock of that object. Any other thread that wants a synchronized method of the **same object** must wait until the lock is free.",
+      "You can also protect only some lines: `synchronized (this) { ... }`.",
+      "Lock only what you must. Too much locking makes threads wait and removes the benefit of having many."
+    ],
+    "example": "class Money {\n    private int total = 0;\n    synchronized void add(int n) { total += n; }\n    int get() { return total; }\n}\n// in main:\nfinal Money m = new Money();\nRunnable r = () -> { for (int i = 0; i < 5000; i++) m.add(1); };\nThread a = new Thread(r), b = new Thread(r);\na.start(); b.start(); a.join(); b.join();\nSystem.out.println(m.get());",
+    "exampleOutput": "10000",
+    "diagram": "race"
+  },
+  "predict": {
+    "code": "class Seats {\n    int left = 1;\n    void book() {\n        if (left > 0) {\n            try { Thread.sleep(100); } catch (InterruptedException e) { }\n            left--;\n        }\n    }\n}\n// in main:\nfinal Seats s = new Seats();\nThread a = new Thread(() -> s.book()), b = new Thread(() -> s.book());\na.start(); b.start(); a.join(); b.join();\nSystem.out.println(s.left);",
+    "options": [
+      {
+        "text": "-1",
+        "correct": true,
+        "why": "Both threads pass the check while the other one sleeps. Then both subtract 1."
+      },
+      {
+        "text": "0",
+        "why": "That is the result you want. It needs synchronized."
+      },
+      {
+        "text": "1",
+        "why": "At least one thread always books the seat."
+      }
+    ],
+    "prints": "-1"
+  },
+  "files": [
+    {
+      "name": "SeatCounter.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    },
+    {
+      "name": "Clerk.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "once",
+      "label": "Exactly one booking succeeds, 10 times",
+      "failHelp": "While one thread sleeps, the other can still enter book()."
+    },
+    {
+      "id": "zero",
+      "label": "Seats never go below 0",
+      "failHelp": "The check and the subtraction must happen as one step."
+    },
+    {
+      "id": "full",
+      "label": "The other student sees \"house full\"",
+      "failHelp": "The second thread must check only after the first has finished."
+    }
+  ],
+  "hints": [
+    "What can the second thread do while the first is sleeping?",
+    "The check and the sale must happen as one step.",
+    "Add one keyword before boolean book:\nsynchronized boolean book(String who) throws InterruptedException {"
+  ],
+  "exam": {
+    "definition": "**Synchronization** allows only one thread at a time to run a block or method that uses shared data, by using the lock of an object.",
+    "question": "Explain synchronization in Java with an example.",
+    "answer": "When several threads change the same data, the result can be wrong, because their steps mix. This is a race condition. Synchronization prevents it. Each object has a lock, also called a monitor. A thread must get the lock before it enters a synchronized method or block. Other threads that need the same lock wait until it is released. Example: `class Counter { int seats = 1; synchronized void book(String n) { if (seats > 0) { seats--; System.out.println(n + \" booked\"); } else System.out.println(\"House full\"); } }`. If two threads call book() on one object, only one books the seat, and the other prints House full. A block `synchronized (this) { }` protects only a few lines and reduces waiting. A static synchronized method uses the lock of the class."
+  }
+}

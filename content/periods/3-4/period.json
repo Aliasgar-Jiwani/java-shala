@@ -1,0 +1,87 @@
+{
+  "id": "3-4",
+  "unit": 3,
+  "order": 4,
+  "title": "Who is on the network?",
+  "short": "Network names",
+  "minutes": 14,
+  "syllabusTopics": [
+    "Networking classes and interfaces",
+    "InetAddress class"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "helper",
+  "helperNote": "Your browser cannot look up real internet names from Java. Here we give the addresses ourselves. On your PC, InetAddress.getByName(\"www.google.com\") asks the real DNS.",
+  "brief": "Our counters are computers with names and numbers. Make a list that shows the name, the address, and whether it is this same computer or one in our hall.",
+  "lesson": {
+    "paragraphs": [
+      "Every computer on a network has an **IP address**, such as 10.0.0.5. People prefer names, such as fest.college. The **DNS** finds the address for a name.",
+      "In Java, the class **InetAddress** holds both. It has no public constructor. You use static methods: `getByName(\"host\")`, `getAllByName(\"host\")`, `getLocalHost()`, and `getByAddress(name, bytes)` when you already know the number. An unknown name gives an `UnknownHostException`.",
+      "`getHostName()` returns the name, and `getHostAddress()` the number as text. `isLoopbackAddress()` is true for 127.0.0.1, which always means **this computer**.",
+      "An address finds the computer. A **port**, from 0 to 65535, finds the program on it. Other classes in `java.net` are Socket, ServerSocket, DatagramSocket, URL and URLConnection."
+    ],
+    "example": "byte[] number = {10, 0, 0, 5};\nInetAddress hall = InetAddress.getByAddress(\"fest.college\", number);\nSystem.out.println(hall.getHostName());\nSystem.out.println(hall.getHostAddress());\nSystem.out.println(hall.isLoopbackAddress());\nSystem.out.println(InetAddress.getByName(\"127.0.0.1\").isLoopbackAddress());",
+    "exampleOutput": "fest.college\n10.0.0.5\nfalse\ntrue",
+    "diagram": "flow: fest.college | DNS | 10.0.0.5 | port 5000 | Booking program"
+  },
+  "predict": {
+    "code": "InetAddress a = InetAddress.getByAddress(\"gate\", new byte[] {(byte) 192, (byte) 168, 1, 9});\nSystem.out.println(a);",
+    "options": [
+      {
+        "text": "gate/192.168.1.9",
+        "correct": true,
+        "why": "toString() gives the name, a slash and the address."
+      },
+      {
+        "text": "192.168.1.9",
+        "why": "That is getHostAddress(). Printing the object shows the name too."
+      },
+      {
+        "text": "gate/-64.-88.1.9",
+        "why": "A byte goes from -128 to 127, but InetAddress shows each part as 0 to 255."
+      }
+    ],
+    "prints": "gate/192.168.1.9"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "format",
+      "label": "Shows the name and the address",
+      "failHelp": "Use getHostName() and getHostAddress()."
+    },
+    {
+      "id": "local",
+      "label": "Knows this computer",
+      "failHelp": "isLoopbackAddress() is true for 127.0.0.1."
+    },
+    {
+      "id": "hall",
+      "label": "Knows computers in the college network",
+      "failHelp": "isSiteLocalAddress() is true for 10.x.x.x and 192.168.x.x."
+    },
+    {
+      "id": "net",
+      "label": "All other addresses are \"internet\"",
+      "failHelp": "Keep the first value of place if both tests are false."
+    }
+  ],
+  "hints": [
+    "InetAddress has a method for each question.",
+    "Use isLoopbackAddress() and isSiteLocalAddress() in an if ... else if.",
+    "if (a.isLoopbackAddress()) { place = \"this computer\"; }\nelse if (a.isSiteLocalAddress()) { place = \"college network\"; }\nreturn a.getHostName() + \" (\" + a.getHostAddress() + \"): \" + place;"
+  ],
+  "exam": {
+    "definition": "**InetAddress** is the class that represents an IP address and its host name.",
+    "question": "Explain the InetAddress class and its methods. Name five networking classes in java.net.",
+    "answer": "InetAddress, in java.net, represents an IP address together with a host name. It has no public constructor. Objects come from static methods: getLocalHost() returns this computer, getByName(String host) returns the address for a name, getAllByName(String host) returns all addresses, and getByAddress(byte[]) uses a known number. They can throw UnknownHostException. Instance methods: getHostName(), getHostAddress(), isLoopbackAddress() and isReachable(int timeout). Example: `InetAddress a = InetAddress.getByName(\"localhost\"); System.out.println(a.getHostAddress());` prints 127.0.0.1. Five networking classes are Socket, ServerSocket, DatagramSocket, DatagramPacket and URL."
+  }
+}

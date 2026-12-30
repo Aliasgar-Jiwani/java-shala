@@ -1,0 +1,456 @@
+{
+  "unit": 1,
+  "notes": [
+    {
+      "title": "How Java runs",
+      "points": [
+        "`javac` changes Main.java into **bytecode** in Main.class. The **JVM** runs the bytecode.",
+        "**JDK** = JRE + compiler and tools. **JRE** = JVM + libraries.",
+        "Features: simple, object oriented, platform independent, secure, robust, multithreaded, distributed.",
+        "Start: `public static void main(String[] args)`."
+      ]
+    },
+    {
+      "title": "Data and control",
+      "points": [
+        "Primitive types: byte 1, short 2, int 4, long 8, float 4, double 8, char 2 bytes, boolean.",
+        "`int / int` gives an int. `(int) 3.9` is 3.",
+        "if, switch, for, while, do-while, break, continue, return.",
+        "Array: fixed size, starts at 0, `a.length`. **Vector**: grows, stores objects, synchronized."
+      ]
+    },
+    {
+      "title": "Classes and objects",
+      "points": [
+        "**Class** = plan, **object** = thing made with `new`.",
+        "**Constructor**: class name, no return type, runs once. `this` = current object.",
+        "`static` belongs to the class. All objects share it.",
+        "Garbage collection frees objects without a reference. `System.gc()` only asks. `finalize()` is deprecated."
+      ]
+    },
+    {
+      "title": "Text",
+      "points": [
+        "**String** cannot change. **StringBuffer** can change and is synchronized. StringBuilder is not synchronized.",
+        "`equals()` compares text. `==` compares references."
+      ]
+    },
+    {
+      "title": "Inheritance",
+      "points": [
+        "`extends`: one superclass only. `super(...)` calls the superclass constructor and must be the first line.",
+        "**Overloading**: same name, other parameters, chosen by the compiler. **Overriding**: same name and parameters in a subclass, chosen at run time.",
+        "**Dynamic method dispatch**: Java runs the version of the real object.",
+        "`final` variable: no change. `final` method: no overriding. `final` class: no subclass.",
+        "**Abstract class**: no `new`, may have abstract methods and normal ones."
+      ]
+    },
+    {
+      "title": "Interfaces and packages",
+      "points": [
+        "`implements`: many interfaces are allowed. Fields are public static final.",
+        "`package fest.pay;` is the first statement. `import` uses it. The **classpath** says where the classes are."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "marks": 2,
+      "question": "What is bytecode?",
+      "answer": "Bytecode is the platform-independent code that javac creates in a .class file. The JVM runs it on any system.",
+      "checklist": [
+        "made by the compiler",
+        "run by the JVM"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the use of the this keyword?",
+      "answer": "this refers to the current object. It separates a field from a parameter with the same name (`this.name = name`) and can call another constructor of the class with this(...).",
+      "checklist": [
+        "current object",
+        "one use"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "Why is a String called immutable?",
+      "answer": "The text of a String object cannot change after it is created. Methods such as toUpperCase() return a new String object.",
+      "checklist": [
+        "cannot change",
+        "methods return a new object"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "Differentiate between method overloading and overriding.",
+      "answer": "Overloading: methods in one class with the same name and different parameters, chosen at compile time. Overriding: a subclass method with the same name and parameters as the superclass, chosen at run time.",
+      "checklist": [
+        "meaning of overloading",
+        "meaning of overriding"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What are the uses of the final keyword?",
+      "answer": "A final variable cannot change its value, a final method cannot be overridden, and a final class cannot be extended.",
+      "checklist": [
+        "variable",
+        "method and class"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a package? Give one advantage.",
+      "answer": "A package is a named group of related classes and interfaces, such as java.util. It prevents name clashes and controls access.",
+      "checklist": [
+        "meaning",
+        "one advantage"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "1-4",
+      "question": "What is a constructor? Explain the this keyword and garbage collection with an example.",
+      "answer": "A constructor has the same name as its class and no return type. It runs automatically with new. The keyword this refers to the current object. It separates a field from a parameter with the same name: `Ticket(String name) { this.name = name; }`. Garbage collection frees the memory of objects that no reference can reach. After `Ticket t = new Ticket(\"Asha\"); t = null;` the object can be collected. System.gc() requests collection but does not force it. finalize() was called by the collector before removal. It is deprecated, because the time of the call is not guaranteed.",
+      "checklist": [
+        "definition of a constructor",
+        "example with this",
+        "garbage collection",
+        "finalize() and System.gc()"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "1-5",
+      "question": "Differentiate between String and StringBuffer. Give an example of each.",
+      "answer": "String objects are immutable. Every change makes a new object, so many changes waste memory. StringBuffer objects are mutable. append(), insert(), reverse() and delete() change the same object, so repeated changes are faster. StringBuffer is synchronized and safe for threads. String overrides equals() to compare text, but StringBuffer does not. Example: `String s = \"Fest\"; s.concat(\"2026\");` leaves s as Fest. `StringBuffer b = new StringBuffer(\"Fest\"); b.append(\"2026\");` changes b to Fest2026.",
+      "checklist": [
+        "immutable and mutable",
+        "speed and memory",
+        "thread safety",
+        "an example of each"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "1-6",
+      "question": "Explain inheritance in Java. How does a subclass call the superclass constructor and pass parameters to it?",
+      "answer": "Inheritance creates a new class from an existing one with extends. The subclass reuses the members of the superclass and can add or change some. A subclass constructor calls the superclass constructor with super(arguments), which must be the first statement. If it is missing, the compiler adds super(). Example: `class Ticket { double price; Ticket(double p) { price = p; } } class VIPTicket extends Ticket { VIPTicket(double p) { super(p + 200); } }`. Here new VIPTicket(150) sets price to 350. super.method() calls the superclass version of an overridden method. Java supports single, multilevel and hierarchical inheritance with classes, and multiple inheritance only with interfaces.",
+      "checklist": [
+        "meaning and syntax of inheritance",
+        "use of super()",
+        "passing parameters",
+        "correct example"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "1-8",
+      "question": "What is an interface? Differentiate between an interface and an abstract class. How do you create and use a package?",
+      "answer": "An interface lists methods that a class promises to write. A class uses implements and can implement many interfaces. An abstract class is extended with extends, only one is allowed, and it can have constructors and normal fields. Fields of an interface are public static final. To create a package, write `package fest.pay;` as the first statement and keep the file in the folder fest/pay. Compile with `javac -d . Payment.java`. In another file write `import fest.pay.Payment;`. The classpath, set with -cp or the CLASSPATH variable, tells Java where to find the packages and jar files.",
+      "checklist": [
+        "meaning of an interface",
+        "two differences from an abstract class",
+        "steps for a package",
+        "role of the classpath"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain the features of Java. Describe the working of the JVM and how a program is compiled and run.",
+      "answer": "**Features.** Java is simple, because it has no pointers and cleans memory by itself. It is object oriented: programs are made of classes and objects. It is platform independent, because the compiler creates bytecode that runs on any JVM. It is secure: the JVM verifies bytecode before running it. It is robust, with strong type checking and exception handling. It is multithreaded, so a program can do many jobs at once. It is distributed, with libraries for networks such as sockets and RMI. It performs well through the JIT compiler.\n\n**Compile and run.** The source is saved in Main.java. `javac Main.java` checks the program and creates Main.class with bytecode. `java Main` starts the JVM.\n\n**Working of the JVM.** The **class loader** loads the .class files. The **bytecode verifier** checks that the code is valid and safe. The **runtime data areas** hold the program: the method area for class data, the heap for objects, a stack for each thread, and the program counter. The **execution engine** runs the code. Its interpreter runs bytecode line by line, and the JIT compiler changes busy parts to machine code. The garbage collector frees unused objects.\n\n**Diagram:** Main.java → javac → Main.class → class loader → verifier → execution engine → output.\n\nSince the same .class file runs on each system with a JVM, Java follows the rule \"write once, run anywhere\".",
+      "checklist": [
+        "any five features, explained (4)",
+        "javac, java and .class (2)",
+        "parts of the JVM (3)",
+        "diagram (1)"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "What is inheritance? Explain its types, the use of super, method overriding and dynamic method dispatch with a program.",
+      "answer": "**Inheritance** creates a new class from an existing one with `extends`. The subclass gets the fields and methods of the superclass. It gives reuse of code and is the base for run-time polymorphism.\n\n**Types.** Single: B extends A. Multilevel: C extends B, and B extends A. Hierarchical: B and C both extend A. Multiple inheritance with classes is not allowed, because two superclasses could have the same method. It is possible with interfaces.\n\n**super.** `super(args)` calls the superclass constructor and must be the first statement. `super.method()` calls the superclass version of an overridden method.\n\n**Overriding.** A subclass writes a method again with the same name and parameters. `@Override` asks the compiler to check it.\n\n**Dynamic method dispatch.** When an overridden method is called through a superclass reference, the JVM looks at the real object and picks the method at run time.\n\n**Program:** `class Ticket { double base; Ticket(double b) { base = b; } double price() { return base; } }`\n`class VIP extends Ticket { VIP(double b) { super(b); } @Override double price() { return super.price() + 200; } }`\n`class Test { public static void main(String[] a) { Ticket t = new Ticket(150); System.out.println(t.price()); t = new VIP(150); System.out.println(t.price()); } }`\n\n**Output:** 150.0 and 350.0. The variable t has the type Ticket both times, but the second call runs the VIP version.",
+      "checklist": [
+        "definition and use (2)",
+        "three types (2)",
+        "both uses of super (2)",
+        "overriding and dispatch (2)",
+        "program and output (2)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which tool changes a .java file into a .class file?",
+      "options": [
+        "javac",
+        "java",
+        "jar"
+      ],
+      "answer": 0,
+      "why": "javac is the compiler. java starts the JVM and runs the class."
+    },
+    {
+      "question": "What does the JVM run?",
+      "options": [
+        "Java source code",
+        "Bytecode",
+        "Only machine code from the compiler"
+      ],
+      "answer": 1,
+      "why": "The compiler creates bytecode, and the JVM runs it."
+    },
+    {
+      "question": "Which heading of the main method is right?",
+      "options": [
+        "public void main(String args)",
+        "static int main(String[] args)",
+        "public static void main(String[] args)"
+      ],
+      "answer": 2,
+      "why": "The JVM needs a public, static method without a return value and with a String array."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "System.out.println(7 / 2 + 7 % 2);",
+      "options": [
+        "4",
+        "4.5",
+        "3"
+      ],
+      "answer": 0,
+      "why": "7 / 2 is 3, 7 % 2 is 1, and 3 + 1 is 4."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "System.out.println(\"Seat \" + 1 + 2);",
+      "options": [
+        "Seat 3",
+        "Seat 12",
+        "3 Seat"
+      ],
+      "answer": 1,
+      "why": "From left to right, text + 1 is text, and then 2 is joined to it."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "int x = 5;\nSystem.out.println(x++ + \" \" + ++x);",
+      "options": [
+        "6 7",
+        "5 6",
+        "5 7"
+      ],
+      "answer": 2,
+      "why": "x++ gives 5 and then makes x 6. ++x makes it 7 and gives 7."
+    },
+    {
+      "question": "How many bytes does an int have in Java?",
+      "options": [
+        "4",
+        "2",
+        "It depends on the computer"
+      ],
+      "answer": 0,
+      "why": "Java fixes the size of each primitive type for all systems."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "int[] a = {4, 8, 15};\nSystem.out.println(a[a.length - 1]);",
+      "options": [
+        "8",
+        "15",
+        "3"
+      ],
+      "answer": 1,
+      "why": "The last position is length - 1, which is 2 here."
+    },
+    {
+      "question": "What does a Vector have that an array does not?",
+      "options": [
+        "It can store int values without objects",
+        "It is always faster",
+        "It grows when you add elements"
+      ],
+      "answer": 2,
+      "why": "An array has a fixed size. A Vector stores objects and grows by itself."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "String s = \"Fest\";\ns.concat(\" 2026\");\nSystem.out.println(s);",
+      "options": [
+        "Fest",
+        "Fest 2026",
+        "2026"
+      ],
+      "answer": 0,
+      "why": "concat() returns a new String. The result was not stored."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "StringBuffer b = new StringBuffer(\"abc\");\nb.reverse().append(\"!\");\nSystem.out.println(b);",
+      "options": [
+        "abc!",
+        "cba!",
+        "!cba"
+      ],
+      "answer": 1,
+      "why": "A StringBuffer changes itself. First reverse, then append."
+    },
+    {
+      "question": "Which statement about constructors is true?",
+      "options": [
+        "A constructor must be static",
+        "A class can have only one constructor",
+        "A constructor has no return type"
+      ],
+      "answer": 2,
+      "why": "Constructors have the class name and no return type, and they can be overloaded."
+    },
+    {
+      "question": "If you write no constructor, what happens?",
+      "options": [
+        "Java adds a default constructor without parameters",
+        "The class does not compile",
+        "Objects cannot be created"
+      ],
+      "answer": 0,
+      "why": "The default constructor is added only when you write no constructor at all."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "class Box { static int n = 0; Box() { n++; } }\n// in main:\nnew Box(); new Box(); new Box();\nSystem.out.println(Box.n);",
+      "options": [
+        "0",
+        "3",
+        "1"
+      ],
+      "answer": 1,
+      "why": "n is static, so all three objects share it."
+    },
+    {
+      "question": "What does System.gc() do?",
+      "options": [
+        "It deletes all objects at once",
+        "It closes the program",
+        "It asks the JVM to run the garbage collector"
+      ],
+      "answer": 2,
+      "why": "It is only a request. The JVM decides."
+    },
+    {
+      "question": "Where must super(...) stand in a constructor?",
+      "options": [
+        "In the first line",
+        "In the last line",
+        "Anywhere"
+      ],
+      "answer": 0,
+      "why": "The superclass part must be built first."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "class A { void hi() { System.out.println(\"A\"); } }\nclass B extends A { void hi() { System.out.println(\"B\"); } }\n// in main:\nA x = new B();\nx.hi();",
+      "options": [
+        "A",
+        "B",
+        "It does not compile"
+      ],
+      "answer": 1,
+      "why": "Dynamic method dispatch uses the real object, which is a B."
+    },
+    {
+      "question": "Which class cannot be extended?",
+      "options": [
+        "An abstract class",
+        "A class in a package",
+        "A final class"
+      ],
+      "answer": 2,
+      "why": "final stops inheritance. An abstract class must be extended to be useful."
+    },
+    {
+      "question": "What is true for an abstract class?",
+      "options": [
+        "You cannot create an object of it with new",
+        "It cannot have a constructor",
+        "All its methods must be abstract"
+      ],
+      "answer": 0,
+      "why": "It may have constructors and normal methods, but no objects of its own."
+    },
+    {
+      "question": "How many interfaces can one class implement?",
+      "options": [
+        "Only one",
+        "As many as it needs",
+        "At most two"
+      ],
+      "answer": 1,
+      "why": "extends allows one class, but implements allows many interfaces."
+    },
+    {
+      "question": "A field in an interface is always",
+      "options": [
+        "private",
+        "different for each object",
+        "public, static and final"
+      ],
+      "answer": 2,
+      "why": "So it is a constant that belongs to the interface."
+    },
+    {
+      "question": "Which line must come first in a source file?",
+      "options": [
+        "package fest.pay;",
+        "import java.util.*;",
+        "public class Main"
+      ],
+      "answer": 0,
+      "why": "The package statement comes before the imports and the classes."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "String a = \"hi\", b = \"HI\";\nSystem.out.println(a.equals(b) + \" \" + a.equalsIgnoreCase(b));",
+      "options": [
+        "true true",
+        "false true",
+        "false false"
+      ],
+      "answer": 1,
+      "why": "equals() looks at capital letters. equalsIgnoreCase() does not."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "for (int i = 0; i < 5; i++) {\n    if (i == 3) break;\n    System.out.print(i);\n}",
+      "options": [
+        "0123",
+        "0124",
+        "012"
+      ],
+      "answer": 2,
+      "why": "break leaves the loop when i is 3, before the print."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "final int x = 10;\nx = 20;\nSystem.out.println(x);",
+      "options": [
+        "It does not compile",
+        "20",
+        "10"
+      ],
+      "answer": 0,
+      "why": "A final variable can be given a value only once."
+    },
+    {
+      "question": "What does the classpath tell Java?",
+      "options": [
+        "Which class has the main method",
+        "Where to look for classes and jar files",
+        "Where to save the output"
+      ],
+      "answer": 1,
+      "why": "Set it with -cp or the CLASSPATH variable."
+    }
+  ]
+}

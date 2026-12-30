@@ -1,0 +1,96 @@
+{
+  "id": "1-6",
+  "unit": 1,
+  "order": 6,
+  "title": "VIP tickets",
+  "short": "VIP tickets",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Inheritance",
+    "super keyword",
+    "Calling superclass constructor",
+    "Passing parameters to superclass constructor"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "VIP guests get a seat in the lounge and pay Rs 200 more. A VIP ticket is still a ticket, so please do not write the name and price code again.",
+  "lesson": {
+    "paragraphs": [
+      "**Inheritance** lets a class take over the fields and methods of another class: `class VIPTicket extends Ticket`. Ticket is the **superclass**, and VIPTicket is the **subclass**. Say it aloud: \"A VIP ticket **is a** ticket.\" If that sounds right, inheritance fits.",
+      "A subclass constructor must first build the superclass part. `super(name, price)` calls the superclass constructor and passes the parameters. It must be the **first line**. If you leave it out, Java calls `super()` without parameters, and that fails if the superclass does not have such a constructor.",
+      "`super.label()` calls the superclass version of a method. This way you add to the old behaviour and do not copy it.",
+      "Java allows only one direct superclass for each class."
+    ],
+    "example": "class Event {\n    Event(String title) { System.out.println(\"Event \" + title); }\n}\nclass Concert extends Event {\n    Concert(String band) {\n        super(\"Concert\");\n        System.out.println(\"Band \" + band);\n    }\n}\n// in main:\nnew Concert(\"Raga\");",
+    "exampleOutput": "Event Concert\nBand Raga",
+    "diagram": "tree: Ticket | VIPTicket ; StudentTicket"
+  },
+  "predict": {
+    "code": "class A { A() { System.out.print(\"A \"); } }\nclass B extends A { B() { System.out.print(\"B \"); } }\nclass C extends B { C() { System.out.print(\"C \"); } }\n// in main:\nnew C();",
+    "options": [
+      {
+        "text": "A B C",
+        "correct": true,
+        "why": "Each constructor calls super() first, so the top class finishes first."
+      },
+      {
+        "text": "C B A",
+        "why": "The body of C runs only after the constructors above it have finished."
+      },
+      {
+        "text": "C",
+        "why": "Java adds super() for you, so A and B run too."
+      }
+    ],
+    "prints": "A B C"
+  },
+  "files": [
+    {
+      "name": "VIPTicket.java"
+    },
+    {
+      "name": "Ticket.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "name",
+      "label": "The name reaches the Ticket part",
+      "failHelp": "Pass name in super(name, ...), not an empty text."
+    },
+    {
+      "id": "price",
+      "label": "A VIP ticket costs Rs 200 more",
+      "failHelp": "Pass price + 200 to super()."
+    },
+    {
+      "id": "lounge",
+      "label": "The lounge is stored",
+      "failHelp": "Use this.lounge = lounge."
+    },
+    {
+      "id": "label",
+      "label": "label() adds the VIP part",
+      "failHelp": "Start with super.label(), then add the new text."
+    }
+  ],
+  "hints": [
+    "The Ticket class can already store the name and price. Let it do that work.",
+    "Change super(\"\", 0) to pass the real values. In label(), call super.label().",
+    "super(name, price + 200);\nthis.lounge = lounge;\n...\nreturn super.label() + \" (VIP, lounge \" + lounge + \")\";"
+  ],
+  "exam": {
+    "definition": "**Inheritance** is the feature by which one class gets the fields and methods of another class with the keyword extends.",
+    "question": "Explain inheritance in Java. How does a subclass call the superclass constructor and pass parameters to it?",
+    "answer": "Inheritance creates a new class from an existing one with extends. The subclass reuses the members of the superclass and can add or change some. A subclass constructor calls the superclass constructor with super(arguments), which must be the first statement. If it is missing, the compiler adds super(). Example: `class Ticket { double price; Ticket(double p) { price = p; } } class VIPTicket extends Ticket { VIPTicket(double p) { super(p + 200); } }`. Here new VIPTicket(150) sets price to 350. super.method() calls the superclass version of an overridden method. Java supports single, multilevel and hierarchical inheritance with classes, and multiple inheritance only with interfaces."
+  }
+}

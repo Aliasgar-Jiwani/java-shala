@@ -1,0 +1,88 @@
+{
+  "id": "4-1",
+  "unit": 4,
+  "order": 1,
+  "title": "A button that listens",
+  "short": "Button events",
+  "minutes": 16,
+  "syllabusTopics": [
+    "AWT",
+    "Delegation event model",
+    "Event sources",
+    "Event classes",
+    "Event listeners"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "Our counter works only in the black console window. Volunteers want a real button. Each press of \"Sell\" should count one ticket on the screen.",
+  "lesson": {
+    "paragraphs": [
+      "**AWT** (Abstract Window Toolkit) is the first Java library for windows. Its parts are `Frame`, `Panel`, `Button`, `Label`, `TextField` and others in the package `java.awt`.",
+      "A window program waits for the user. Java uses the **delegation event model**, which has three parts. The **source** is the part that the user touches, such as a Button. The **event** is an object with the details, such as an `ActionEvent`. The **listener** is an object that promises to react. It implements an interface such as `ActionListener`.",
+      "You connect them with `button.addActionListener(listener)`. When the button is pressed, Java calls `actionPerformed(event)`. A listener that you forget to add is never called, and Java gives no error.",
+      "Other pairs: MouseEvent with MouseListener, KeyEvent with KeyListener, WindowEvent with WindowListener."
+    ],
+    "example": "ActionListener bell = new ActionListener() {\n    public void actionPerformed(ActionEvent e) {\n        System.out.println(\"Pressed: \" + e.getActionCommand());\n    }\n};\nbell.actionPerformed(new ActionEvent(\"test\", ActionEvent.ACTION_PERFORMED, \"Sell\"));",
+    "exampleOutput": "Pressed: Sell",
+    "diagram": "flow: Button (source) | ActionEvent (object) | ActionListener (listener) | actionPerformed() | Label changes"
+  },
+  "predict": {
+    "code": "class Clicks implements ActionListener {\n    int n = 0;\n    public void actionPerformed(ActionEvent e) { n++; }\n}\n// in main:\nClicks c = new Clicks();\nJButton b = new JButton(\"Go\");\nb.doClick();\nb.addActionListener(c);\nb.doClick();\nSystem.out.println(c.n);",
+    "options": [
+      {
+        "text": "1",
+        "correct": true,
+        "why": "The first click came before the listener was added, so nobody heard it."
+      },
+      {
+        "text": "2",
+        "why": "A listener hears only the events after addActionListener()."
+      },
+      {
+        "text": "0",
+        "why": "The second click happens after the listener was added."
+      }
+    ],
+    "prints": "1"
+  },
+  "files": [
+    {
+      "name": "SellPanel.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "listener",
+      "label": "The button has one listener",
+      "failHelp": "In the constructor, write sell.addActionListener(this)."
+    },
+    {
+      "id": "one",
+      "label": "One press shows \"Sold: 1\"",
+      "failHelp": "Change sold first, then use count.setText()."
+    },
+    {
+      "id": "three",
+      "label": "Three presses show \"Sold: 3\"",
+      "failHelp": "Use sold++, so the number keeps growing."
+    }
+  ],
+  "hints": [
+    "The class already implements ActionListener. The button does not know about it yet.",
+    "addActionListener(this) goes in the constructor. setText() goes in actionPerformed().",
+    "sell.addActionListener(this);\n...\nsold++;\ncount.setText(\"Sold: \" + sold);"
+  ],
+  "exam": {
+    "definition": "The **delegation event model** sends an event from its source to the listener objects that were registered for it.",
+    "question": "Explain the delegation event model with event sources, event classes and listeners. Give an example.",
+    "answer": "In the delegation event model, a source creates an event and passes it to listeners that handle it. Sources are components, such as Button, TextField and Frame. Event classes describe what happened. ActionEvent is for a button press, MouseEvent for the mouse, KeyEvent for keys and WindowEvent for windows. All come from java.util.EventObject, and the AWT ones from AWTEvent. Listeners are interfaces, such as ActionListener with actionPerformed(). Steps: implement the interface, write its methods, and register with addXxxListener(). Example: `b.addActionListener(new ActionListener() { public void actionPerformed(ActionEvent e) { System.out.println(\"Clicked\"); } });`. Only registered listeners get events, which makes the model efficient. Adapter classes, such as WindowAdapter, give empty methods, so you write only those you need."
+  }
+}

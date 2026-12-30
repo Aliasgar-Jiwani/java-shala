@@ -1,0 +1,89 @@
+{
+  "id": "4-2",
+  "unit": 4,
+  "order": 2,
+  "title": "Arrange the counter",
+  "short": "Layouts",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Layout managers",
+    "setLayout() method"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "All parts of the counter window lie in one messy row. We want the title at the top, a 2 by 3 grid of ticket buttons in the middle, and the total at the bottom.",
+  "lesson": {
+    "paragraphs": [
+      "A **layout manager** decides the place and size of each part. If the window changes its size, the layout arranges everything again. So do not fix positions in pixels.",
+      "**FlowLayout** puts parts in a row, like words in a line. It is the default of a Panel and a JPanel. **BorderLayout** has five regions: NORTH, SOUTH, EAST, WEST and CENTER. It is the default of a Frame and a JFrame. CENTER takes all the space that is left. **GridLayout(rows, columns)** makes equal cells. **CardLayout** shows one card at a time. **GridBagLayout** is a flexible grid, and it is harder to use.",
+      "Choose one with `panel.setLayout(new GridLayout(2, 3))`. For a mixed design, put panels inside panels, each with its own layout."
+    ],
+    "example": "JPanel p = new JPanel();\nSystem.out.println(p.getLayout().getClass().getSimpleName());\np.setLayout(new GridLayout(2, 3));\nSystem.out.println(p.getLayout().getClass().getSimpleName());",
+    "exampleOutput": "FlowLayout\nGridLayout",
+    "diagram": "layout: BorderLayout"
+  },
+  "predict": {
+    "code": "JPanel p = new JPanel(new BorderLayout());\np.add(new JButton(\"A\"), BorderLayout.CENTER);\np.add(new JButton(\"B\"), BorderLayout.CENTER);\nBorderLayout layout = (BorderLayout) p.getLayout();\nSystem.out.println(((JButton) layout.getLayoutComponent(BorderLayout.CENTER)).getText());",
+    "options": [
+      {
+        "text": "B",
+        "correct": true,
+        "why": "Each region of a BorderLayout shows only one part. The last one wins, and A is not visible."
+      },
+      {
+        "text": "A",
+        "why": "The second add() replaces the first in that region."
+      },
+      {
+        "text": "Both A and B",
+        "why": "To show both, put them in a panel, and add that panel to CENTER."
+      }
+    ],
+    "prints": "B"
+  },
+  "files": [
+    {
+      "name": "CounterPanel.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "top",
+      "label": "The title is at the top",
+      "failHelp": "add(title, BorderLayout.NORTH) after setLayout(new BorderLayout())."
+    },
+    {
+      "id": "bottom",
+      "label": "The total is at the bottom",
+      "failHelp": "Use BorderLayout.SOUTH."
+    },
+    {
+      "id": "grid",
+      "label": "The buttons are in 2 rows of 3",
+      "failHelp": "buttons.setLayout(new GridLayout(2, 3))."
+    },
+    {
+      "id": "grows",
+      "label": "The buttons grow with the window",
+      "failHelp": "Put the button panel in the CENTER."
+    }
+  ],
+  "hints": [
+    "You need two layouts: one for the small button panel, and one for the whole panel.",
+    "Use buttons.setLayout(...) and setLayout(...). Then give a region in each add().",
+    "buttons.setLayout(new GridLayout(2, 3));\nsetLayout(new BorderLayout());\nadd(title, BorderLayout.NORTH);\nadd(buttons, BorderLayout.CENTER);\nadd(total, BorderLayout.SOUTH);"
+  ],
+  "exam": {
+    "definition": "A **layout manager** is an object that decides the position and size of the components in a container.",
+    "question": "What is a layout manager? Explain FlowLayout, BorderLayout and GridLayout with examples.",
+    "answer": "A layout manager arranges components in a container automatically and arranges them again when the size changes. It is set with setLayout(). FlowLayout places components from left to right and starts a new row when there is no space. It is the default for Panel and JPanel. Example: `setLayout(new FlowLayout(FlowLayout.LEFT));`. BorderLayout divides the container into NORTH, SOUTH, EAST, WEST and CENTER, with one component in each. It is the default for Frame and JFrame. Example: `add(b, BorderLayout.SOUTH);`. GridLayout makes equal cells in rows and columns. Example: `setLayout(new GridLayout(2, 3));`. Others are CardLayout, which shows one card at a time, and GridBagLayout. setLayout(null) switches layouts off, and then you use setBounds(), but the window does not adapt."
+  }
+}

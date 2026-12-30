@@ -1,0 +1,102 @@
+{
+  "id": "5-8",
+  "unit": 5,
+  "order": 8,
+  "title": "What came next",
+  "short": "What came next",
+  "minutes": 16,
+  "syllabusTopics": [
+    "EJB",
+    "Struts",
+    "Hibernate",
+    "Spring",
+    "JSP",
+    "JSF",
+    "AJAX"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "simulated",
+  "helperNote": "These frameworks do not run in a browser. Here you build their main idea with plain Java.",
+  "brief": "Our servlet does everything: it reads the form, saves the booking and prints the page. Every small change breaks something. Please separate the parts, as modern frameworks do.",
+  "lesson": {
+    "paragraphs": [
+      "Printing HTML from Java is hard work, so new tools came.\n- **JSP** is an HTML page with small pieces of Java. The server changes it into a servlet.\n- **Struts** brought **MVC** to the web: a controller, a model and a view.\n- **JSF** builds pages from ready components.\n- **EJB** are server objects with transactions and security. They need a full application server.\n- **Hibernate** maps objects to database tables (**ORM**), so you write less SQL.\n- **Spring** connects the parts for you, and Spring Boot is the usual choice today.\n- **AJAX** lets a page ask the server for data with JavaScript, without loading the whole page again.",
+      "Spring's main idea is **dependency injection**. A class does not create its helpers with `new`. It **receives** them, usually in the constructor. Then you can replace a part without changing the class."
+    ],
+    "example": "String jsp = \"<h1>Hello ${name}</h1>\";\nString page = jsp.replace(\"${name}\", \"Zoya\");\nSystem.out.println(page);\nString json = \"{\\\"seatsLeft\\\": \" + 42 + \"}\";\nSystem.out.println(json);",
+    "exampleOutput": "<h1>Hello Zoya</h1>\n{\"seatsLeft\": 42}",
+    "diagram": "flow: Browser | Controller (Struts, Spring MVC) | Service (EJB, Spring) | Store (Hibernate) | Database"
+  },
+  "predict": {
+    "code": "interface Store { String where(); }\nclass Office {\n    private final Store store;\n    Office(Store store) { this.store = store; }\n    void show() { System.out.println(\"Saved in \" + store.where()); }\n}\n// in main:\nnew Office(() -> \"memory\").show();\nnew Office(() -> \"MySQL\").show();",
+    "options": [
+      {
+        "text": "Saved in memory, then Saved in MySQL",
+        "correct": true,
+        "why": "The class Office did not change. Only the store that it received is different."
+      },
+      {
+        "text": "Saved in MySQL, twice",
+        "why": "Each Office object keeps its own store."
+      },
+      {
+        "text": "It does not compile, because Office does not create a Store",
+        "why": "That is the idea. It receives one in the constructor."
+      }
+    ],
+    "prints": "Saved in memory\nSaved in MySQL"
+  },
+  "files": [
+    {
+      "name": "TicketController.java"
+    },
+    {
+      "name": "TicketStore.java",
+      "readOnly": true
+    },
+    {
+      "name": "MemoryStore.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "saves",
+      "label": "The controller uses the store that it receives",
+      "failHelp": "Keep it in the constructor: this.store = store. Do not write new MemoryStore()."
+    },
+    {
+      "id": "model",
+      "label": "The page gets the name and the seats left",
+      "failHelp": "Use model.put(\"student\", student) and model.put(\"left\", store.seatsLeft())."
+    },
+    {
+      "id": "form",
+      "label": "Without a name, the form is shown again",
+      "failHelp": "Test student == null first, then student.isEmpty()."
+    },
+    {
+      "id": "full",
+      "label": "When the house is full, nothing is saved",
+      "failHelp": "Test store.seatsLeft() == 0 before you save."
+    }
+  ],
+  "hints": [
+    "The controller only decides. The store saves, and the page shows.",
+    "Set this.store in the constructor. In book(), use two if statements with return, and then save.",
+    "this.store = store;\n...\nif (student == null || student.isEmpty()) return \"form\";\nif (store.seatsLeft() == 0) return \"full\";\nstore.save(student);\nmodel.put(\"student\", student);\nmodel.put(\"left\", store.seatsLeft());\nreturn \"done\";"
+  ],
+  "exam": {
+    "definition": "A **framework** is ready-made code that gives a program its structure and calls your classes. **MVC** separates data (model), pages (view) and control (controller).",
+    "question": "Write short notes on EJB, Struts, Hibernate, Spring, JSP, JSF and AJAX.",
+    "answer": "EJB (Enterprise JavaBeans): server-side components that run in an EJB container, with transactions and security. Types are session beans and message-driven beans. Struts: an Apache web framework based on MVC, with a controller, action classes and JSP views. Hibernate: an ORM tool that maps Java classes to database tables and creates the SQL. Spring: a light framework based on dependency injection and AOP, with modules for MVC, data access and security. JSP (JavaServer Pages): HTML pages with Java elements, which the container translates into servlets. JSF (JavaServer Faces): a component-based framework for user interfaces, with managed beans. AJAX (Asynchronous JavaScript and XML): a technique in which JavaScript exchanges data with the server in the background and updates part of a page without a reload. Today the data is usually JSON."
+  }
+}

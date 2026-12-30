@@ -1,0 +1,85 @@
+{
+  "id": "4-7",
+  "unit": 4,
+  "order": 7,
+  "title": "The window that never appears",
+  "short": "Lost window",
+  "minutes": 15,
+  "syllabusTopics": [
+    "JDesktopPane",
+    "JInternalFrame"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "bugHunt": true,
+  "brief": "Volunteers want several small windows inside one big window: Sales and Help. We wrote the code, it compiles, and the big window opens. But it is empty. Where are the small windows?",
+  "lesson": {
+    "paragraphs": [
+      "Some programs show many windows inside one main window. This is called **MDI**, multiple document interface. A **JDesktopPane** is the \"desk\" inside the main window. Each small window is a **JInternalFrame**. (Your syllabus prints \"JDesctopPane\". The real name is `JDesktopPane`.)",
+      "The constructor takes the title and four boolean values: resizable, closable, maximizable and iconifiable. For example: `new JInternalFrame(\"Sales\", true, true)`.",
+      "Three things are easy to forget. An internal frame needs a **size**, because at first it is 0 by 0. It is **not visible** until you call `setVisible(true)`. And it must be **added** to the desktop pane.",
+      "Java gives no error for any of these. You only see an empty desk."
+    ],
+    "example": "JInternalFrame help = new JInternalFrame(\"Help\", true, true);\nSystem.out.println(help.isVisible() + \" \" + help.getWidth() + \"x\" + help.getHeight());\nhelp.setSize(150, 80);\nhelp.setVisible(true);\nJDesktopPane desk = new JDesktopPane();\ndesk.add(help);\nSystem.out.println(help.isVisible() + \" \" + desk.getAllFrames().length + \" frame\");",
+    "exampleOutput": "false 0x0\ntrue 1 frame"
+  },
+  "predict": {
+    "code": "JInternalFrame f = new JInternalFrame(\"Sales\");\nf.setSize(100, 100);\nJDesktopPane desk = new JDesktopPane();\ndesk.add(f);\nSystem.out.println(f.isClosable() + \" \" + f.isVisible());",
+    "options": [
+      {
+        "text": "false false",
+        "correct": true,
+        "why": "With only a title, all four options are false. And nobody has called setVisible(true)."
+      },
+      {
+        "text": "true true",
+        "why": "Closable must be asked for in the constructor, and an internal frame starts hidden."
+      },
+      {
+        "text": "false true",
+        "why": "Adding a frame to the desk does not make it visible."
+      }
+    ],
+    "prints": "false false"
+  },
+  "files": [
+    {
+      "name": "Desk.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "sales",
+      "label": "The Sales window can be seen",
+      "failHelp": "Which of the three steps is missing for sales: size, visible, or add?"
+    },
+    {
+      "id": "help",
+      "label": "The Help window can be seen",
+      "failHelp": "Compare help with sales, line by line."
+    },
+    {
+      "id": "both",
+      "label": "Both windows are on the desk",
+      "failHelp": "Keep add() for both."
+    }
+  ],
+  "hints": [
+    "Each window misses a different step. Go through the list: size, visible, add.",
+    "sales has no size. help is never made visible.",
+    "sales.setSize(180, 80);\n...\nhelp.setVisible(true);"
+  ],
+  "exam": {
+    "definition": "**JDesktopPane** is a container for internal windows. **JInternalFrame** is a lightweight window that lives inside a JDesktopPane.",
+    "question": "Explain JDesktopPane and JInternalFrame with an example program.",
+    "answer": "They are used for multiple document interface (MDI) programs, where many windows open inside one main window. JDesktopPane is a layered container that manages the internal frames. JInternalFrame is like a JFrame but lives inside it. Its constructor takes a title and the options resizable, closable, maximizable and iconifiable. Program: `JFrame f = new JFrame(\"MDI\"); JDesktopPane desk = new JDesktopPane(); JInternalFrame in = new JInternalFrame(\"Doc 1\", true, true, true, true); in.setSize(200, 120); in.setLocation(20, 20); in.setVisible(true); desk.add(in); f.add(desk); f.setSize(400, 300); f.setVisible(true);`. An internal frame is not visible by default, and its size is zero. So setSize(), setVisible(true) and add() are all required."
+  }
+}

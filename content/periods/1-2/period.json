@@ -1,0 +1,86 @@
+{
+  "id": "1-2",
+  "unit": 1,
+  "order": 2,
+  "title": "Ticket price calculator",
+  "short": "Price calculator",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Data types",
+    "Variables",
+    "Control statements"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "A ticket costs Rs 150. College students get 20% off. If someone buys 5 tickets or more, one ticket is free. Please calculate the total for us.",
+  "lesson": {
+    "paragraphs": [
+      "A **variable** is a named box for a value, and its **data type** says what fits inside. Java has 8 primitive types: `byte`, `short`, `int`, `long` for whole numbers, `float`, `double` for decimals, `char` for one character, and `boolean` for true or false.",
+      "**Control statements** choose what runs next. `if` and `switch` choose a path. `for`, `while` and `do-while` repeat. `break` leaves a loop, and `continue` jumps to its next round.",
+      "Be careful with division. Two `int` values give an `int`, so `7 / 2` is `3`. Write `7 / 2.0` to get `3.5`.",
+      "Java changes a small type to a bigger one by itself, such as `int` to `double`. For the other direction you must write a cast: `(int) 3.9` gives `3`."
+    ],
+    "example": "int tickets = 7;\ndouble price = 99.5;\nif (tickets > 5) {\n    System.out.println(\"Big group\");\n}\nfor (int gate = 1; gate <= 2; gate++) {\n    System.out.println(\"Gate \" + gate + \": \" + tickets / 2);\n}\nSystem.out.println(price * 2);",
+    "exampleOutput": "Big group\nGate 1: 3\nGate 2: 3\n199.0"
+  },
+  "predict": {
+    "code": "int total = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    total += i;\n}\nSystem.out.println(total);",
+    "options": [
+      {
+        "text": "12",
+        "correct": true,
+        "why": "continue skips only the round where i is 3. So 1 + 2 + 4 + 5 = 12."
+      },
+      {
+        "text": "15",
+        "why": "That is the sum with 3 included. continue skips it."
+      },
+      {
+        "text": "3",
+        "why": "That would be the answer with break, which leaves the loop at 3."
+      }
+    ],
+    "prints": "12"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "plain",
+      "label": "Small orders pay the full price",
+      "failHelp": "Do not give the free ticket below 5 tickets."
+    },
+    {
+      "id": "student",
+      "label": "Students pay 20% less",
+      "failHelp": "20% less means amount * 0.8."
+    },
+    {
+      "id": "group",
+      "label": "5 tickets or more: one is free",
+      "failHelp": "Use >= 5 and not > 5."
+    },
+    {
+      "id": "both",
+      "label": "Both offers work together",
+      "failHelp": "Take the free ticket away first, then give the student offer."
+    }
+  ],
+  "hints": [
+    "You need two if statements.",
+    "The first if changes paid. The second if changes amount.",
+    "if (tickets >= 5) { paid = tickets - 1; }\nif (student) { amount = amount * 0.8; }"
+  ],
+  "exam": {
+    "definition": "A **variable** is a named memory location whose data type fixes the values it can hold. **Control statements** decide the order in which statements run.",
+    "question": "List the primitive data types of Java with their sizes. Explain the types of control statements.",
+    "answer": "Java has 8 primitive types: byte (1 byte), short (2), int (4), long (8), float (4), double (8), char (2, Unicode) and boolean (true or false). Control statements are of three kinds. Selection: if, if-else and switch choose one path. Iteration: for, while, do-while and for-each repeat statements. Jump: break leaves a loop or switch, continue goes to the next round, and return leaves the method. Example: `for (int i = 1; i <= 3; i++) System.out.println(i);` prints 1, 2 and 3."
+  }
+}

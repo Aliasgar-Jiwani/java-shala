@@ -1,0 +1,89 @@
+{
+  "id": "5-4",
+  "unit": 5,
+  "order": 4,
+  "title": "First servlet",
+  "short": "First servlet",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Servlet background",
+    "Servlet life cycle",
+    "Simple servlet"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "helper",
+  "helperNote": "Here we use a practice server. On your PC you will use Tomcat. The servlet code is the same.",
+  "brief": "The fest website needs its first real page. It should greet visitors and show how many times the page was opened since the server started.",
+  "lesson": {
+    "paragraphs": [
+      "Before servlets, web servers started a new program for every visitor (CGI). That was slow. A **servlet** is a Java object that stays in memory. The server creates **one** object and uses a thread for each request, so it is fast.",
+      "The **life cycle**: `init()` runs once, before the first request. `service()` runs for each request. In an `HttpServlet` it calls `doGet()` or `doPost()`. `destroy()` runs once, when the server stops.",
+      "Three steps in doGet: tell the browser what is coming with `response.setContentType(\"text/html\")`, get the writer with `response.getWriter()`, and print HTML.",
+      "Fields of a servlet are shared by all visitors, because there is only one object. Many threads use it at the same time, so protect shared values with `synchronized`."
+    ],
+    "example": "class Hello extends HttpServlet {\n    public void init() { System.out.println(\"init\"); }\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(\"Hello from \" + q.getRequestURI());\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer server = new in.javashala.lab.PracticeServer().add(\"/fest/hi\", new Hello());\nSystem.out.println(server.browser().get(\"/fest/hi\").body);\nSystem.out.println(server.browser().get(\"/fest/hi\").status);",
+    "exampleOutput": "init\nHello from /fest/hi\n200",
+    "diagram": "flow: init() once | service() for each request | doGet() or doPost() | destroy() once"
+  },
+  "predict": {
+    "code": "class Life extends HttpServlet {\n    public void init() { System.out.print(\"I \"); }\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) { System.out.print(\"G \"); }\n    public void destroy() { System.out.print(\"D \"); }\n}\n// in main:\nin.javashala.lab.PracticeServer s = new in.javashala.lab.PracticeServer().add(\"/a\", new Life());\ns.browser().get(\"/a\");\ns.browser().get(\"/a\");\ns.close();",
+    "options": [
+      {
+        "text": "I G G D",
+        "correct": true,
+        "why": "init() runs once before the first request, doGet() for each request, and destroy() at the end."
+      },
+      {
+        "text": "I G I G D",
+        "why": "The servlet object is created only once, so init() runs once."
+      },
+      {
+        "text": "G G",
+        "why": "init() and destroy() are part of the life cycle too."
+      }
+    ],
+    "prints": "I G G D"
+  },
+  "files": [
+    {
+      "name": "HelloServlet.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "page",
+  "page": "/fest/hello",
+  "checks": [
+    {
+      "id": "type",
+      "label": "The page is sent as HTML",
+      "failHelp": "response.setContentType(\"text/html\") comes before you print."
+    },
+    {
+      "id": "title",
+      "label": "The page shows the welcome heading",
+      "failHelp": "Print <h1>Welcome to the College Fest</h1>."
+    },
+    {
+      "id": "visits",
+      "label": "The page counts the visits",
+      "failHelp": "visits is a field, so it keeps its value between requests."
+    }
+  ],
+  "hints": [
+    "All the work happens in doGet(): count, set the type, print.",
+    "PrintWriter out = response.getWriter(); then use out.println() twice.",
+    "visits++;\nresponse.setContentType(\"text/html\");\nPrintWriter out = response.getWriter();\nout.println(\"<h1>Welcome to the College Fest</h1>\");\nout.println(\"<p>Visits: \" + visits + \"</p>\");"
+  ],
+  "exam": {
+    "definition": "A **servlet** is a Java class that runs on a web server, handles requests, and creates responses.",
+    "question": "What is a servlet? Explain the servlet life cycle with a simple servlet.",
+    "answer": "A servlet is a Java program on a server that receives requests, mostly HTTP, and sends back dynamic content. It replaced CGI, which started a new process for each request. A servlet uses one object and one thread for each request. Life cycle: (1) the container loads the class and creates one object. (2) It calls init(ServletConfig) once. (3) For each request it calls service(), which calls doGet() or doPost() in an HttpServlet. (4) It calls destroy() once before the servlet is removed. Simple servlet: `public class Hello extends HttpServlet { protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException { res.setContentType(\"text/html\"); PrintWriter out = res.getWriter(); out.println(\"<h1>Hello</h1>\"); } }`. It is mapped to a URL in web.xml or with @WebServlet(\"/hello\")."
+  },
+  "pcLabSheet": "**You need:** Tomcat 9 (it uses `javax.servlet`) from the lab sheet of Period 5.3.\n1. Save HelloServlet.java. You do not need Main.java, because Tomcat takes its place.\n2. In web.xml, add a servlet with the class HelloServlet and a mapping to /hello.\n3. Compile: `javac -cp C:\\tomcat9\\lib\\servlet-api.jar -d C:\\tomcat9\\webapps\\fest\\WEB-INF\\classes HelloServlet.java`\n4. Restart Tomcat, and open http://localhost:8080/fest/hello\n5. Refresh the page and watch the number. Stop Tomcat and look for \"Servlet is closed\" in its window or logs."
+}

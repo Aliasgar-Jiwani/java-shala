@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "services": {
+    "site": { "root": ".", "framework": "vite", "buildCommand": "npm run build", "outputDirectory": "dist" },
+    "java": { "root": "server/", "runtime": "container", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [
+    { "source": "/api/java/(.*)", "destination": { "service": "java" } },
+    { "source": "/(.*)", "destination": { "service": "site" } }
+  ]
+}

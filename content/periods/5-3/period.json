@@ -1,0 +1,99 @@
+{
+  "id": "5-3",
+  "unit": 5,
+  "order": 3,
+  "title": "Choose a server",
+  "short": "Servers",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Tomcat and JBoss overview",
+    "Installation",
+    "Configuration",
+    "Comparison of Tomcat and JBoss"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "simulated",
+  "helperNote": "A browser cannot run Tomcat. Here a practice server reads the same web.xml file. Install the real Tomcat with the lab sheet.",
+  "brief": "The welcome page works, but /fest/events gives \"404 Not Found\". The servlet is already written. Please connect it in the server's configuration.",
+  "lesson": {
+    "paragraphs": [
+      "A web program in Java needs a server that runs it.",
+      "**Apache Tomcat** is a **servlet container**. It runs servlets and JSP pages. It is small, free and easy to install. **JBoss** is a full **application server**. It also offers EJB, messaging and transactions. The free community version is now called **WildFly**, and Red Hat sells **JBoss EAP**.",
+      "A Tomcat folder has `bin` (start and stop), `conf` (settings, such as the port 8080 in server.xml), `webapps` (your programs) and `logs`.",
+      "Each program has a file `WEB-INF/web.xml`. It gives every servlet a name with its class (`servlet`), and then connects that name to an address (`servlet-mapping`).",
+      "Note: Tomcat 9 uses `javax.servlet`, as in your books. Tomcat 10 and newer use `jakarta.servlet`."
+    ],
+    "example": "String xml = \"<servlet-name>welcome</servlet-name>\";\nint from = xml.indexOf('>') + 1;\nint to = xml.indexOf(\"</\");\nSystem.out.println(xml.substring(from, to));\nSystem.out.println(\"http://localhost:\" + 8080 + \"/fest/\" + xml.substring(from, to));",
+    "exampleOutput": "welcome\nhttp://localhost:8080/fest/welcome",
+    "diagram": "flow: Browser asks /fest/events | web.xml: url-pattern | servlet-name | servlet-class | Servlet answers"
+  },
+  "predict": {
+    "code": "// Tomcat runs on port 8080. The program is in webapps/fest.\n// web.xml maps the servlet to /list.\nString host = \"http://localhost:8080\", program = \"/fest\", pattern = \"/list\";\nSystem.out.println(host + program + pattern);",
+    "options": [
+      {
+        "text": "http://localhost:8080/fest/list",
+        "correct": true,
+        "why": "The address is the server and port, then the program's name, then the url-pattern."
+      },
+      {
+        "text": "http://localhost:8080/list",
+        "why": "The name of the program (its folder in webapps) comes before the pattern."
+      },
+      {
+        "text": "http://localhost/webapps/fest/list",
+        "why": "webapps is a folder on the disk. It is not part of the address."
+      }
+    ],
+    "prints": "http://localhost:8080/fest/list"
+  },
+  "files": [
+    {
+      "name": "web.xml"
+    },
+    {
+      "name": "WelcomeServlet.java",
+      "readOnly": true
+    },
+    {
+      "name": "EventsServlet.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "page",
+  "page": "/fest/welcome",
+  "checks": [
+    {
+      "id": "reads",
+      "label": "The server can read web.xml",
+      "failHelp": "Each opening tag needs a closing tag, such as </servlet-name>."
+    },
+    {
+      "id": "welcome",
+      "label": "The welcome page still works",
+      "failHelp": "Do not change the first servlet."
+    },
+    {
+      "id": "events",
+      "label": "/fest/events shows the events",
+      "failHelp": "Use the same servlet-name in both parts. The pattern is /events, without /fest."
+    }
+  ],
+  "hints": [
+    "Copy the two blocks of the welcome servlet, and change the values.",
+    "The name in servlet and in servlet-mapping must be the same word: events.",
+    "<servlet>\n    <servlet-name>events</servlet-name>\n    <servlet-class>EventsServlet</servlet-class>\n</servlet>\n<servlet-mapping>\n    <servlet-name>events</servlet-name>\n    <url-pattern>/events</url-pattern>\n</servlet-mapping>"
+  ],
+  "exam": {
+    "definition": "**Tomcat** is a servlet container that runs servlets and JSP. **JBoss** (WildFly) is a full Java EE application server. **web.xml** is the deployment descriptor of a web program.",
+    "question": "Compare Tomcat and JBoss. Write the steps to install and configure Tomcat.",
+    "answer": "Tomcat is a servlet container from Apache. It supports servlets and JSP, uses little memory, starts fast, and is easy to configure. JBoss is an application server that supports the full Java EE platform, with EJB, JMS and transactions. It contains a servlet container too, but needs more memory and settings. Its community version is WildFly, and the paid one is JBoss EAP. Tomcat suits small and medium web programs, and JBoss suits large enterprise systems. Steps for Tomcat: (1) install a JDK and set JAVA_HOME. (2) Download the zip from tomcat.apache.org and extract it. (3) If needed, change the port in conf/server.xml. (4) Run bin/startup. (5) Open http://localhost:8080. (6) Copy your program or .war file to webapps. (7) Stop with bin/shutdown."
+  },
+  "pcLabSheet": "**You need:** JDK 8 or newer, and Apache **Tomcat 9** from tomcat.apache.org. Tomcat 9 uses `javax.servlet`, as in this course. Do not take version 10 or newer here.\n1. Extract the zip, for example to `C:\\tomcat9`.\n2. Set JAVA_HOME: `setx JAVA_HOME \"C:\\Program Files\\Java\\jdk1.8.0_xxx\"` with your own folder name. Then open a new window.\n3. Start: `C:\\tomcat9\\bin\\startup.bat`, and open http://localhost:8080\n4. Make the folder `C:\\tomcat9\\webapps\\fest\\WEB-INF\\classes`. Save web.xml in WEB-INF.\n5. Compile into that folder: `javac -cp C:\\tomcat9\\lib\\servlet-api.jar -d C:\\tomcat9\\webapps\\fest\\WEB-INF\\classes *Servlet.java`\n6. Restart Tomcat, and open http://localhost:8080/fest/welcome\n7. If port 8080 is busy, change it in conf\\server.xml.\n**WildFly:** extract it, run `bin\\standalone.bat`, and copy a .war file to `standalone\\deployments`. Current versions use `jakarta.servlet`."
+}

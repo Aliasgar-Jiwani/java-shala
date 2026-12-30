@@ -1,0 +1,97 @@
+{
+  "id": "1-8",
+  "unit": 1,
+  "order": 8,
+  "title": "Payment methods",
+  "short": "Payments",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Interface",
+    "Package",
+    "Classpath"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "We accept cash now and want UPI from today. Later we may add cards. The counter program should not change each time we add a way to pay.",
+  "lesson": {
+    "paragraphs": [
+      "An **interface** is a promise. It lists methods, and any class that `implements` it must write them all as `public`. The counter only knows the interface `Payment`, so every new class that keeps the promise will work. A class can implement many interfaces.",
+      "A **package** is a named folder for classes. The first line of the file says `package fest.pay;`, and other files use `import fest.pay.Payment;`. Packages stop name clashes and group related classes. Only `public` classes and members can be seen from another package.",
+      "The **classpath** tells Java where to look for .class files and .jar files. On your PC: `java -cp build;lib/hsqldb.jar Main` on Windows. On Linux, use `:` in place of `;`."
+    ],
+    "example": "interface Greeter { String greet(String name); }\nclass Hindi implements Greeter {\n    public String greet(String name) { return \"Namaste \" + name; }\n}\nclass English implements Greeter {\n    public String greet(String name) { return \"Hello \" + name; }\n}\n// in main:\nGreeter[] all = { new Hindi(), new English() };\nfor (Greeter g : all) System.out.println(g.greet(\"Zoya\"));",
+    "exampleOutput": "Namaste Zoya\nHello Zoya"
+  },
+  "predict": {
+    "code": "interface Pay { int LIMIT = 500; }\nclass Cash implements Pay { }\n// in main:\nSystem.out.println(new Cash() instanceof Pay);\nSystem.out.println(Cash.LIMIT);",
+    "options": [
+      {
+        "text": "true, then 500",
+        "correct": true,
+        "why": "A Cash object is a Pay. A field in an interface is always public, static and final."
+      },
+      {
+        "text": "false, then 500",
+        "why": "A class is also of the type of each interface that it implements."
+      },
+      {
+        "text": "It does not compile, because LIMIT is not static",
+        "why": "Fields of an interface are static even if you do not write it."
+      }
+    ],
+    "prints": "true\n500"
+  },
+  "files": [
+    {
+      "name": "UpiPayment.java"
+    },
+    {
+      "name": "Payment.java",
+      "readOnly": true
+    },
+    {
+      "name": "CashPayment.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "ok",
+      "label": "A correct UPI payment works",
+      "failHelp": "Return true if the id has @ and the amount is allowed. Rs 5000 is allowed."
+    },
+    {
+      "id": "id",
+      "label": "An id without @ is refused",
+      "failHelp": "upiId.contains(\"@\") tells you if the sign is there."
+    },
+    {
+      "id": "limit",
+      "label": "More than Rs 5000, or Rs 0, is refused",
+      "failHelp": "Join two conditions with &&."
+    },
+    {
+      "id": "name",
+      "label": "name() shows the UPI id",
+      "failHelp": "Return the text, not null."
+    }
+  ],
+  "hints": [
+    "pay() has two rules. All of them must be true.",
+    "Use if (!upiId.contains(\"@\")) return false; first. Then return the result of comparing amount.",
+    "if (!upiId.contains(\"@\")) { return false; }\nreturn amount > 0 && amount <= LIMIT;\n...\nreturn \"UPI (\" + upiId + \")\";"
+  ],
+  "exam": {
+    "definition": "An **interface** is a type that lists methods for classes to implement. A **package** is a named group of related classes and interfaces.",
+    "question": "What is an interface? Differentiate between an interface and an abstract class. How do you create and use a package?",
+    "answer": "An interface lists methods that a class promises to write. A class uses implements and can implement many interfaces. An abstract class is extended with extends, only one is allowed, and it can have constructors and normal fields. Fields of an interface are public static final. To create a package, write `package fest.pay;` as the first statement and keep the file in the folder fest/pay. Compile with `javac -d . Payment.java`. In another file write `import fest.pay.Payment;`. The classpath, set with -cp or the CLASSPATH variable, tells Java where to find the packages and jar files."
+  }
+}

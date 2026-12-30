@@ -1,0 +1,93 @@
+{
+  "id": "2-8",
+  "unit": 2,
+  "order": 8,
+  "title": "Printer and counter",
+  "short": "wait and notify",
+  "minutes": 20,
+  "syllabusTopics": [
+    "Inter-thread communication",
+    "wait()",
+    "notify()",
+    "notifyAll()",
+    "Deadlock"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "The printer puts tickets on a small tray, and the counter takes them. The tray holds one ticket. Now tickets fall down or the counter takes air. Please make them wait for each other.",
+  "lesson": {
+    "paragraphs": [
+      "Threads can talk through a shared object. `wait()` releases the lock and sleeps until another thread calls `notify()` or `notifyAll()` on the **same object**. `notify()` wakes one waiting thread, and `notifyAll()` wakes all.",
+      "Call them only inside `synchronized` code. Without the lock, Java throws an IllegalMonitorStateException.",
+      "Always wait in a **while** loop, not with `if`. When a thread wakes up, the situation may have changed, so it must check again.",
+      "A **deadlock** happens when two threads wait for each other for ever. Thread 1 holds lock A and wants B, and thread 2 holds B and wants A. To avoid it, every thread should take the locks in the same order."
+    ],
+    "example": "final Object bell = new Object();\nThread waiter = new Thread(() -> {\n    synchronized (bell) {\n        try { bell.wait(); } catch (InterruptedException e) { }\n        System.out.println(\"Heard the bell\");\n    }\n});\nwaiter.start();\nwhile (waiter.getState() != Thread.State.WAITING) Thread.sleep(5);\nsynchronized (bell) { System.out.println(\"Ring\"); bell.notify(); }\nwaiter.join();",
+    "exampleOutput": "Ring\nHeard the bell",
+    "diagram": "flow: Printer puts ticket | notifyAll() | Counter wakes up | Counter takes ticket | notifyAll() | Printer wakes up"
+  },
+  "predict": {
+    "code": "Object tray = new Object();\ntry {\n    tray.notify();\n    System.out.println(\"Done\");\n} catch (IllegalMonitorStateException e) {\n    System.out.println(\"No lock\");\n}",
+    "options": [
+      {
+        "text": "No lock",
+        "correct": true,
+        "why": "notify() was called without synchronized (tray), so the thread does not own the lock."
+      },
+      {
+        "text": "Done",
+        "why": "This needs synchronized (tray) { ... } around notify()."
+      },
+      {
+        "text": "The program waits for ever",
+        "why": "notify() never waits. Only wait() does."
+      }
+    ],
+    "prints": "No lock"
+  },
+  "files": [
+    {
+      "name": "Tray.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "order",
+      "label": "All tickets arrive in order",
+      "failHelp": "put() must wait while the tray is full, and take() while it is empty."
+    },
+    {
+      "id": "slowprinter",
+      "label": "Nothing is taken from an empty tray",
+      "failHelp": "Use while (ticket == null) wait(); in take()."
+    },
+    {
+      "id": "slowcounter",
+      "label": "No ticket is lost when the counter is slow",
+      "failHelp": "Use while (ticket != null) wait(); in put()."
+    },
+    {
+      "id": "ends",
+      "label": "The program ends without a deadlock",
+      "failHelp": "If it hangs, a notifyAll() is missing."
+    }
+  ],
+  "hints": [
+    "Each method needs two things: wait at the start, and wake the other thread at the end.",
+    "Use while and wait() before you touch ticket. Use notifyAll() after you change it.",
+    "In put():  while (ticket != null) { wait(); }   ...   notifyAll();\nIn take(): while (ticket == null) { wait(); }   ...   notifyAll();"
+  ],
+  "exam": {
+    "definition": "**Inter-thread communication** lets synchronized threads cooperate with wait(), notify() and notifyAll(). A **deadlock** is a state where threads wait for each other's locks for ever.",
+    "question": "Explain inter-thread communication with the producer and consumer problem. What is a deadlock?",
+    "answer": "Threads that share an object can cooperate with three methods of class Object. wait() releases the lock and makes the thread wait. notify() wakes one waiting thread. notifyAll() wakes all of them. They must be called from synchronized code. In the producer and consumer problem, the producer calls wait() while the buffer is full, then puts an item and calls notifyAll(). The consumer calls wait() while the buffer is empty, then takes the item and calls notifyAll(). The test is written in a while loop, because it must be checked again after waking. A deadlock occurs when thread 1 holds lock A and needs B, while thread 2 holds B and needs A. Neither can continue. It is avoided by taking locks in the same order everywhere."
+  }
+}

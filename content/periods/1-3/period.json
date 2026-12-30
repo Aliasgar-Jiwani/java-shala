@@ -1,0 +1,84 @@
+{
+  "id": "1-3",
+  "unit": 1,
+  "order": 3,
+  "title": "Seat list",
+  "short": "Seat list",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Arrays",
+    "Vector"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "The hall has numbered seats. We know which are taken. Make a list of the free seat numbers, so the counter can offer them quickly.",
+  "lesson": {
+    "paragraphs": [
+      "An **array** holds many values of one type. Its size is fixed when you create it: `int[] marks = new int[5];`. The first position is `0`, and the last is `length - 1`. Going outside gives an `ArrayIndexOutOfBoundsException`.",
+      "A **Vector** is a list that grows by itself. Use it when you do not know the count before. Useful methods: `add(x)`, `get(i)`, `size()`, `remove(i)` and `contains(x)`. It stores objects, so for whole numbers you write `Vector<Integer>`. Java changes an `int` to an `Integer` for you.",
+      "Vector is **synchronized**, which means many threads can use it safely, but it is slower. New programs mostly use `ArrayList`, which has the same methods and is not synchronized."
+    ],
+    "example": "String[] days = {\"Fri\", \"Sat\"};\nSystem.out.println(days[0] + \" of \" + days.length);\n\nVector<String> queue = new Vector<String>();\nqueue.add(\"Aarti\");\nqueue.add(\"Rahul\");\nqueue.remove(0);\nSystem.out.println(queue + \" size \" + queue.size());",
+    "exampleOutput": "Fri of 2\n[Rahul] size 1"
+  },
+  "predict": {
+    "code": "int[] seats = new int[3];\nseats[1] = 7;\nSystem.out.println(seats[0] + seats[1] + \" \" + seats.length);",
+    "options": [
+      {
+        "text": "7 3",
+        "correct": true,
+        "why": "A new int array is filled with 0. So 0 + 7 is 7, and the length is 3."
+      },
+      {
+        "text": "07 3",
+        "why": "Both values are int, so + adds them before the text joins."
+      },
+      {
+        "text": "An error, because seats[0] has no value",
+        "why": "Java fills a new int array with 0."
+      }
+    ],
+    "prints": "7 3"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "some",
+      "label": "Finds the free seats 2, 3 and 5",
+      "failHelp": "Positions start at 0, but seat numbers start at 1. Add i + 1."
+    },
+    {
+      "id": "all",
+      "label": "Works when every seat is free",
+      "failHelp": "Check that the loop reaches the last seat: i < taken.length."
+    },
+    {
+      "id": "none",
+      "label": "Gives an empty list when the hall is full",
+      "failHelp": "Add a seat only if it is not taken."
+    },
+    {
+      "id": "empty",
+      "label": "Works for an empty array",
+      "failHelp": "Use taken.length in the loop, not a fixed number."
+    }
+  ],
+  "hints": [
+    "Use a for loop from 0 to taken.length - 1.",
+    "Inside the loop, test !taken[i], and add the seat number to free.",
+    "for (int i = 0; i < taken.length; i++) {\n    if (!taken[i]) { free.add(i + 1); }\n}"
+  ],
+  "exam": {
+    "definition": "An **array** is a fixed-size group of values of the same type. A **Vector** is a synchronized list of objects that grows when needed.",
+    "question": "What is the difference between an array and a Vector? Write a program that adds three names to a Vector and prints them.",
+    "answer": "An array has a fixed size, can store primitive values or objects, and uses an index such as a[0]. A Vector grows by itself, stores only objects, and uses methods such as add(), get(), remove() and size(). Vector is synchronized, so many threads can use it safely. Program: `Vector<String> v = new Vector<String>(); v.add(\"Asha\"); v.add(\"Ravi\"); v.add(\"Zoya\"); for (int i = 0; i < v.size(); i++) System.out.println(v.get(i));`"
+  }
+}

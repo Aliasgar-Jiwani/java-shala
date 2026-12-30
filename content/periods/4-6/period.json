@@ -1,0 +1,90 @@
+{
+  "id": "4-6",
+  "unit": 4,
+  "order": 6,
+  "title": "Bookings table",
+  "short": "Table and tabs",
+  "minutes": 18,
+  "syllabusTopics": [
+    "JTable",
+    "JTabbedPane",
+    "JSplitPane"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "The list of bookings is now long. Show it as a table with columns, on one tab. A second tab should show how many tickets of each type were sold.",
+  "lesson": {
+    "paragraphs": [
+      "A **JTable** shows rows and columns. The quick way is `new JTable(data, columnNames)`, but then rows cannot be added. For a table that changes, use a model: `DefaultTableModel model = new DefaultTableModel(columns, 0);`. The 0 means no rows yet. `model.addRow(new Object[] {...})` adds a row, and the table shows it at once. Read a cell with `model.getValueAt(row, column)`. Put the table in a JScrollPane, or the column names do not appear.",
+      "A **JTabbedPane** shows several pages in one place: `tabs.addTab(\"Bookings\", panel)`.",
+      "A **JSplitPane** divides the space into two parts, with a bar that the user can drag: `new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, left, right)`.",
+      "The table shows the data, and the model keeps it. This idea is called **MVC**."
+    ],
+    "example": "String[] columns = {\"Name\", \"Price\"};\njavax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(columns, 0);\nJTable table = new JTable(m);\nm.addRow(new Object[] {\"Aarti\", 350});\nm.addRow(new Object[] {\"Rahul\", 150});\nSystem.out.println(table.getRowCount() + \" rows, \" + table.getColumnName(1));\nSystem.out.println(m.getValueAt(0, 0));",
+    "exampleOutput": "2 rows, Price\nAarti"
+  },
+  "predict": {
+    "code": "JTabbedPane tabs = new JTabbedPane();\ntabs.addTab(\"Bookings\", new JPanel());\ntabs.addTab(\"Summary\", new JPanel());\nSystem.out.println(tabs.getTabCount() + \" \" + tabs.getTitleAt(tabs.getSelectedIndex()));",
+    "options": [
+      {
+        "text": "2 Bookings",
+        "correct": true,
+        "why": "There are two tabs. The first one is selected at the start, at position 0."
+      },
+      {
+        "text": "2 Summary",
+        "why": "Adding a tab does not select it."
+      },
+      {
+        "text": "1 Bookings",
+        "why": "Each addTab() adds one more page."
+      }
+    ],
+    "prints": "2 Bookings"
+  },
+  "files": [
+    {
+      "name": "BookingsView.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "tabs",
+      "label": "There are two tabs, Bookings and Summary",
+      "failHelp": "tabs.addTab(\"Bookings\", ...) and tabs.addTab(\"Summary\", ...)"
+    },
+    {
+      "id": "scroll",
+      "label": "The table can scroll and shows its column names",
+      "failHelp": "Put the table in new JScrollPane(table)."
+    },
+    {
+      "id": "rows",
+      "label": "Each booking becomes a row",
+      "failHelp": "model.addRow(new Object[] {name, type, price})"
+    },
+    {
+      "id": "summary",
+      "label": "The summary counts both types",
+      "failHelp": "Column 1 holds the type. Compare with equals(\"VIP\")."
+    }
+  ],
+  "hints": [
+    "The model keeps the data. Change the model, and the table follows.",
+    "Use model.addRow(...), then a loop over model.getRowCount() with model.getValueAt(row, 1).",
+    "tabs.addTab(\"Bookings\", new JScrollPane(table));\ntabs.addTab(\"Summary\", summary);\n...\nmodel.addRow(new Object[] {name, type, price});\nint vip = 0;\nfor (int row = 0; row < model.getRowCount(); row++) { if (model.getValueAt(row, 1).equals(\"VIP\")) vip++; }\nsummary.setText(\"VIP: \" + vip + \", Normal: \" + (model.getRowCount() - vip));"
+  ],
+  "exam": {
+    "definition": "**JTable** shows data in rows and columns. The data is kept in a **TableModel**. **JTabbedPane** shows several pages as tabs, and **JSplitPane** divides an area into two resizable parts.",
+    "question": "Write a program to display student data in a JTable. Explain JTabbedPane and JSplitPane.",
+    "answer": "Program: `import javax.swing.*; class Demo { public static void main(String[] a) { String[][] data = { {\"1\", \"Asha\", \"78\"}, {\"2\", \"Ravi\", \"65\"} }; String[] cols = {\"Roll\", \"Name\", \"Marks\"}; JTable t = new JTable(data, cols); JFrame f = new JFrame(\"Students\"); f.add(new JScrollPane(t)); f.setSize(300, 150); f.setVisible(true); } }`. The JScrollPane adds scroll bars and shows the column headings. For data that changes, use DefaultTableModel with addRow() and removeRow(). JTabbedPane places several components in the same area with one tab each: `tabs.addTab(\"Marks\", panel);`. JSplitPane shows two components side by side or one above the other, with a divider that can be dragged: `new JSplitPane(JSplitPane.VERTICAL_SPLIT, top, bottom);`."
+  }
+}

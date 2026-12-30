@@ -1,0 +1,42 @@
+{
+  "name": "javashala",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Learn Java by writing and running real Java in the browser.",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "npm run content && vite",
+    "phone": "npm run content && vite --host",
+    "build": "npm run content && tsc --noEmit && vite build && node scripts/make-offline.mjs",
+    "test": "node scripts/verify-content.mjs && vitest run",
+    "test:java": "node scripts/verify-java.mjs",
+    "start": "node scripts/serve.mjs --open=",
+    "start:phone": "node scripts/serve.mjs --phone"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

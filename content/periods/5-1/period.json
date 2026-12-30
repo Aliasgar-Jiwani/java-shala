@@ -1,0 +1,88 @@
+{
+  "id": "5-1",
+  "unit": 5,
+  "order": 1,
+  "title": "The fest banner applet",
+  "short": "Banner applet",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Applet class",
+    "Applet architecture",
+    "Applet skeleton",
+    "Applet life cycle"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "real",
+  "legacyNote": "Browsers dropped applets, and Java deprecated and then removed the Applet API. Know the life cycle for the exam. New web pages use HTML, CSS and JavaScript.",
+  "brief": "The old college website shows moving banners with applets. We must keep one of them for the history page. It should draw the fest name and count how often it was started.",
+  "lesson": {
+    "paragraphs": [
+      "An **applet** is a small Java program that ran inside a web page. It extends `java.applet.Applet`, which is a kind of AWT Panel. It has no `main()` method. The browser creates the object and calls its methods. This is the applet **architecture**: the browser is in control, and the applet reacts.",
+      "The **life cycle** has four methods, and one more for drawing:\n- `init()` runs once, at the beginning. Prepare things here.\n- `start()` runs each time the page is shown.\n- `paint(Graphics g)` draws. It runs again whenever the area must be redrawn. Call `repaint()` to ask for it.\n- `stop()` runs when the user leaves the page.\n- `destroy()` runs once, before the applet is removed.",
+      "You override only the methods you need. This empty frame of methods is called the applet **skeleton**."
+    ],
+    "example": "class Demo extends Applet {\n    public void init() { System.out.println(\"init\"); }\n    public void start() { System.out.println(\"start\"); }\n    public void stop() { System.out.println(\"stop\"); }\n}\n// in main:\nDemo d = new Demo();\nd.init();\nd.start();\nd.stop();\nd.start();",
+    "exampleOutput": "init\nstart\nstop\nstart",
+    "diagram": "flow: init() once | start() page is shown | paint() draws | stop() page is left | destroy() once"
+  },
+  "predict": {
+    "code": "class Counter extends Applet {\n    int a = 0, b = 0;\n    public void init() { a++; }\n    public void start() { b++; }\n}\n// in main:\nCounter c = new Counter();\nc.init(); c.start();              // the page opens\nc.stop(); c.start();              // the user leaves and comes back\nSystem.out.println(c.a + \" \" + c.b);",
+    "options": [
+      {
+        "text": "1 2",
+        "correct": true,
+        "why": "init() runs once. start() runs each time the page is shown, so twice here."
+      },
+      {
+        "text": "2 2",
+        "why": "init() does not run again when the user comes back."
+      },
+      {
+        "text": "1 1",
+        "why": "start() runs again when the user returns to the page."
+      }
+    ],
+    "prints": "1 2"
+  },
+  "files": [
+    {
+      "name": "Banner.java"
+    }
+  ],
+  "mainClass": "Banner",
+  "output": "window",
+  "checks": [
+    {
+      "id": "init",
+      "label": "init() sets the text and the counter",
+      "failHelp": "Do this in init(), not in start(), or the counter always begins again."
+    },
+    {
+      "id": "start",
+      "label": "start() counts each visit",
+      "failHelp": "starts++ inside start()."
+    },
+    {
+      "id": "title",
+      "label": "The fest name is drawn",
+      "failHelp": "g.drawString(text, 30, 80)"
+    },
+    {
+      "id": "count",
+      "label": "\"Shown ... times\" is drawn below",
+      "failHelp": "Draw a second string at y = 110."
+    }
+  ],
+  "hints": [
+    "Put each job in the right life cycle method.",
+    "Set values in init(), count in start(), and use g.drawString(text, x, y) in paint().",
+    "text = \"College Fest 2026\"; starts = 0;\nstarts++; repaint();\ng.drawString(text, 30, 80);\ng.drawString(\"Shown \" + starts + \" times\", 30, 110);"
+  ],
+  "exam": {
+    "definition": "An **applet** is a Java program that ran inside a web page and was controlled by the browser through init(), start(), paint(), stop() and destroy().",
+    "question": "What is an applet? Explain the applet life cycle with a skeleton program.",
+    "answer": "An applet is a small Java program that is embedded in a web page and run by a browser. It extends java.applet.Applet and has no main() method. Life cycle: init() is called once when the applet is loaded and sets the first values. start() is called after init() and each time the user returns to the page. paint(Graphics g) draws the output, and repaint() requests it again. stop() is called when the user leaves the page. destroy() is called once before the applet is removed from memory. Skeleton: `public class Demo extends Applet { public void init() { } public void start() { } public void paint(Graphics g) { g.drawString(\"Hello\", 20, 20); } public void stop() { } public void destroy() { } }`. Applets are no longer supported by browsers."
+  }
+}

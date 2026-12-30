@@ -1,0 +1,94 @@
+{
+  "id": "3-8",
+  "unit": 3,
+  "order": 8,
+  "title": "Call a method on another machine",
+  "short": "RMI",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Distributed applications",
+    "Remote Method Invocation (RMI)"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "simulated",
+  "helperNote": "RMI needs two real Java programs and a registry. Here a practice registry shows each step on the screen and applies the same rules. Use the lab sheet for real RMI on a PC.",
+  "brief": "The price rules live on the office computer. The counters should ask for a price as if the object was on their own machine. Please make the price service remote.",
+  "lesson": {
+    "paragraphs": [
+      "A **distributed application** runs on more than one computer. With **RMI** (Remote Method Invocation), a program calls a method of an object in another JVM. It looks like a normal call.",
+      "The steps:\n1. Write a **remote interface**. It `extends Remote`, and every method `throws RemoteException`, because a network can always fail.\n2. Write the class that implements it. On a PC it usually extends `UnicastRemoteObject`.\n3. The server gives the object a name in the **registry**: `Naming.rebind(\"price\", obj)`. The registry uses port 1099.\n4. The client asks for it: `Naming.lookup(\"rmi://host/price\")`.",
+      "The client receives a **stub**. The stub sends the method name and the arguments over the network and brings back the result. Arguments travel as serialized copies."
+    ],
+    "example": "interface Clock extends java.rmi.Remote {\n    String time() throws java.rmi.RemoteException;\n}\nclass OfficeClock implements Clock {\n    public String time() { return \"10:30\"; }\n}\n// in main:\nClock c = new OfficeClock();\nSystem.out.println(c.time());\nSystem.out.println(c instanceof java.rmi.Remote);",
+    "exampleOutput": "10:30\ntrue",
+    "diagram": "flow: Client | Stub | Network | Skeleton (server side) | Remote object"
+  },
+  "predict": {
+    "code": "class Service implements java.rmi.Remote {\n    int half(int n) throws java.rmi.RemoteException {\n        if (n < 0) throw new java.rmi.RemoteException(\"bad number\");\n        return n / 2;\n    }\n}\n// in main:\ntry { System.out.println(new Service().half(9)); System.out.println(new Service().half(-1)); }\ncatch (IOException e) { System.out.println(\"Caught\"); }",
+    "options": [
+      {
+        "text": "4, then Caught",
+        "correct": true,
+        "why": "9 / 2 is 4 for int values. RemoteException is a subclass of IOException, so the catch block fits."
+      },
+      {
+        "text": "4.5, then Caught",
+        "why": "Two int values give an int."
+      },
+      {
+        "text": "It does not compile, because RemoteException is not caught",
+        "why": "RemoteException extends IOException, so it is caught."
+      }
+    ],
+    "prints": "4\nCaught"
+  },
+  "files": [
+    {
+      "name": "PriceService.java"
+    },
+    {
+      "name": "PriceServiceImpl.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "remote",
+      "label": "PriceService is a remote interface",
+      "failHelp": "Add extends java.rmi.Remote."
+    },
+    {
+      "id": "throws",
+      "label": "The method admits that the network can fail",
+      "failHelp": "Add throws java.rmi.RemoteException before the semicolon."
+    },
+    {
+      "id": "prices",
+      "label": "The service knows all three prices",
+      "failHelp": "Compare text with equals(), not ==."
+    },
+    {
+      "id": "call",
+      "label": "The client gets the price over the network",
+      "failHelp": "Finish the checks above first."
+    }
+  ],
+  "hints": [
+    "The interface needs two changes, and the class needs the price rules.",
+    "interface PriceService extends java.rmi.Remote, and the method ends with throws java.rmi.RemoteException;",
+    "interface PriceService extends java.rmi.Remote {\n    int priceOf(String type) throws java.rmi.RemoteException;\n}\nif (type.equals(\"VIP\")) return 350;\nif (type.equals(\"Student\")) return 120;\nreturn 150;"
+  ],
+  "exam": {
+    "definition": "**RMI** (Remote Method Invocation) lets an object in one JVM call methods of an object in another JVM. The **stub** is the client's local stand-in for the remote object.",
+    "question": "Explain the RMI architecture. List the steps to build an RMI application.",
+    "answer": "RMI lets a client call methods of an object that lives in another JVM. The architecture has layers. The stub is a proxy on the client side that packs (marshals) the call and its arguments. The remote reference layer manages the reference to the object. The transport layer uses TCP. On the server, the skeleton, or in newer Java the runtime, unpacks the call and runs the method. The registry, on port 1099, maps names to objects. Steps: (1) write a remote interface that extends Remote, with methods that throw RemoteException. (2) Write the implementation, which extends UnicastRemoteObject. (3) Write the server, which creates the object and calls Naming.rebind(). (4) Write the client, which calls Naming.lookup(). (5) Compile, start rmiregistry, start the server, and run the client."
+  },
+  "pcLabSheet": "**You need:** JDK 8. The commands are for Windows. Newer JDKs work too, but `rmic` is gone, and you do not need it.\n1. Make PriceService.java and PriceServiceImpl.java `public`. Let the class extend `java.rmi.server.UnicastRemoteObject`, and add a constructor that throws RemoteException.\n2. Write Server.java: `java.rmi.Naming.rebind(\"price\", new PriceServiceImpl());`\n3. Write Client.java: `PriceService p = (PriceService) java.rmi.Naming.lookup(\"rmi://localhost/price\"); System.out.println(p.priceOf(\"VIP\"));`\n4. Compile: `javac *.java`\n5. In the same folder, start the registry: `start rmiregistry`\n6. In a second window run `java Server`, and in a third run `java Client`.\n7. For two computers, write the server's address in place of localhost."
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>JavaShala: learn Java by running it</title>
+  <meta name="description" content="Learn Java by writing and running real Java in your browser. 40 short periods, 5 games and exam practice. Nothing to install.">
+  <meta name="theme-color" content="#063F47">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('javashala:v1') || '{}').settings || {};
+      const dark = s.theme === 'dark' || ((s.theme || 'auto') === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <link rel="preload" href="./fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/mukta-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/anek-latin-expanded-800.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <div id="root"></div>
+  <noscript>JavaShala needs JavaScript. Please switch it on in your browser.</noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

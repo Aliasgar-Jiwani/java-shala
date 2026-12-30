@@ -1,0 +1,48 @@
+@font-face { font-family: 'Anek Wide'; font-weight: 800; font-display: swap; src: url('/fonts/anek-latin-expanded-800.woff2') format('woff2'); }
+@font-face { font-family: 'Anek Latin'; font-weight: 700; font-display: swap; src: url('/fonts/anek-latin-700.woff2') format('woff2'); }
+@font-face { font-family: Mukta; font-weight: 400; font-display: swap; src: url('/fonts/mukta-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Mukta; font-weight: 600; font-display: swap; src: url('/fonts/mukta-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+
+/* The look: an evening at the college fest. Peacock night, marigold for "go", and one colour for each unit. */
+:root {
+  color-scheme: light;
+  --page: #EAF2F1; --surface: #FFFFFF; --text: #0C2B30; --muted: #48636A;
+  --main: #07606B; --on-main: #FFFFFF; --good: #17703F; --bad: #B3261E;
+  --rule: #D3E1E0; --line: #83999C; --soft: #F0F6F5; --good-soft: #E3F4EA; --bad-soft: #FDECEA; --note: #FFF3D1; --note-line: #E0B245;
+  --go: #FFB21A; --go-edge: #D98A00; --on-go: #2B1C00;
+  --night: #063F47; --night-2: #0A5560; --on-night: #F2FBFA; --night-muted: #B4D6D8;
+  --u1: #BF1E5A; --u2: #B14700; --u3: #1B7440; --u4: #1B5CC0; --u5: #6A3DB8; --on-unit: #FFFFFF;
+  --g1: #FF6FA3; --g2: #FFA13D; --g3: #5CDB92; --g4: #62B8FF; --g5: #BC97FF;
+  --t-word: #07606B; --t-text: #17703F; --t-note: #55707A; --t-number: #A84A00; --t-type: #6A3DB8;
+  --out: #06282D; --out-text: #EAF6F5; --out-bad: #FFB3AB;
+  --wide: 'Anek Wide', 'Anek Latin', Mukta, system-ui, sans-serif;
+  --head: 'Anek Latin', Mukta, system-ui, sans-serif; --body: Mukta, 'Noto Sans', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --base: 17px; --code: 15px;
+  --r: 10px; --unit: var(--main); --glow: var(--go);
+  --lift: 0 1px 1px rgb(6 63 71 / .08), 0 8px 22px -10px rgb(6 63 71 / .28);
+  --under: 0px;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0A1E22; --surface: #11292E; --text: #EAF4F3; --muted: #A5BFC2;
+  --main: #74D3D6; --on-main: #06282D; --good: #6FDB9E; --bad: #FF9C92;
+  --rule: #24444A; --line: #69878C; --soft: #17343A; --good-soft: #14402F; --bad-soft: #45272A; --note: #3A3219; --note-line: #B08C32;
+  --night: #05343B; --night-2: #0A4A54;
+  --u1: #FF8DB6; --u2: #FFAB5C; --u3: #74DBA0; --u4: #82C0FF; --u5: #C8ABFF; --on-unit: #0A1E22;
+  --t-word: #74D3D6; --t-text: #8FE3AE; --t-note: #92AEB2; --t-number: #FFB86B; --t-type: #CDB4FF;
+  --out: #04171A; --lift: 0 1px 1px rgb(0 0 0 / .3), 0 8px 22px -10px rgb(0 0 0 / .6);
+}
+/* Code is always light on dark, in both themes and in projector view. */
+:root .ink {
+  color-scheme: dark;
+  --surface: #06282D; --text: #EAF4F3; --muted: #9DBBBE; --soft: #0A343A; --rule: #174A51; --line: #3E6E75; --page: #04171A;
+  --main: #74D3D6; --on-main: #06282D; --good: #6FDB9E; --bad: #FF9C92; --bad-soft: #4B2A2E; --note: #3A3219; --note-line: #B08C32;
+  --t-word: #74D3D6; --t-text: #A5E887; --t-note: #92AEB2; --t-number: #FFB86B; --t-type: #FF9EC2;
+}
+[data-size='-1'] { --base: 16px; --code: 15px; }
+[data-size='1'] { --base: 19px; --code: 17px; }
+[data-size='2'] { --base: 21px; --code: 19px; }
+[data-size='3'] { --base: 23px; --code: 21px; }
+[data-projector] { --base: 20px; --code: 19px; }
+.u1 { --unit: var(--u1); --glow: var(--g1); } .u2 { --unit: var(--u2); --glow: var(--g2); } .u3 { --unit: var(--u3); --glow: var(--g3); } .u4 { --unit: var(--u4); --glow: var(--g4); } .u5 { --unit: var(--u5); --glow: var(--g5); }

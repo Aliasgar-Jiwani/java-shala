@@ -1,0 +1,91 @@
+{
+  "id": "2-4",
+  "unit": 2,
+  "order": 4,
+  "title": "SeatNotAvailableException",
+  "short": "Own exception",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Creating own exception subclasses"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "\"Exception: Only 3 seats left\" is not enough. The screen should offer the seats that are left. Please make our own exception that also carries that number.",
+  "lesson": {
+    "paragraphs": [
+      "Java has many exceptions, but none knows about your seats. You can create your own type. Make a class that **extends Exception**, and it becomes a checked exception. If it extends RuntimeException, it is unchecked.",
+      "The constructor usually passes the message to the superclass with `super(message)`. Then `getMessage()` works as usual.",
+      "Because it is a normal class, it can have fields and methods too. An exception that carries useful data lets the program help the user, and not only show an error.",
+      "Give it a clear name that ends in **Exception**. The caller can catch exactly this type and treat other problems in a different way."
+    ],
+    "example": "class LateException extends Exception {\n    final int minutes;\n    LateException(int minutes) {\n        super(\"Late by \" + minutes + \" minutes\");\n        this.minutes = minutes;\n    }\n}\n// in main:\ntry { throw new LateException(10); }\ncatch (LateException e) { System.out.println(e.getMessage() + \", \" + e.minutes * 2); }",
+    "exampleOutput": "Late by 10 minutes, 20"
+  },
+  "predict": {
+    "code": "class SoldOut extends Exception { }\n// in main:\ntry { throw new SoldOut(); }\ncatch (Exception e) { System.out.println(e.getMessage() + \" \" + (e instanceof SoldOut)); }",
+    "options": [
+      {
+        "text": "null true",
+        "correct": true,
+        "why": "No message was passed to super(), so getMessage() gives null. The object is still a SoldOut."
+      },
+      {
+        "text": "SoldOut true",
+        "why": "The class name is not the message. It would appear if you printed e itself."
+      },
+      {
+        "text": "null false",
+        "why": "catch (Exception e) accepts subclasses, and the object keeps its real type."
+      }
+    ],
+    "prints": "null true"
+  },
+  "files": [
+    {
+      "name": "SeatNotAvailableException.java"
+    },
+    {
+      "name": "Counter.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "message",
+      "label": "The message has both numbers",
+      "failHelp": "Pass the text to super(...) with asked and left."
+    },
+    {
+      "id": "left",
+      "label": "The exception remembers how many are left",
+      "failHelp": "this.left = left"
+    },
+    {
+      "id": "thrown",
+      "label": "The counter throws our exception",
+      "failHelp": "Pass tickets and seats to the constructor, in this order."
+    },
+    {
+      "id": "exact",
+      "label": "The last seats can still be booked",
+      "failHelp": "Use tickets > seats, not >=."
+    }
+  ],
+  "hints": [
+    "Your exception is a normal class. Its constructor must do two small jobs.",
+    "super(...) must be the first line. In Counter, use if and throw new SeatNotAvailableException(...).",
+    "super(\"Asked for \" + asked + \", only \" + left + \" left\");\nthis.left = left;\n...\nif (tickets > seats) { throw new SeatNotAvailableException(tickets, seats); }"
+  ],
+  "exam": {
+    "definition": "A **user-defined exception** is a class made by the programmer that extends Exception (checked) or RuntimeException (unchecked).",
+    "question": "How do you create your own exception class? Write a program that throws it when marks are more than 100.",
+    "answer": "Extend Exception, and pass the message to the superclass constructor. Then throw it with throw, declare it with throws, and catch it. Program: `class InvalidMarksException extends Exception { InvalidMarksException(String m) { super(m); } }`. `class Test { static void check(int marks) throws InvalidMarksException { if (marks > 100) throw new InvalidMarksException(\"Marks cannot be \" + marks); System.out.println(\"Valid\"); } public static void main(String[] a) { try { check(80); check(120); } catch (InvalidMarksException e) { System.out.println(e.getMessage()); } } }`. Output: Valid, then Marks cannot be 120."
+  }
+}

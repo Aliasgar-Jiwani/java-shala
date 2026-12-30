@@ -1,0 +1,92 @@
+{
+  "id": "2-2",
+  "unit": 2,
+  "order": 2,
+  "title": "Survive bad input",
+  "short": "Bad input",
+  "minutes": 15,
+  "syllabusTopics": [
+    "try",
+    "catch",
+    "finally"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "At the counter someone typed \"three\" in place of 3, and the whole program closed. Please make it say \"Not a number\" and continue with the next person.",
+  "lesson": {
+    "paragraphs": [
+      "Put the risky lines inside `try`. If an exception happens, Java leaves the try block at once and looks for a `catch` with a matching type. After the catch, the program continues normally.",
+      "You can write several catch blocks. Put the **special type first** and the general type last, because the first match wins. If you put `Exception` first, the later ones can never run, and the program does not compile.",
+      "The `finally` block runs in every case: with an exception, without one, and even after `return`. Use it to close files and connections.",
+      "Catch only what you can really handle. An empty catch block hides the mistake and makes it hard to find."
+    ],
+    "example": "try {\n    int seats = Integer.parseInt(\"12x\");\n    System.out.println(\"Seats \" + seats);\n} catch (NumberFormatException e) {\n    System.out.println(\"Problem: \" + e.getMessage());\n} finally {\n    System.out.println(\"Next person\");\n}",
+    "exampleOutput": "Problem: For input string: \"12x\"\nNext person"
+  },
+  "predict": {
+    "code": "class Desk {\n    static int test() {\n        try { return 1; }\n        finally { System.out.print(\"F \"); }\n    }\n}\n// in main:\nSystem.out.println(Desk.test());",
+    "options": [
+      {
+        "text": "F 1",
+        "correct": true,
+        "why": "finally runs before the method really returns. Then main prints the 1."
+      },
+      {
+        "text": "1 F",
+        "why": "The value is printed by main, after test() has finished, and finally is part of test()."
+      },
+      {
+        "text": "1",
+        "why": "finally runs even when there is a return in try."
+      }
+    ],
+    "prints": "F 1"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "stdin": "2\nthree\n-1\n4",
+  "checks": [
+    {
+      "id": "good",
+      "label": "Good numbers still work",
+      "failHelp": "Return the parsed number inside try."
+    },
+    {
+      "id": "bad",
+      "label": "Bad text gives 0",
+      "failHelp": "Catch NumberFormatException and return 0."
+    },
+    {
+      "id": "message",
+      "label": "Bad text prints a message",
+      "failHelp": "Print \"Not a number: \" and the text inside catch."
+    },
+    {
+      "id": "finally",
+      "label": "Every person is counted once",
+      "failHelp": "Put checked++ in finally, and nowhere else."
+    },
+    {
+      "id": "all",
+      "label": "The program serves everybody",
+      "failHelp": "One bad input must not end the loop."
+    }
+  ],
+  "hints": [
+    "Which line can fail? That line goes inside try.",
+    "The structure is try { ... } catch (NumberFormatException e) { ... } finally { ... }.",
+    "try {\n    int tickets = Integer.parseInt(text);\n    return tickets;\n} catch (NumberFormatException e) {\n    System.out.println(\"Not a number: \" + text);\n    return 0;\n} finally { checked++; }"
+  ],
+  "exam": {
+    "definition": "**try** holds code that may fail, **catch** handles one type of exception, and **finally** holds code that always runs.",
+    "question": "Explain try, catch and finally with a suitable program. Can there be more than one catch block?",
+    "answer": "Code that may throw an exception is written in the try block. When an exception occurs, control moves to the first catch block whose type matches. The finally block always runs, with or without an exception, and is used to release resources. A try can have many catch blocks, but a subclass must come before its superclass. Program: `try { int a = 10 / 0; } catch (ArithmeticException e) { System.out.println(\"Cannot divide by zero\"); } catch (Exception e) { System.out.println(\"Other problem\"); } finally { System.out.println(\"Done\"); }`. It prints \"Cannot divide by zero\" and \"Done\"."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "2-1",
+  "unit": 2,
+  "order": 1,
+  "title": "Read a crash report",
+  "short": "Crash report",
+  "minutes": 12,
+  "syllabusTopics": [
+    "Exception types",
+    "Uncaught exceptions",
+    "Stack trace"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "The program that prints the guest list stops in the middle with red text. The red text says where the problem is. Read it, repair the program, and run it again until the whole list prints.",
+  "lesson": {
+    "paragraphs": [
+      "An **exception** is an object that Java creates when something goes wrong. If nobody handles it, it is **uncaught**: the thread ends, and Java prints a **stack trace**.",
+      "Read a stack trace from the top. The first line gives the type and the message. The next line, `at Main.main(Main.java:5)`, gives the method, the file and the **line number**. Lines below show who called that method.",
+      "There are three groups. **Checked** exceptions, such as IOException, must be handled or declared, or the program does not compile. **Unchecked** exceptions are the RuntimeException family, such as NullPointerException. They usually mean a mistake in the code. An **Error**, such as OutOfMemoryError, is so serious that programs do not handle it."
+    ],
+    "example": "int[] seats = {10, 20};\nSystem.out.println(\"Start\");\nSystem.out.println(seats[1]);\nString name = null;\nSystem.out.println(\"Name: \" + name);\nSystem.out.println(\"End\");",
+    "exampleOutput": "Start\n20\nName: null\nEnd",
+    "diagram": "tree: Throwable | Error (serious, e.g. OutOfMemoryError) ; Exception (can be handled) | RuntimeException (unchecked)"
+  },
+  "predict": {
+    "code": "System.out.println(\"A\");\nint x = 10 / (5 - 5);\nSystem.out.println(\"B\");",
+    "options": [
+      {
+        "text": "A, and then an ArithmeticException",
+        "correct": true,
+        "why": "Dividing an int by zero throws an exception. It is not handled, so B is never printed."
+      },
+      {
+        "text": "A and B",
+        "why": "The line in the middle throws an exception, so the program stops there."
+      },
+      {
+        "text": "Nothing, because it does not compile",
+        "why": "The compiler does not calculate 5 - 5 to look for this. The problem appears at run time."
+      }
+    ],
+    "prints": "A\nException in thread \"main\" java.lang.ArithmeticException: / by zero\n\tat Main.main(Main.java:6)"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "null",
+      "label": "A missing name is shown as (NO NAME)",
+      "failHelp": "In neat(), test name == null before you use it."
+    },
+    {
+      "id": "names",
+      "label": "Other names still work",
+      "failHelp": "Keep trim() and toUpperCase() for normal names."
+    },
+    {
+      "id": "end",
+      "label": "The program reaches \"End of list\"",
+      "failHelp": "Read the last crash report again. Which line number does it show?"
+    },
+    {
+      "id": "count",
+      "label": "The list has exactly 4 guests",
+      "failHelp": "The last position is length - 1."
+    }
+  ],
+  "hints": [
+    "There are two different mistakes. Repair the first one, then run again to see the second.",
+    "NullPointerException: name is null inside neat(). ArrayIndexOutOfBoundsException: the loop goes one step too far.",
+    "if (name == null) { return \"(NO NAME)\"; }\n...\nfor (int i = 0; i < guests.length; i++)"
+  ],
+  "exam": {
+    "definition": "An **exception** is an event that breaks the normal flow of a program. If it is not caught, the default handler prints a stack trace and the thread ends.",
+    "question": "What is an exception? Explain the types of exceptions in Java. What happens when an exception is not caught?",
+    "answer": "An exception is an object that describes an abnormal event at run time. All of them come from Throwable, which has two branches: Error, for serious problems such as OutOfMemoryError, and Exception. Exceptions are of two types. Checked exceptions, such as IOException and SQLException, are tested by the compiler and must be handled or declared with throws. Unchecked exceptions are RuntimeException and its subclasses, such as ArithmeticException and NullPointerException. If an exception is not caught, the default handler prints its name, its message and the stack trace, and the thread ends. The stack trace shows the file, method and line number."
+  }
+}

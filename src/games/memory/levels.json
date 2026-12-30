@@ -1,0 +1,37 @@
+[
+  { "title": "Two tickets", "intro": "Each new makes an object on the heap. The variable only points to it.", "lines": [
+    { "code": "Ticket a = new Ticket(\"Aarti\");", "op": { "do": "new", "to": "a", "object": "Aarti" }, "ask": "a", "why": "new makes the object Aarti, and a points to it." },
+    { "code": "Ticket b = new Ticket(\"Rahul\");", "op": { "do": "new", "to": "b", "object": "Rahul" }, "ask": "b", "why": "This new makes a second object. a does not change." },
+    { "code": "b = null;", "op": { "do": "null", "to": "b" }, "ask": "b", "why": "null means: b points to nothing. The object Rahul has no reference now." } ] },
+  { "title": "Copy a reference", "intro": "An assignment copies the arrow, not the object.", "lines": [
+    { "code": "Ticket a = new Ticket(\"Aarti\");", "op": { "do": "new", "to": "a", "object": "Aarti" } },
+    { "code": "Ticket b = new Ticket(\"Rahul\");", "op": { "do": "new", "to": "b", "object": "Rahul" } },
+    { "code": "b = a;", "op": { "do": "copy", "to": "b", "from": "a" }, "ask": "b", "why": "b = a copies the reference. Now both point to Aarti." },
+    { "code": "a = null;", "op": { "do": "null", "to": "a" }, "ask": "b", "why": "Only a changed. b still points to Aarti." } ] },
+  { "title": "Swap", "intro": "Three variables, but only two objects.", "lines": [
+    { "code": "Ticket a = new Ticket(\"Seat 1\");", "op": { "do": "new", "to": "a", "object": "Seat 1" } },
+    { "code": "Ticket b = new Ticket(\"Seat 2\");", "op": { "do": "new", "to": "b", "object": "Seat 2" } },
+    { "code": "Ticket t = a;", "op": { "do": "copy", "to": "t", "from": "a" }, "ask": "t", "why": "t remembers the object of a." },
+    { "code": "a = b;", "op": { "do": "copy", "to": "a", "from": "b" }, "ask": "a", "why": "a now points to Seat 2. Seat 1 is safe, because t holds it." },
+    { "code": "b = t;", "op": { "do": "copy", "to": "b", "from": "t" }, "ask": "b", "why": "b takes the object that t remembered." },
+    { "code": "t = null;", "op": { "do": "null", "to": "t" }, "ask": "a", "why": "a is still Seat 2. Both objects have a reference, so nothing can be removed." } ] },
+  { "title": "Objects that hold objects", "intro": "A field can point to another object. An object that you can reach in this way stays.", "lines": [
+    { "code": "Booking x = new Booking();", "op": { "do": "new", "to": "x", "object": "Booking 1" } },
+    { "code": "x.student = new Student(\"Zoya\");", "op": { "do": "new", "to": "x.student", "object": "Zoya" }, "ask": "x.student", "why": "The field student of Booking 1 points to Zoya." },
+    { "code": "Student s = x.student;", "op": { "do": "copy", "to": "s", "from": "x.student" }, "ask": "s", "why": "s is a second arrow to the same object." },
+    { "code": "x = null;", "op": { "do": "null", "to": "x" }, "ask": "s", "why": "Booking 1 has no reference now. Zoya is still held by s." } ] },
+  { "title": "The queue", "intro": "Follow the chain from the variable.", "lines": [
+    { "code": "Person p = new Person(\"A\");", "op": { "do": "new", "to": "p", "object": "A" } },
+    { "code": "p.next = new Person(\"B\");", "op": { "do": "new", "to": "p.next", "object": "B" } },
+    { "code": "p.next.next = new Person(\"C\");", "op": { "do": "new", "to": "p.next.next", "object": "C" }, "ask": "p.next.next", "why": "p is A, p.next is B, and the next of B is C." },
+    { "code": "p.next = p.next.next;", "op": { "do": "copy", "to": "p.next", "from": "p.next.next" }, "ask": "p.next", "why": "A now points to C. Nobody points to B." },
+    { "code": "p = p.next;", "op": { "do": "copy", "to": "p", "from": "p.next" }, "ask": "p", "why": "p moves on to C. A has no reference now." } ] },
+  { "title": "The island", "intro": "Two objects can point to each other, and still nobody can reach them.", "lines": [
+    { "code": "Person a = new Person(\"Asha\");", "op": { "do": "new", "to": "a", "object": "Asha" } },
+    { "code": "Person r = new Person(\"Ravi\");", "op": { "do": "new", "to": "r", "object": "Ravi" } },
+    { "code": "a.friend = r;", "op": { "do": "copy", "to": "a.friend", "from": "r" }, "ask": "a.friend", "why": "The field friend of Asha points to Ravi." },
+    { "code": "r.friend = a;", "op": { "do": "copy", "to": "r.friend", "from": "a" } },
+    { "code": "Person k = new Person(\"Kiran\");", "op": { "do": "new", "to": "k", "object": "Kiran" } },
+    { "code": "a = null;", "op": { "do": "null", "to": "a" }, "ask": "r.friend", "why": "Asha is still reached through r and its field friend." },
+    { "code": "r = k;", "op": { "do": "copy", "to": "r", "from": "k" }, "ask": "r", "why": "Now no variable leads to Asha or Ravi. They point only to each other." } ] }
+]

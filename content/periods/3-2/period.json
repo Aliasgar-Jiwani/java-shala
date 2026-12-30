@@ -1,0 +1,88 @@
+{
+  "id": "3-2",
+  "unit": 3,
+  "order": 2,
+  "title": "Back up the bookings",
+  "short": "Backup copy",
+  "minutes": 15,
+  "syllabusTopics": [
+    "InputStream",
+    "OutputStream",
+    "FileInputStream",
+    "FileOutputStream"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "real",
+  "brief": "Last year the laptop crashed, and all bookings were lost. Please copy the bookings file to a backup file every night. The copy must be exact, byte for byte.",
+  "lesson": {
+    "paragraphs": [
+      "`FileInputStream` reads bytes from a file, and `FileOutputStream` writes bytes to a file. They work for every kind of file.",
+      "`read()` gives one byte as a number from 0 to 255, or **-1** at the end. Reading byte by byte is slow. It is better to use a buffer: `int n = in.read(buffer);`. The number `n` tells you how many bytes really arrived. The last round is usually not full, so write only that part: `out.write(buffer, 0, n);`.",
+      "`new FileOutputStream(\"a.txt\")` deletes the old content. To add at the end, use `new FileOutputStream(\"a.txt\", true)`.",
+      "Always close streams. The short form `try (FileInputStream in = ...) { }` closes them for you, even after an exception."
+    ],
+    "example": "FileOutputStream out = new FileOutputStream(\"abc.dat\");\nout.write(65);\nout.write(\"BC\".getBytes());\nout.close();\nFileInputStream in = new FileInputStream(\"abc.dat\");\nint b;\nwhile ((b = in.read()) != -1) System.out.print(b + \"=\" + (char) b + \" \");\nin.close();\nnew File(\"abc.dat\").delete();",
+    "exampleOutput": "65=A 66=B 67=C",
+    "diagram": "flow: bookings.txt | FileInputStream | byte[] buffer | FileOutputStream | backup.txt"
+  },
+  "predict": {
+    "code": "ByteArrayInputStream in = new ByteArrayInputStream(\"HELLO\".getBytes());\nbyte[] buffer = new byte[3];\nint a = in.read(buffer), b = in.read(buffer), c = in.read(buffer);\nSystem.out.println(a + \" \" + b + \" \" + c);",
+    "options": [
+      {
+        "text": "3 2 -1",
+        "correct": true,
+        "why": "Three bytes fill the buffer, two are left for the second read, and then the stream has ended."
+      },
+      {
+        "text": "3 3 3",
+        "why": "read() returns how many bytes really arrived, not the size of the buffer."
+      },
+      {
+        "text": "3 2 0",
+        "why": "The end of a stream is shown by -1."
+      }
+    ],
+    "prints": "3 2 -1"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "small",
+      "label": "Copies a small file",
+      "failHelp": "Loop while ((n = in.read(buffer)) != -1)."
+    },
+    {
+      "id": "exact",
+      "label": "Copies a file that fills the buffer exactly",
+      "failHelp": "Stop only when read() returns -1."
+    },
+    {
+      "id": "rest",
+      "label": "The last, smaller part is right",
+      "failHelp": "Write with out.write(buffer, 0, n), not out.write(buffer)."
+    },
+    {
+      "id": "binary",
+      "label": "Works for files that are not text",
+      "failHelp": "Work with bytes. Do not change them to a String."
+    }
+  ],
+  "hints": [
+    "You need a loop with read() and write(). read() tells you how many bytes arrived.",
+    "Keep the result of read() in an int n. Use n in write() and in total.",
+    "int n;\nwhile ((n = in.read(buffer)) != -1) {\n    out.write(buffer, 0, n);\n    total += n;\n}"
+  ],
+  "exam": {
+    "definition": "**InputStream** and **OutputStream** are the abstract base classes for reading and writing bytes. FileInputStream and FileOutputStream do this for files.",
+    "question": "Write a program to copy the content of one file to another with FileInputStream and FileOutputStream. Explain it.",
+    "answer": "Program: `import java.io.*; class Copy { public static void main(String[] a) throws IOException { FileInputStream in = new FileInputStream(\"one.txt\"); FileOutputStream out = new FileOutputStream(\"two.txt\"); int b; while ((b = in.read()) != -1) { out.write(b); } in.close(); out.close(); System.out.println(\"Copied\"); } }`. FileInputStream opens the source, and a FileNotFoundException occurs if it does not exist. FileOutputStream creates the target or empties an old one. read() returns the next byte as an int, or -1 at the end. Each byte is written with write(). At the end both streams are closed to free system resources. A buffer makes the copy faster."
+  }
+}

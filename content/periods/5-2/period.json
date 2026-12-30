@@ -1,0 +1,95 @@
+{
+  "id": "5-2",
+  "unit": 5,
+  "order": 2,
+  "title": "Change the banner from HTML",
+  "short": "Applet from HTML",
+  "minutes": 16,
+  "syllabusTopics": [
+    "APPLET tag",
+    "Passing parameters to applets",
+    "getDocumentBase()",
+    "getCodeBase()",
+    "AppletContext interface",
+    "showDocument()"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "helper",
+  "legacyNote": "The APPLET tag was removed from HTML5, and no current browser runs it.",
+  "helperNote": "Browsers no longer run applets. Here a practice browser reads your HTML page and starts the applet, as an old browser did.",
+  "brief": "Each year someone changes the banner text inside the Java code and compiles it again. Please read the text from the web page, so that anyone can change it.",
+  "lesson": {
+    "paragraphs": [
+      "The **APPLET tag** put an applet into a page. `code` names the class file, and `width` and `height` give the size. **PARAM tags** inside it pass values to the applet.",
+      "In Java, `getParameter(\"text\")` returns the value as a String. If the page has no such parameter, it returns **null**, so always have a default value. A number must be changed with `Integer.parseInt()`.",
+      "`getDocumentBase()` returns the URL of the HTML page, and `getCodeBase()` returns the folder of the class files. They help to load pictures from the same place.",
+      "`getAppletContext()` returns an **AppletContext**, the applet's connection to the browser. With `showDocument(url)` the applet asks the browser to open another page. `showStatus(\"text\")` writes in the status bar."
+    ],
+    "example": "class Demo extends Applet {\n    String get(String name, String other) {\n        String value = getParameter(name);\n        return value == null ? other : value;\n    }\n}\n// in main:\nDemo d = (Demo) in.javashala.lab.AppletHost.prepare(new Demo(), \"text\", \"Hello\");\nSystem.out.println(d.get(\"text\", \"Fest\") + \" \" + d.get(\"size\", \"24\"));\nSystem.out.println(d.getCodeBase());",
+    "exampleOutput": "Hello 24\nhttp://localhost/fest/",
+    "diagram": "flow: fest.html with APPLET tag | Browser loads Banner.class | getParameter(\"text\") | paint()"
+  },
+  "predict": {
+    "code": "class Sum extends Applet { }\n// in main:\nApplet a = in.javashala.lab.AppletHost.prepare(new Sum(), \"count\", \"5\");\nSystem.out.println(a.getParameter(\"count\") + 1);",
+    "options": [
+      {
+        "text": "51",
+        "correct": true,
+        "why": "getParameter() returns text. Text + 1 joins them. Use Integer.parseInt() to calculate."
+      },
+      {
+        "text": "6",
+        "why": "The value is a String, not a number."
+      },
+      {
+        "text": "null1",
+        "why": "The page does have a parameter named count."
+      }
+    ],
+    "prints": "51"
+  },
+  "files": [
+    {
+      "name": "fest.html"
+    },
+    {
+      "name": "Banner.java"
+    }
+  ],
+  "mainClass": "fest.html",
+  "output": "window",
+  "checks": [
+    {
+      "id": "page",
+      "label": "The page passes a text to the applet",
+      "failHelp": "Write <param name=\"text\" value=\"...\"> between <applet> and </applet>."
+    },
+    {
+      "id": "reads",
+      "label": "The applet uses the text from the page",
+      "failHelp": "text = getParameter(\"text\")"
+    },
+    {
+      "id": "default",
+      "label": "Without a parameter it shows \"College Fest\"",
+      "failHelp": "getParameter() gives null if the name is missing."
+    },
+    {
+      "id": "opens",
+      "label": "openEvents() opens events.html",
+      "failHelp": "getAppletContext().showDocument(page)"
+    }
+  ],
+  "hints": [
+    "First the page, then the applet. Both must use the same parameter name.",
+    "In init(), call getParameter(\"text\") and test for null. In openEvents(), use getAppletContext().",
+    "<param name=\"text\" value=\"Dance, Drama, Music\">\ntext = getParameter(\"text\");\nif (text == null) { text = \"College Fest\"; }\ngetAppletContext().showDocument(page);"
+  ],
+  "exam": {
+    "definition": "The **APPLET tag** embeds an applet in an HTML page, and **PARAM** tags pass values that the applet reads with getParameter().",
+    "question": "How are parameters passed to an applet? Explain getDocumentBase(), getCodeBase(), AppletContext and showDocument().",
+    "answer": "Parameters are written in the HTML page with PARAM tags inside the APPLET tag: `<applet code=\"Demo.class\" width=\"300\" height=\"100\"> <param name=\"msg\" value=\"Welcome\"> </applet>`. The applet reads them with getParameter(\"msg\"), which returns a String, or null if the name does not exist. getDocumentBase() returns the URL of the HTML document. getCodeBase() returns the URL of the directory that holds the class file. Both are used to load images and audio, for example `getImage(getCodeBase(), \"logo.gif\")`. AppletContext is an interface that represents the browser environment. It is obtained with getAppletContext(). Its method showDocument(URL) opens another page, and showDocument(URL, String target) opens it in a given frame, such as \"_blank\"."
+  }
+}

@@ -1,0 +1,35 @@
+[
+  { "kind": "choose", "title": "First messages", "intro": "The network loses some packets. TCP repeats them, which takes time. UDP never repeats. Choose for each message.", "trip": 40, "missions": [
+    { "text": "A payment of Rs 350", "need": "all", "packets": 3, "lost": [2], "limit": 9999, "why": "Every part of a payment must arrive. Only TCP repeats lost packets." },
+    { "text": "Live score on the big screen, new every second", "need": "fresh", "packets": 10, "lost": [4], "limit": 150, "why": "An old score is useless. The next one comes soon, so speed matters more than one lost packet." } ] },
+  { "kind": "order", "title": "TCP server", "intro": "Put the steps of a TCP server in order. Tap the step that comes next.", "cards": [
+    { "id": "listen", "text": "ServerSocket ss = new ServerSocket(5000)", "after": [] },
+    { "id": "accept", "text": "Socket s = ss.accept()", "after": ["listen"] },
+    { "id": "read", "text": "String line = in.readLine()", "after": ["accept"] },
+    { "id": "answer", "text": "out.println(\"OK\")", "after": ["accept", "read"] },
+    { "id": "close", "text": "s.close()", "after": ["answer"] } ] },
+  { "kind": "choose", "title": "A worse network", "intro": "Now packets also change places. Think about what each message needs.", "trip": 80, "missions": [
+    { "text": "The list of all bookings, as a file", "need": "all", "packets": 6, "lost": [], "swapped": true, "limit": 9999, "why": "A file with parts in the wrong order is broken. TCP keeps the order." },
+    { "text": "The voice of the announcer", "need": "fresh", "packets": 12, "lost": [3, 9], "limit": 300, "why": "A short gap in the voice is fine, but a long delay is not. UDP suits live sound." },
+    { "text": "Login with name and password", "need": "all", "packets": 2, "lost": [1], "limit": 9999, "why": "Half a password is wrong. It must arrive completely." } ] },
+  { "kind": "order", "title": "TCP client", "intro": "The server is waiting. Put the steps of the client in order. One step does not belong to a client.", "cards": [
+    { "id": "connect", "text": "Socket s = new Socket(\"office\", 5000)", "after": [] },
+    { "id": "streams", "text": "Get the streams of s", "after": ["connect"] },
+    { "id": "send", "text": "out.println(\"BOOK Aarti\")", "after": ["streams"] },
+    { "id": "receive", "text": "String answer = in.readLine()", "after": ["send"] },
+    { "id": "close", "text": "s.close()", "after": ["receive"] } ],
+    "extra": [ { "id": "accept", "text": "s.accept()", "why": "accept() belongs to a ServerSocket. A client connects, and does not wait for others." } ] },
+  { "kind": "order", "title": "UDP receiver", "intro": "UDP has no connection. Which steps does a receiver need?", "cards": [
+    { "id": "socket", "text": "DatagramSocket s = new DatagramSocket(6000)", "after": [] },
+    { "id": "packet", "text": "DatagramPacket p = new DatagramPacket(buffer, 100)", "after": [] },
+    { "id": "receive", "text": "s.receive(p)", "after": ["socket", "packet"] },
+    { "id": "text", "text": "new String(p.getData(), 0, p.getLength())", "after": ["receive"] },
+    { "id": "close", "text": "s.close()", "after": ["receive"] } ],
+    "extra": [ { "id": "connect", "text": "new Socket(\"sender\", 6000)", "why": "Socket is for TCP. UDP has no connection." }, { "id": "accept", "text": "s.accept()", "why": "Nobody connects in UDP, so there is nothing to accept." } ] },
+  { "kind": "choose", "title": "Fest night", "intro": "Everything at once. Five messages, one network.", "trip": 100, "missions": [
+    { "text": "Seat count for the display boards, twice a second", "need": "fresh", "packets": 5, "lost": [2], "limit": 250, "why": "The next number comes soon." },
+    { "text": "The result of the dance contest, sent once", "need": "all", "packets": 2, "lost": [2], "limit": 9999, "why": "It is sent only once, so it must arrive." },
+    { "text": "Live video of the stage", "need": "fresh", "packets": 20, "lost": [5, 6, 14], "limit": 600, "why": "A few lost picture parts are fine. Waiting is not." },
+    { "text": "A photo for the college website", "need": "all", "packets": 8, "lost": [7], "limit": 9999, "why": "A photo with a missing part cannot be opened." },
+    { "text": "Positions of players in the fest game", "need": "fresh", "packets": 10, "lost": [1], "limit": 350, "why": "Only the newest position is important." } ] }
+]

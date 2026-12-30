@@ -1,0 +1,95 @@
+{
+  "id": "5-5",
+  "unit": 5,
+  "order": 5,
+  "title": "The empty booking form",
+  "short": "Empty form",
+  "minutes": 15,
+  "syllabusTopics": [
+    "ServletRequest and ServletResponse interfaces",
+    "HttpServletRequest",
+    "HttpServletResponse",
+    "Reading servlet parameters"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "helper",
+  "bugHunt": true,
+  "helperNote": "Here we use a practice server. On your PC you will use Tomcat.",
+  "brief": "Students fill in the booking form and press Book. The page answers \"null booked a null ticket\". What they typed is lost on the way. Please find out where.",
+  "lesson": {
+    "paragraphs": [
+      "A form sends its fields as **name=value** pairs. With `method=\"get\"` they are in the address, after a question mark. With `method=\"post\"` they are in the body of the request, so they are not visible in the address.",
+      "The servlet reads them with `request.getParameter(\"student\")`. The name must be **exactly** the `name` attribute of the HTML field. The attribute `id` is not sent. If no field has that name, the result is `null`. If the field exists but is empty, the result is `\"\"`.",
+      "`getParameterValues()` returns all values of a check box group. **HttpServletRequest** also gives `getMethod()`, `getHeader()` and `getCookies()`. **HttpServletResponse** has `setContentType()`, `getWriter()`, `sendRedirect()` and `sendError()`.",
+      "doGet() answers GET requests, and doPost() answers POST requests."
+    ],
+    "example": "class Echo extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(q.getParameter(\"city\") + \" \" + q.getParameter(\"pin\"));\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer s = new in.javashala.lab.PracticeServer().add(\"/echo\", new Echo());\nSystem.out.println(s.browser().get(\"/echo?city=Nagpur&pin=440001\").body);\nSystem.out.println(s.browser().get(\"/echo?City=Nagpur\").body);",
+    "exampleOutput": "Nagpur 440001\nnull null",
+    "diagram": "flow: input name=\"student\" | POST student=Aarti | getParameter(\"student\") | \"Aarti\""
+  },
+  "predict": {
+    "code": "class Sum extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(q.getParameter(\"a\") + q.getParameter(\"b\"));\n    }\n}\n// in main:\nSystem.out.println(new in.javashala.lab.PracticeServer().add(\"/sum\", new Sum()).browser().get(\"/sum?a=2&b=3\").body);",
+    "options": [
+      {
+        "text": "23",
+        "correct": true,
+        "why": "Parameters are always text. Text + text joins them."
+      },
+      {
+        "text": "5",
+        "why": "To add numbers, use Integer.parseInt() first."
+      },
+      {
+        "text": "null",
+        "why": "Both names are in the address, so both values are found."
+      }
+    ],
+    "prints": "23"
+  },
+  "files": [
+    {
+      "name": "BookServlet.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "page",
+  "page": "/fest/book",
+  "checks": [
+    {
+      "id": "sent",
+      "label": "The browser sends the name field",
+      "failHelp": "A field without a name attribute is not sent. An id is not enough."
+    },
+    {
+      "id": "student",
+      "label": "The answer shows the student's name",
+      "failHelp": "The name in the form and in getParameter() must be the same."
+    },
+    {
+      "id": "type",
+      "label": "The answer shows the ticket type",
+      "failHelp": "Compare the select field with getParameter() for the type."
+    },
+    {
+      "id": "empty",
+      "label": "An empty name is refused",
+      "failHelp": "Keep the test for an empty name."
+    }
+  ],
+  "hints": [
+    "Follow the data: the form field, its name, and then getParameter(). There are two mistakes.",
+    "The input has an id but no name. The type is read with a name that is not in the form.",
+    "<input name='student'>\n...\nString type = request.getParameter(\"type\");"
+  ],
+  "exam": {
+    "definition": "**HttpServletRequest** holds everything that the browser sends, and **HttpServletResponse** holds everything that the servlet sends back.",
+    "question": "Explain the request and response interfaces of servlets. How does a servlet read form parameters?",
+    "answer": "ServletRequest and ServletResponse are general interfaces in javax.servlet. HttpServletRequest and HttpServletResponse extend them for HTTP. The container creates both objects for each request and passes them to service(), doGet() or doPost(). Request methods: getParameter(name) returns one value or null, getParameterValues(name) returns all values of a name, getParameterNames() returns all names, and getMethod(), getHeader(), getCookies() and getSession() give HTTP details. Response methods: setContentType(), getWriter(), getOutputStream(), sendRedirect(), sendError() and addCookie(). For a form with `<input name=\"roll\">`, the servlet uses `String roll = request.getParameter(\"roll\");`. The value is always a String and must be changed with Integer.parseInt() for calculations. GET sends the data in the URL, and POST sends it in the body."
+  }
+}

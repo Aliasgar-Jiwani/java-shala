@@ -1,0 +1,297 @@
+[
+ {
+  "title": "Sell it twice",
+  "goal": "double",
+  "seats": 1,
+  "intro": "One seat is left. You decide which counter moves next. Make both counters sell the same seat.",
+  "tip": "Let both threads check before one of them sells.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "print ticket",
+      "do": "print"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "print ticket",
+      "do": "print"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The lost sale",
+  "goal": "double",
+  "seats": 5,
+  "intro": "seats-- is really two steps: read the number, and write it back. Make the count wrong.",
+  "tip": "Both threads must read the same number before one writes.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "n = seats",
+      "do": "read"
+     },
+     {
+      "text": "seats = n - 1",
+      "do": "write"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "n = seats",
+      "do": "read"
+     },
+     {
+      "text": "seats = n - 1",
+      "do": "write"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Protect the seat",
+  "goal": "protect",
+  "seats": 1,
+  "intro": "Choose the lines that go inside synchronized. The game then tries every possible order. Protect as little as you can.",
+  "tip": "The check and the sale must be one unit. Printing does not need the lock.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "greet the student",
+      "do": "print"
+     },
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "print ticket",
+      "do": "print"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "greet the student",
+      "do": "print"
+     },
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "print ticket",
+      "do": "print"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Three counters",
+  "goal": "double",
+  "seats": 2,
+  "intro": "Two seats and three counters. Sell more tickets than there are seats.",
+  "tip": "All three must check while seats is still more than 0.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     }
+    ]
+   },
+   {
+    "name": "Counter C",
+    "steps": [
+     {
+      "text": "if (seats > 0)",
+      "do": "check"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Make a deadlock",
+  "goal": "deadlock",
+  "seats": 5,
+  "intro": "To sell, a counter needs the printer and the cash box. The two counters take them in a different order. Make both wait for ever.",
+  "tip": "Give each thread its first lock before anyone takes a second one.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "lock the printer",
+      "do": "lock printer"
+     },
+     {
+      "text": "lock the cash box",
+      "do": "lock cash"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "release the cash box",
+      "do": "unlock cash"
+     },
+     {
+      "text": "release the printer",
+      "do": "unlock printer"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "lock the cash box",
+      "do": "lock cash"
+     },
+     {
+      "text": "lock the printer",
+      "do": "lock printer"
+     },
+     {
+      "text": "seats--",
+      "do": "sell"
+     },
+     {
+      "text": "release the printer",
+      "do": "unlock printer"
+     },
+     {
+      "text": "release the cash box",
+      "do": "unlock cash"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Break the deadlock",
+  "goal": "order",
+  "seats": 5,
+  "intro": "Choose the order of the locks in Counter B, so that a deadlock can never happen. The game tries every possible order of moves.",
+  "tip": "All threads should take the locks in the same order.",
+  "threads": [
+   {
+    "name": "Counter A",
+    "steps": [
+     {
+      "text": "lock the printer",
+      "do": "lock printer"
+     },
+     {
+      "text": "lock the cash box",
+      "do": "lock cash"
+     },
+     {
+      "text": "seats = seats - 1",
+      "do": "sell"
+     },
+     {
+      "text": "release the cash box",
+      "do": "unlock cash"
+     },
+     {
+      "text": "release the printer",
+      "do": "unlock printer"
+     }
+    ]
+   },
+   {
+    "name": "Counter B",
+    "steps": [
+     {
+      "text": "lock the cash box",
+      "do": "lock cash"
+     },
+     {
+      "text": "lock the printer",
+      "do": "lock printer"
+     },
+     {
+      "text": "seats = seats - 1",
+      "do": "sell"
+     },
+     {
+      "text": "release the printer",
+      "do": "unlock printer"
+     },
+     {
+      "text": "release the cash box",
+      "do": "unlock cash"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,91 @@
+{
+  "id": "2-3",
+  "unit": 2,
+  "order": 3,
+  "title": "Refuse a booking",
+  "short": "throw and throws",
+  "minutes": 15,
+  "syllabusTopics": [
+    "throw",
+    "throws",
+    "Throwable class",
+    "Exception classes"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "Someone booked minus 3 tickets, and the system accepted it. Someone else booked 50 tickets when only 5 were left. Please refuse such bookings with a clear reason.",
+  "lesson": {
+    "paragraphs": [
+      "You can create an exception yourself. `throw new IllegalArgumentException(\"Tickets must be 1 or more\");` stops the method and sends the object to the caller.",
+      "`throw` and `throws` look alike but do different jobs. **throw** is a statement inside a method. It throws one object. **throws** is part of the method heading. It warns callers that a checked exception may come out: `void book(int n) throws Exception`.",
+      "For a checked exception, the caller must catch it or declare `throws` too. Unchecked exceptions do not need `throws`.",
+      "Every exception is a **Throwable**. From it come the methods `getMessage()`, `printStackTrace()` and `toString()`, which gives the class name and the message."
+    ],
+    "example": "class Gate {\n    static void enter(int age) throws Exception {\n        if (age < 18) throw new Exception(\"Age is \" + age);\n        System.out.println(\"Welcome\");\n    }\n}\n// in main:\ntry {\n    Gate.enter(20);\n    Gate.enter(15);\n} catch (Exception e) { System.out.println(e.getMessage()); }",
+    "exampleOutput": "Welcome\nAge is 15"
+  },
+  "predict": {
+    "code": "class Shop {\n    static void sell(int n) { if (n < 1) throw new IllegalArgumentException(\"bad\"); }\n}\n// in main:\ntry { Shop.sell(0); System.out.println(\"sold\"); }\ncatch (RuntimeException e) { System.out.println(e); }",
+    "options": [
+      {
+        "text": "java.lang.IllegalArgumentException: bad",
+        "correct": true,
+        "why": "Printing an exception uses toString(): the class name, a colon and the message."
+      },
+      {
+        "text": "bad",
+        "why": "That is getMessage(). Printing the object gives the class name too."
+      },
+      {
+        "text": "sold",
+        "why": "sell(0) throws before \"sold\" can be printed."
+      }
+    ],
+    "prints": "java.lang.IllegalArgumentException: bad"
+  },
+  "files": [
+    {
+      "name": "Counter.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "good",
+      "label": "Normal bookings still work",
+      "failHelp": "Booking exactly the last seats is allowed."
+    },
+    {
+      "id": "low",
+      "label": "Less than 1 ticket is refused",
+      "failHelp": "throw new IllegalArgumentException(\"Tickets must be 1 or more\");"
+    },
+    {
+      "id": "many",
+      "label": "Too many tickets are refused with the real number",
+      "failHelp": "Join the text and seats: \"Only \" + seats + \" seats left\"."
+    },
+    {
+      "id": "keep",
+      "label": "A refused booking changes nothing",
+      "failHelp": "Test and throw before you change seats."
+    }
+  ],
+  "hints": [
+    "Write two if statements before the line that changes seats.",
+    "Inside each if, use throw new ...(\"message\").",
+    "if (tickets < 1) { throw new IllegalArgumentException(\"Tickets must be 1 or more\"); }\nif (tickets > seats) { throw new Exception(\"Only \" + seats + \" seats left\"); }"
+  ],
+  "exam": {
+    "definition": "**throw** is a statement that throws one exception object. **throws** in a method heading lists the checked exceptions that the method may pass to its caller.",
+    "question": "Differentiate between throw and throws with examples.",
+    "answer": "throw is used inside a method body to throw an exception: `throw new IOException(\"No file\");`. It is followed by one object, and the statements after it do not run. throws is used in the method heading to declare exceptions: `void read() throws IOException, SQLException`. It is followed by class names, and there can be many. A checked exception that is thrown must be caught in the method or declared with throws. The caller then handles it or declares it again. For unchecked exceptions, throws is optional. Both work with Throwable and its subclasses."
+  }
+}

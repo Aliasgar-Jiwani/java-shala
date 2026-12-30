@@ -1,0 +1,95 @@
+{
+  "id": "1-7",
+  "unit": 1,
+  "order": 7,
+  "title": "Wrong price printed",
+  "short": "Wrong price",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Method overriding",
+    "Dynamic method dispatch",
+    "final keyword",
+    "Abstract class"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "bugHunt": true,
+  "brief": "A VIP guest paid Rs 350, but the printed list says Rs 150. The program compiles without any error. Please find out why the VIP price is ignored.",
+  "lesson": {
+    "paragraphs": [
+      "**Overriding** means a subclass writes a method again with the **same name and the same parameters**. When you call it through a superclass variable, Java looks at the **real object** at run time and picks its version. This is **dynamic method dispatch**.",
+      "If the name or the parameters differ even a little, you have made a new method, and the old one still runs. Write `@Override` above the method. Then the compiler tells you if nothing is overridden.",
+      "An **abstract class** cannot be used with `new`. It can have abstract methods without a body, and each normal subclass must write them.",
+      "`final` stops change: a final variable keeps its value, a final method cannot be overridden, and a final class cannot be extended."
+    ],
+    "example": "abstract class Pass {\n    abstract int price();\n    void show() { System.out.println(\"Rs \" + price()); }\n}\nclass DayPass extends Pass {\n    @Override int price() { return 80; }\n}\n// in main:\nPass p = new DayPass();\np.show();",
+    "exampleOutput": "Rs 80"
+  },
+  "predict": {
+    "code": "class Ticket { String type() { return \"Normal\"; } }\nclass VIP extends Ticket { String type() { return \"VIP\"; } }\n// in main:\nTicket t = new VIP();\nSystem.out.println(t.type());",
+    "options": [
+      {
+        "text": "VIP",
+        "correct": true,
+        "why": "Java looks at the real object, which is a VIP, and not at the type of the variable."
+      },
+      {
+        "text": "Normal",
+        "why": "That would mean Java looks at the variable's type. For methods, it looks at the object."
+      },
+      {
+        "text": "It does not compile",
+        "why": "A superclass variable may point to a subclass object."
+      }
+    ],
+    "prints": "VIP"
+  },
+  "files": [
+    {
+      "name": "VIPTicket.java"
+    },
+    {
+      "name": "Ticket.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    },
+    {
+      "name": "NormalTicket.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "vip",
+      "label": "A VIP ticket costs Rs 350",
+      "failHelp": "Compare the method name in both classes, letter by letter."
+    },
+    {
+      "id": "normal",
+      "label": "A normal ticket still costs Rs 150",
+      "failHelp": "Change only the VIP class."
+    },
+    {
+      "id": "list",
+      "label": "The printed list is correct",
+      "failHelp": "Run the program and read both lines."
+    }
+  ],
+  "hints": [
+    "Which method does Main call? Does VIPTicket really have a method with that exact name?",
+    "Write @Override above the method in VIPTicket and press Run. The compiler will show the problem.",
+    "@Override\ndouble getPrice() {\n    return BASE + 200;\n}"
+  ],
+  "exam": {
+    "definition": "**Dynamic method dispatch** is the way Java chooses an overridden method at run time by looking at the real object, not at the type of the reference.",
+    "question": "What is method overriding? Explain dynamic method dispatch with a program.",
+    "answer": "Overriding means a subclass defines a method with the same name, parameters and return type as its superclass. When it is called through a superclass reference, the JVM decides at run time which version to run by looking at the actual object. This is dynamic method dispatch, or run-time polymorphism. Program: `class A { void show() { System.out.println(\"A\"); } } class B extends A { void show() { System.out.println(\"B\"); } }`. In main, `A ref = new B(); ref.show();` prints B. Methods marked final, static or private cannot be overridden. @Override asks the compiler to check that a method really overrides another."
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "unit": 2,
+  "notes": [
+    {
+      "title": "Exceptions",
+      "points": [
+        "**Throwable** has two branches: **Error** (serious) and **Exception**.",
+        "**Checked**: IOException, SQLException. Must be caught or declared. **Unchecked**: RuntimeException family.",
+        "Not caught: Java prints the type, the message and the **stack trace**, and the thread ends.",
+        "`try` risky code, `catch` handles one type, `finally` always runs.",
+        "Special type first, general type last.",
+        "`throw` throws one object. `throws` in the heading warns the caller.",
+        "Own exception: `class SeatException extends Exception { SeatException(String m) { super(m); } }`",
+        "Methods: getMessage(), printStackTrace(), toString()."
+      ]
+    },
+    {
+      "title": "Threads",
+      "points": [
+        "Two ways: **extend Thread** or **implement Runnable** (better, because the class can still extend another).",
+        "`start()` makes a new thread. A direct call of `run()` does not.",
+        "States: new, runnable, running, blocked or waiting, terminated.",
+        "`sleep(ms)` pauses, `join()` waits for the end, `isAlive()` tests, `interrupt()` wakes a sleeper.",
+        "Priority 1 to 10, normal 5. It is only a hint.",
+        "`suspend()`, `resume()`, `stop()` are deprecated. Use a flag or `interrupt()`."
+      ]
+    },
+    {
+      "title": "Working together",
+      "points": [
+        "**Race condition**: two threads change the same data and the result depends on timing.",
+        "`synchronized` method or block: one thread at a time, with the **lock** of the object.",
+        "`wait()` releases the lock and sleeps. `notify()` wakes one, `notifyAll()` wakes all.",
+        "They belong to class **Object** and need synchronized code. Wait in a **while** loop.",
+        "**Deadlock**: each thread holds a lock that the other needs. Avoid it with the same order of locks."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "marks": 2,
+      "question": "What is the difference between checked and unchecked exceptions?",
+      "answer": "Checked exceptions, such as IOException, are tested by the compiler and must be caught or declared. Unchecked exceptions are RuntimeException and its subclasses, and need not be declared.",
+      "checklist": [
+        "compiler tests checked ones",
+        "example of each"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the use of the finally block?",
+      "answer": "It holds code that always runs, with or without an exception. It is used to release resources such as files and connections.",
+      "checklist": [
+        "always runs",
+        "releases resources"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a stack trace?",
+      "answer": "It is the list of method calls that were active when an exception occurred, with file names and line numbers. The top line shows where it happened.",
+      "checklist": [
+        "list of calls",
+        "file and line"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the difference between start() and run()?",
+      "answer": "start() creates a new thread, which then calls run(). Calling run() directly runs the code in the current thread, without a new one.",
+      "checklist": [
+        "start makes a thread",
+        "run does not"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a race condition?",
+      "answer": "It is an error that occurs when two or more threads change shared data at the same time, so the result depends on their timing. Synchronization prevents it.",
+      "checklist": [
+        "shared data",
+        "depends on timing"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the difference between notify() and notifyAll()?",
+      "answer": "notify() wakes one thread that waits for the object, and Java chooses which one. notifyAll() wakes all waiting threads, and they compete for the lock.",
+      "checklist": [
+        "one thread",
+        "all threads"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "2-2",
+      "question": "Explain try, catch and finally with a suitable program. Can there be more than one catch block?",
+      "answer": "Code that may throw an exception is written in the try block. When an exception occurs, control moves to the first catch block whose type matches. The finally block always runs, with or without an exception, and is used to release resources. A try can have many catch blocks, but a subclass must come before its superclass. Program: `try { int a = 10 / 0; } catch (ArithmeticException e) { System.out.println(\"Cannot divide by zero\"); } catch (Exception e) { System.out.println(\"Other problem\"); } finally { System.out.println(\"Done\"); }`. It prints \"Cannot divide by zero\" and \"Done\".",
+      "checklist": [
+        "use of try",
+        "use of catch, with order",
+        "use of finally",
+        "program and output"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "2-5",
+      "question": "What is a thread? Explain the two ways to create a thread in Java. Which one is better, and why?",
+      "answer": "A thread is a separate path of execution within a process. Threads share the memory of the process. Way 1: extend Thread and override run(), then call start() on the object. `class A extends Thread { public void run() { } } new A().start();`. Way 2: implement Runnable and pass the object to a Thread. `class B implements Runnable { public void run() { } } new Thread(new B()).start();`. Runnable is better, because Java allows only one superclass, so the class can still extend another one. It also separates the work from the thread, and many threads can share one Runnable object. start() creates a new thread. A direct call to run() does not.",
+      "checklist": [
+        "definition of a thread",
+        "extending Thread",
+        "implementing Runnable",
+        "why Runnable is better"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "2-7",
+      "question": "Explain synchronization in Java with an example.",
+      "answer": "When several threads change the same data, the result can be wrong, because their steps mix. This is a race condition. Synchronization prevents it. Each object has a lock, also called a monitor. A thread must get the lock before it enters a synchronized method or block. Other threads that need the same lock wait until it is released. Example: `class Counter { int seats = 1; synchronized void book(String n) { if (seats > 0) { seats--; System.out.println(n + \" booked\"); } else System.out.println(\"House full\"); } }`. If two threads call book() on one object, only one books the seat, and the other prints House full. A block `synchronized (this) { }` protects only a few lines and reduces waiting. A static synchronized method uses the lock of the class.",
+      "checklist": [
+        "race condition",
+        "lock of the object",
+        "synchronized method and block",
+        "example"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "2-6",
+      "question": "Explain isAlive(), join() and thread priorities. Why are suspend(), resume() and stop() deprecated?",
+      "answer": "isAlive() returns true if the thread has been started and has not ended. join() makes the calling thread wait for another thread to finish. It can also take a time limit in milliseconds. Priority is a value from 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY), with 5 as NORM_PRIORITY. setPriority() gives a hint to the scheduler, but the order is not guaranteed. stop() ends a thread at any point and releases its locks, so shared data may be left half changed. suspend() keeps the locks while the thread is paused, so other threads can wait for ever. resume() is useful only with suspend(). For this reason all three are deprecated. The safe way is a volatile flag or interrupt().",
+      "checklist": [
+        "isAlive() and join()",
+        "priorities",
+        "why stop() is unsafe",
+        "why suspend() is unsafe"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain exception handling in Java with try, catch, finally, throw and throws. Write a program that uses your own exception class.",
+      "answer": "An **exception** is an event that breaks the normal flow of a program. Exception handling lets the program react and continue. All exceptions come from Throwable. Errors are serious and are not handled. Checked exceptions must be handled or declared, and unchecked exceptions (RuntimeException) need not be.\n\n**try** holds the statements that may fail. **catch** handles one type of exception, and there can be many, with subclasses first. **finally** always runs and releases resources. **throw** throws one exception object. **throws** in a method heading declares the checked exceptions that the method may pass on.\n\n**Own exception:** extend Exception and pass the message to super().\n\n**Program:** `class SeatException extends Exception { SeatException(String m) { super(m); } }`\n`class Counter { int seats = 2; void book(int n) throws SeatException { if (n > seats) throw new SeatException(\"Only \" + seats + \" left\"); seats -= n; System.out.println(\"Booked \" + n); } }`\n`class Test { public static void main(String[] a) { Counter c = new Counter(); try { c.book(1); c.book(5); } catch (SeatException e) { System.out.println(e.getMessage()); } finally { System.out.println(\"Counter closed\"); } } }`\n\n**Output:** Booked 1, Only 1 left, Counter closed.\n\n**Advantages:** normal code and error code are separate, errors can be passed up to the caller, and related errors can be grouped by class.",
+      "checklist": [
+        "meaning and hierarchy (2)",
+        "try, catch, finally (3)",
+        "throw and throws (2)",
+        "own class and program (2)",
+        "output (1)"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain the life cycle of a thread. Describe synchronization and inter-thread communication with the producer and consumer problem.",
+      "answer": "**Life cycle.** New: the Thread object exists, but start() has not been called. Runnable: start() was called, and the thread is ready to run. Running: the scheduler has chosen it, and run() is executing. Blocked or waiting: it waits for a lock, sleeps, or has called wait() or join(). Terminated: run() has ended.\n\n**Synchronization.** When threads share data, a race condition can occur. A synchronized method or block takes the lock of the object, so only one thread at a time can run it. The others wait.\n\n**Inter-thread communication.** wait() releases the lock and makes the thread wait. notify() wakes one waiting thread, and notifyAll() wakes all. They are methods of Object and must be called in synchronized code.\n\n**Producer and consumer:** `class Buffer { int item; boolean full = false; synchronized void put(int n) throws InterruptedException { while (full) wait(); item = n; full = true; System.out.println(\"Put \" + n); notifyAll(); } synchronized int get() throws InterruptedException { while (!full) wait(); full = false; System.out.println(\"Got \" + item); notifyAll(); return item; } }`\n\nThe producer thread calls put() in a loop, and the consumer thread calls get(). The producer waits while the buffer is full, and the consumer waits while it is empty. The output alternates: Put 1, Got 1, Put 2, Got 2.\n\nThe test uses while and not if, because the condition must be checked again after waking. A **deadlock** occurs if each thread waits for a lock that the other holds.",
+      "checklist": [
+        "states with diagram (3)",
+        "synchronization (2)",
+        "wait, notify, notifyAll (2)",
+        "program (3)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which class is at the top of all exceptions and errors?",
+      "options": [
+        "Throwable",
+        "Exception",
+        "Error"
+      ],
+      "answer": 0,
+      "why": "Both Exception and Error extend Throwable."
+    },
+    {
+      "question": "Which one is a checked exception?",
+      "options": [
+        "NullPointerException",
+        "IOException",
+        "ArithmeticException"
+      ],
+      "answer": 1,
+      "why": "The other two are RuntimeExceptions, so they are unchecked."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "try {\n    System.out.print(\"A\");\n    int x = 5 / 0;\n    System.out.print(\"B\");\n} catch (ArithmeticException e) {\n    System.out.print(\"C\");\n} finally {\n    System.out.print(\"D\");\n}",
+      "options": [
+        "ABCD",
+        "AC",
+        "ACD"
+      ],
+      "answer": 2,
+      "why": "The exception jumps over B. finally always runs."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "try {\n    String s = null;\n    s.length();\n} catch (ArithmeticException e) {\n    System.out.println(\"Math\");\n} catch (RuntimeException e) {\n    System.out.println(\"Runtime\");\n}",
+      "options": [
+        "Runtime",
+        "Math",
+        "It does not compile"
+      ],
+      "answer": 0,
+      "why": "A NullPointerException is a RuntimeException, so the second catch fits."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "try {\n    throw new Exception(\"x\");\n} catch (Exception e) {\n    System.out.println(\"1\");\n} catch (RuntimeException e) {\n    System.out.println(\"2\");\n}",
+      "options": [
+        "1",
+        "It does not compile",
+        "2"
+      ],
+      "answer": 1,
+      "why": "The general type comes first, so the second catch can never run."
+    },
+    {
+      "question": "When does the finally block not help?",
+      "options": [
+        "When there is a return in try",
+        "When the exception is not caught",
+        "When the JVM is ended with System.exit()"
+      ],
+      "answer": 2,
+      "why": "finally runs in the other two cases, but not after System.exit()."
+    },
+    {
+      "question": "What does throws in a method heading mean?",
+      "options": [
+        "The method may pass this exception to its caller",
+        "The method always throws this exception",
+        "The method handles this exception"
+      ],
+      "answer": 0,
+      "why": "It is a warning to the caller and to the compiler."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "try {\n    Object o = \"text\";\n    Integer n = (Integer) o;\n} catch (ClassCastException e) {\n    System.out.println(\"Wrong type\");\n}",
+      "options": [
+        "text",
+        "Wrong type",
+        "It does not compile"
+      ],
+      "answer": 1,
+      "why": "The cast compiles, but at run time the object is a String."
+    },
+    {
+      "question": "Your own checked exception should extend",
+      "options": [
+        "Error",
+        "Object",
+        "Exception"
+      ],
+      "answer": 2,
+      "why": "A class that extends Exception, but not RuntimeException, is checked."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "try { Integer.parseInt(\"4a\"); }\ncatch (NumberFormatException e) { System.out.println(\"Not a number\"); }",
+      "options": [
+        "Not a number",
+        "4",
+        "4a"
+      ],
+      "answer": 0,
+      "why": "The text has a letter, so parseInt() throws a NumberFormatException."
+    },
+    {
+      "question": "Which method starts a new thread?",
+      "options": [
+        "run()",
+        "start()",
+        "main()"
+      ],
+      "answer": 1,
+      "why": "start() creates the thread, and the thread then calls run()."
+    },
+    {
+      "question": "Why is Runnable often better than extending Thread?",
+      "options": [
+        "It runs faster",
+        "It needs no run() method",
+        "The class can still extend another class"
+      ],
+      "answer": 2,
+      "why": "Java allows only one superclass, but many interfaces."
+    },
+    {
+      "question": "What happens if you call start() twice on the same Thread object?",
+      "options": [
+        "An IllegalThreadStateException",
+        "The thread runs twice",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "A thread can be started only once."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "Thread t = new Thread(() -> System.out.print(\"B\"));\nSystem.out.print(\"A\");\nt.start();\nt.join();\nSystem.out.print(\"C\");",
+      "options": [
+        "ACB",
+        "ABC",
+        "BAC"
+      ],
+      "answer": 1,
+      "why": "t starts after A, and join() waits for B before C."
+    },
+    {
+      "question": "What does join() do?",
+      "options": [
+        "It joins two threads into one",
+        "It starts a thread",
+        "It waits until the other thread has ended"
+      ],
+      "answer": 2,
+      "why": "The current thread waits, not the other one."
+    },
+    {
+      "question": "What is the normal priority of a thread?",
+      "options": [
+        "5",
+        "1",
+        "10"
+      ],
+      "answer": 0,
+      "why": "MIN is 1, NORM is 5 and MAX is 10."
+    },
+    {
+      "question": "Why is stop() deprecated?",
+      "options": [
+        "It is too slow",
+        "It can leave shared data half changed",
+        "It works only on Windows"
+      ],
+      "answer": 1,
+      "why": "The thread ends at any point and releases its locks."
+    },
+    {
+      "question": "What is the safe way to end a thread?",
+      "options": [
+        "stop()",
+        "Set the thread to null",
+        "A flag that the thread tests, or interrupt()"
+      ],
+      "answer": 2,
+      "why": "The thread itself ends its work in a clean way."
+    },
+    {
+      "question": "What does a synchronized method lock?",
+      "options": [
+        "The object on which it is called",
+        "The whole program",
+        "Only the variables in the method"
+      ],
+      "answer": 0,
+      "why": "Two different objects have two different locks."
+    },
+    {
+      "question": "Two threads call a synchronized method on two different objects. What happens?",
+      "options": [
+        "One must wait",
+        "Both run at the same time",
+        "An exception occurs"
+      ],
+      "answer": 1,
+      "why": "Each object has its own lock."
+    },
+    {
+      "question": "In which class are wait() and notify()?",
+      "options": [
+        "Thread",
+        "Runnable",
+        "Object"
+      ],
+      "answer": 2,
+      "why": "Every object has a lock, so every object has these methods."
+    },
+    {
+      "question": "wait() is called without synchronized. What happens?",
+      "options": [
+        "An IllegalMonitorStateException",
+        "The thread waits for ever",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "The thread must own the lock of the object."
+    },
+    {
+      "question": "What does wait() do with the lock?",
+      "options": [
+        "It keeps the lock",
+        "It releases the lock",
+        "It makes a new lock"
+      ],
+      "answer": 1,
+      "why": "That is the difference from sleep(), which keeps its locks."
+    },
+    {
+      "question": "Why do we wait in a while loop and not with if?",
+      "options": [
+        "while is faster",
+        "if does not compile there",
+        "The condition must be tested again after waking"
+      ],
+      "answer": 2,
+      "why": "Another thread may have changed the data in between."
+    },
+    {
+      "question": "Thread 1 holds A and wants B. Thread 2 holds B and wants A. This is",
+      "options": [
+        "a deadlock",
+        "a race condition",
+        "a stack trace"
+      ],
+      "answer": 0,
+      "why": "Both wait for ever. Taking the locks in the same order avoids it."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "Thread t = new Thread(() -> { });\nSystem.out.print(t.isAlive() + \" \");\nt.start();\nt.join();\nSystem.out.print(t.isAlive());",
+      "options": [
+        "true false",
+        "false false",
+        "false true"
+      ],
+      "answer": 1,
+      "why": "Before start() and after the end, a thread is not alive."
+    }
+  ]
+}

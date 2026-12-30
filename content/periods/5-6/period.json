@@ -1,0 +1,92 @@
+{
+  "id": "5-6",
+  "unit": 5,
+  "order": 6,
+  "title": "Remember the student",
+  "short": "Cookies",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Cookies"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "helper",
+  "helperNote": "Here we use a practice server. The table under the page shows the cookies of the practice browser.",
+  "brief": "Students must type their name on every page. Please remember the name after the first time, and greet them when they come back tomorrow.",
+  "lesson": {
+    "paragraphs": [
+      "HTTP has no memory. For the server, each request is a new stranger. A **cookie** is a small text that the server gives to the browser. The browser keeps it and sends it back with every later request to the same site.",
+      "To send one: `Cookie c = new Cookie(\"student\", \"Aarti\"); response.addCookie(c);`. Add it before you print the page.",
+      "`c.setMaxAge(seconds)` decides how long it lives. Without it, the cookie ends when the browser closes. `setMaxAge(0)` deletes it.",
+      "To read: `Cookie[] all = request.getCookies();`. It is **null** if there are no cookies, so test this first. Then look for the right name in a loop.",
+      "The user can see, change and block cookies. So never keep passwords or prices in them. A cookie holds only about 4 KB."
+    ],
+    "example": "class Colour extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        Cookie[] all = q.getCookies();\n        a.getWriter().print(all == null ? \"no cookie\" : all[0].getName() + \"=\" + all[0].getValue());\n        a.addCookie(new Cookie(\"colour\", \"blue\"));\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer.Browser b = new in.javashala.lab.PracticeServer().add(\"/c\", new Colour()).browser();\nSystem.out.println(b.get(\"/c\").body);\nSystem.out.println(b.get(\"/c\").body);",
+    "exampleOutput": "no cookie\ncolour=blue",
+    "diagram": "flow: Response: Set-Cookie student=Aarti | Browser keeps it | Next request: Cookie student=Aarti | Servlet reads it"
+  },
+  "predict": {
+    "code": "Cookie c = new Cookie(\"student\", \"Aarti\");\nSystem.out.println(c.getMaxAge() + \" \" + c.getValue());",
+    "options": [
+      {
+        "text": "-1 Aarti",
+        "correct": true,
+        "why": "-1 means: keep it until the browser closes. This is the default."
+      },
+      {
+        "text": "0 Aarti",
+        "why": "0 would tell the browser to delete the cookie."
+      },
+      {
+        "text": "null Aarti",
+        "why": "The age is an int, so it cannot be null."
+      }
+    ],
+    "prints": "-1 Aarti"
+  },
+  "files": [
+    {
+      "name": "HomeServlet.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "page",
+  "page": "/fest/home",
+  "checks": [
+    {
+      "id": "first",
+      "label": "The first visit works without cookies",
+      "failHelp": "getCookies() is null when there are none. Test this before the loop."
+    },
+    {
+      "id": "cookie",
+      "label": "The browser gets a cookie named student",
+      "failHelp": "response.addCookie(new Cookie(\"student\", ...))"
+    },
+    {
+      "id": "back",
+      "label": "The page greets the student on the next visit",
+      "failHelp": "Look for the cookie and store its value in known."
+    },
+    {
+      "id": "name",
+      "label": "Only the cookie \"student\" is used",
+      "failHelp": "Compare c.getName() with equals(\"student\")."
+    }
+  ],
+  "hints": [
+    "One half writes the cookie, and the other half reads it.",
+    "Write: new Cookie(...), setMaxAge(...), addCookie(...). Read: getCookies(), test for null, then loop.",
+    "Cookie cookie = new Cookie(\"student\", typed.trim());\ncookie.setMaxAge(7 * 24 * 60 * 60);\nresponse.addCookie(cookie);\n...\nCookie[] all = request.getCookies();\nif (all != null) {\n    for (Cookie c : all) { if (c.getName().equals(\"student\")) known = c.getValue(); }\n}"
+  ],
+  "exam": {
+    "definition": "A **cookie** is a small piece of text that a server stores in the user's browser and that the browser sends back with later requests.",
+    "question": "What are cookies? Write servlet code to create a cookie and to read it. State their advantages and limits.",
+    "answer": "A cookie is a name and value pair that the server sends in the response. The browser stores it and returns it with each later request, so the server can recognize the user. Types: a session cookie ends when the browser closes, and a persistent cookie lasts until its maximum age. Create: `Cookie c = new Cookie(\"user\", \"Asha\"); c.setMaxAge(3600); response.addCookie(c);`. Read: `Cookie[] all = request.getCookies(); if (all != null) for (Cookie k : all) if (k.getName().equals(\"user\")) out.println(k.getValue());`. Delete it with setMaxAge(0). Advantages: simple, stored on the client, and no memory needed on the server. Limits: the user can disable or change them, they hold only about 4 KB of text, and they are not safe for secret data."
+  }
+}

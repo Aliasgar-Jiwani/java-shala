@@ -1,0 +1,84 @@
+{
+  "id": "1-5",
+  "unit": 1,
+  "order": 5,
+  "title": "Make a ticket code",
+  "short": "Ticket code",
+  "minutes": 15,
+  "syllabusTopics": [
+    "String",
+    "StringBuffer"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "Each ticket needs a short code for the gate. Take the first three letters of the name in capitals, a dash, and the ticket number with three digits. Aarti with ticket 7 becomes AAR-007.",
+  "lesson": {
+    "paragraphs": [
+      "A **String** cannot change after it is made. Methods such as `toUpperCase()` return a **new** String, so you must store the result. Useful methods: `length()`, `charAt(i)`, `substring(from, to)`, `trim()`, `equals()` and `indexOf()`. Compare text with `equals()`. The operator `==` only asks whether both are the same object.",
+      "A **StringBuffer** can change. `append()`, `insert()`, `reverse()` and `deleteCharAt()` work on the same object, so it is better when you build text in many steps. Change it to a String with `toString()`.",
+      "StringBuffer is synchronized. `StringBuilder` has the same methods without that, and new programs use it when only one thread builds the text."
+    ],
+    "example": "String fest = \"aarambh\";\nfest.toUpperCase();\nSystem.out.println(fest);\nSystem.out.println(fest.substring(0, 3).toUpperCase());\n\nStringBuffer code = new StringBuffer(\"26\");\ncode.append(\"-A\").insert(0, \"F\");\nSystem.out.println(code + \" has \" + code.length());",
+    "exampleOutput": "aarambh\nAAR\nF26-A has 5"
+  },
+  "predict": {
+    "code": "String a = \"VIP\";\nString b = new String(\"VIP\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+    "options": [
+      {
+        "text": "false true",
+        "correct": true,
+        "why": "new makes a second object, so == is false. The letters are the same, so equals() is true."
+      },
+      {
+        "text": "true true",
+        "why": "== is true only for the same object. new always makes another one."
+      },
+      {
+        "text": "true false",
+        "why": "It is the other way round. equals() compares the letters."
+      }
+    ],
+    "prints": "false true"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "letters",
+      "label": "Starts with three capital letters",
+      "failHelp": "substring(0, 3) takes positions 0, 1 and 2."
+    },
+    {
+      "id": "one",
+      "label": "Ticket 7 becomes 007",
+      "failHelp": "A number below 10 needs two zeros."
+    },
+    {
+      "id": "two",
+      "label": "Ticket 45 becomes 045",
+      "failHelp": "A number from 10 to 99 needs one zero."
+    },
+    {
+      "id": "three",
+      "label": "Ticket 128 stays 128",
+      "failHelp": "A number of 100 or more needs no zero."
+    }
+  ],
+  "hints": [
+    "Build the code in three parts with sb.append().",
+    "Use name.substring(0, 3).toUpperCase() for the letters, and if statements for the zeros.",
+    "sb.append(name.substring(0, 3).toUpperCase()).append(\"-\");\nif (number < 100) sb.append(\"0\");\nif (number < 10) sb.append(\"0\");\nsb.append(number);"
+  ],
+  "exam": {
+    "definition": "**String** is an immutable class: its text cannot change. **StringBuffer** is a mutable, synchronized class for text that changes.",
+    "question": "Differentiate between String and StringBuffer. Give an example of each.",
+    "answer": "String objects are immutable. Every change makes a new object, so many changes waste memory. StringBuffer objects are mutable. append(), insert(), reverse() and delete() change the same object, so repeated changes are faster. StringBuffer is synchronized and safe for threads. String overrides equals() to compare text, but StringBuffer does not. Example: `String s = \"Fest\"; s.concat(\"2026\");` leaves s as Fest. `StringBuffer b = new StringBuffer(\"Fest\"); b.append(\"2026\");` changes b to Fest2026."
+  }
+}

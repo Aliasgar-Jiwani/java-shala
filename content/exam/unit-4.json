@@ -1,0 +1,441 @@
+{
+  "unit": 4,
+  "notes": [
+    {
+      "title": "AWT and events",
+      "points": [
+        "**AWT** parts are heavyweight: they use the operating system. **Swing** parts are lightweight: Java draws them.",
+        "**Delegation event model**: source, event, listener. Register with `addXxxListener()`.",
+        "Button: ActionEvent, ActionListener, `actionPerformed()`. Mouse: MouseListener. Keys: KeyListener. Window: WindowListener.",
+        "**Adapter** classes, such as WindowAdapter, give empty methods."
+      ]
+    },
+    {
+      "title": "Layouts",
+      "points": [
+        "**FlowLayout**: a row, default of Panel and JPanel.",
+        "**BorderLayout**: NORTH, SOUTH, EAST, WEST, CENTER, default of Frame and JFrame. One part in each region.",
+        "**GridLayout(rows, cols)**: equal cells. CardLayout: one card at a time. GridBagLayout: flexible grid.",
+        "Set it with `setLayout()`."
+      ]
+    },
+    {
+      "title": "Swing parts",
+      "points": [
+        "JFrame, JPanel, JLabel, JButton. JTextField one line, JTextArea many lines.",
+        "Text area, table and list go into a **JScrollPane**.",
+        "JComboBox: `getSelectedItem()`. JList: `getSelectedValue()`.",
+        "Menu: JMenuBar, JMenu, JMenuItem, `frame.setJMenuBar(bar)`.",
+        "JOptionPane: showMessageDialog, showConfirmDialog, showInputDialog. JDialog can be modal.",
+        "JTable with DefaultTableModel: `model.addRow(...)`. JTabbedPane: `addTab()`. JSplitPane: two parts.",
+        "JDesktopPane holds JInternalFrame. Needs setSize(), setVisible(true) and add()."
+      ]
+    },
+    {
+      "title": "JDBC steps",
+      "points": [
+        "Load driver, getConnection, statement, execute, ResultSet, close.",
+        "`executeQuery()` for SELECT gives a ResultSet. `executeUpdate()` for the rest gives the number of rows.",
+        "`rs.next()` before the first read. Columns start at 1.",
+        "**PreparedStatement** with `?` is faster and stops SQL injection.",
+        "MySQL `jdbc:mysql://localhost:3306/db`, Oracle `jdbc:oracle:thin:@localhost:1521:xe`, Access `jdbc:ucanaccess://file`."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "marks": 2,
+      "question": "What is an event listener?",
+      "answer": "It is an object that implements a listener interface, such as ActionListener, and is registered with a source. Its method is called when the event occurs.",
+      "checklist": [
+        "implements an interface",
+        "registered with a source"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "Why are Swing components called lightweight?",
+      "answer": "They are drawn by Java itself and do not use a component of the operating system. So they look the same on every platform.",
+      "checklist": [
+        "drawn by Java",
+        "no OS component"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the default layout of JPanel and of JFrame?",
+      "answer": "JPanel uses FlowLayout. JFrame (its content pane) uses BorderLayout.",
+      "checklist": [
+        "FlowLayout",
+        "BorderLayout"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the difference between JTextField and JTextArea?",
+      "answer": "JTextField takes one line and creates an ActionEvent when Enter is pressed. JTextArea takes many lines and is usually placed in a JScrollPane.",
+      "checklist": [
+        "one line",
+        "many lines"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a modal dialog?",
+      "answer": "A modal dialog blocks its parent window until the user closes it. A modeless dialog lets the user work in both windows.",
+      "checklist": [
+        "blocks the parent",
+        "until it is closed"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the difference between executeQuery() and executeUpdate()?",
+      "answer": "executeQuery() runs a SELECT and returns a ResultSet. executeUpdate() runs INSERT, UPDATE, DELETE or DDL and returns the number of changed rows.",
+      "checklist": [
+        "SELECT, ResultSet",
+        "changes, number of rows"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "4-1",
+      "question": "Explain the delegation event model with event sources, event classes and listeners. Give an example.",
+      "answer": "In the delegation event model, a source creates an event and passes it to listeners that handle it. Sources are components, such as Button, TextField and Frame. Event classes describe what happened. ActionEvent is for a button press, MouseEvent for the mouse, KeyEvent for keys and WindowEvent for windows. All come from java.util.EventObject, and the AWT ones from AWTEvent. Listeners are interfaces, such as ActionListener with actionPerformed(). Steps: implement the interface, write its methods, and register with addXxxListener(). Example: `b.addActionListener(new ActionListener() { public void actionPerformed(ActionEvent e) { System.out.println(\"Clicked\"); } });`. Only registered listeners get events, which makes the model efficient. Adapter classes, such as WindowAdapter, give empty methods, so you write only those you need.",
+      "checklist": [
+        "source, event and listener",
+        "event classes",
+        "registration",
+        "example"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "4-2",
+      "question": "What is a layout manager? Explain FlowLayout, BorderLayout and GridLayout with examples.",
+      "answer": "A layout manager arranges components in a container automatically and arranges them again when the size changes. It is set with setLayout(). FlowLayout places components from left to right and starts a new row when there is no space. It is the default for Panel and JPanel. Example: `setLayout(new FlowLayout(FlowLayout.LEFT));`. BorderLayout divides the container into NORTH, SOUTH, EAST, WEST and CENTER, with one component in each. It is the default for Frame and JFrame. Example: `add(b, BorderLayout.SOUTH);`. GridLayout makes equal cells in rows and columns. Example: `setLayout(new GridLayout(2, 3));`. Others are CardLayout, which shows one card at a time, and GridBagLayout. setLayout(null) switches layouts off, and then you use setBounds(), but the window does not adapt.",
+      "checklist": [
+        "meaning of a layout manager",
+        "FlowLayout",
+        "BorderLayout",
+        "GridLayout, with code"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "4-3",
+      "question": "What are the advantages of Swing over AWT? Explain JFrame, JPanel, JLabel and JButton.",
+      "answer": "AWT components are heavyweight. They depend on the operating system, look different on each platform, and are few. Swing components are lightweight and drawn by Java, so they look the same everywhere. Swing has more components, such as JTable, JTree and JTabbedPane. It has a pluggable look and feel, supports icons, tooltips and borders, and follows the MVC design. JFrame is the main window, with a title, borders and a content pane. JPanel is a container that groups components and has FlowLayout by default. JLabel shows text or an image and does not react to clicks. JButton is a push button that creates an ActionEvent. Example: `JFrame f = new JFrame(\"Demo\"); f.add(new JButton(\"OK\")); f.setSize(200, 100); f.setVisible(true);`.",
+      "checklist": [
+        "advantages of Swing",
+        "JFrame",
+        "JPanel and JLabel",
+        "JButton with event"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "4-7",
+      "question": "Explain JDesktopPane and JInternalFrame with an example program.",
+      "answer": "They are used for multiple document interface (MDI) programs, where many windows open inside one main window. JDesktopPane is a layered container that manages the internal frames. JInternalFrame is like a JFrame but lives inside it. Its constructor takes a title and the options resizable, closable, maximizable and iconifiable. Program: `JFrame f = new JFrame(\"MDI\"); JDesktopPane desk = new JDesktopPane(); JInternalFrame in = new JInternalFrame(\"Doc 1\", true, true, true, true); in.setSize(200, 120); in.setLocation(20, 20); in.setVisible(true); desk.add(in); f.add(desk); f.setSize(400, 300); f.setVisible(true);`. An internal frame is not visible by default, and its size is zero. So setSize(), setVisible(true) and add() are all required.",
+      "checklist": [
+        "meaning of MDI",
+        "JDesktopPane",
+        "JInternalFrame and its options",
+        "size, visible, add"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain the delegation event model and layout managers. Write a Swing program that adds two numbers when a button is pressed.",
+      "answer": "**Delegation event model.** A **source** (for example a JButton) creates an **event** object (ActionEvent) when the user acts. The event is passed to the registered **listeners**. A listener implements an interface such as ActionListener and is registered with addActionListener(). Only registered listeners are told, so the model is efficient, and the program logic is separate from the screen. Other pairs are MouseEvent and MouseListener, KeyEvent and KeyListener, and WindowEvent and WindowListener. Adapter classes give empty methods.\n\n**Layout managers** arrange components and adapt to a new size. FlowLayout places them in rows and is the default of JPanel. BorderLayout has NORTH, SOUTH, EAST, WEST and CENTER and is the default of JFrame. GridLayout makes equal cells. CardLayout shows one card at a time, and GridBagLayout is a flexible grid.\n\n**Program:** `import java.awt.*; import java.awt.event.*; import javax.swing.*;`\n`class Adder extends JFrame implements ActionListener { JTextField a = new JTextField(5), b = new JTextField(5); JButton add = new JButton(\"Add\"); JLabel result = new JLabel(\"Result\"); Adder() { setLayout(new FlowLayout()); add(a); add(b); add(add); add(result); add.addActionListener(this); setSize(300, 120); setDefaultCloseOperation(EXIT_ON_CLOSE); setVisible(true); }`\n`public void actionPerformed(ActionEvent e) { try { int s = Integer.parseInt(a.getText()) + Integer.parseInt(b.getText()); result.setText(\"Sum: \" + s); } catch (NumberFormatException x) { result.setText(\"Enter numbers\"); } }`\n`public static void main(String[] args) { new Adder(); } }`\n\nThe text of the fields is changed to int, and the sum is shown in the label. Wrong input gives a message.",
+      "checklist": [
+        "event model with parts (3)",
+        "three layouts (3)",
+        "program (3)",
+        "handling wrong input (1)"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "What is JDBC? Explain its driver types and the steps to connect to a database. Write a program that inserts and shows records.",
+      "answer": "**JDBC** is the Java API for working with databases. It is in java.sql. The important types are DriverManager, Connection, Statement, PreparedStatement and ResultSet.\n\n**Driver types.** Type 1: the JDBC-ODBC bridge, removed in Java 8. Type 2: native API driver, needs a library of the database on the client. Type 3: network protocol driver, works through a middle server. Type 4: pure Java driver that talks directly to the database. It is the usual choice today.\n\n**Steps.** (1) Load the driver with Class.forName(). (2) Connect with DriverManager.getConnection(). (3) Create a statement. (4) Execute the SQL. (5) Process the ResultSet. (6) Close everything.\n\n**Program:** `Class.forName(\"com.mysql.cj.jdbc.Driver\"); Connection c = DriverManager.getConnection(\"jdbc:mysql://localhost:3306/college\", \"root\", \"password\");`\n`PreparedStatement p = c.prepareStatement(\"INSERT INTO student VALUES (?, ?)\"); p.setInt(1, 7); p.setString(2, \"Asha\"); System.out.println(p.executeUpdate() + \" row added\");`\n`ResultSet r = c.createStatement().executeQuery(\"SELECT roll, name FROM student\"); while (r.next()) { System.out.println(r.getInt(1) + \" \" + r.getString(2)); } c.close();`\n\n**Other databases.** Oracle: driver oracle.jdbc.OracleDriver, URL jdbc:oracle:thin:@localhost:1521:xe. MS Access: the UCanAccess driver with jdbc:ucanaccess://C:/data/college.accdb.\n\nPreparedStatement sends the values separately from the SQL. So it is safe against SQL injection and faster when repeated.",
+      "checklist": [
+        "meaning (1)",
+        "four driver types (3)",
+        "steps (2)",
+        "program (3)",
+        "other URLs (1)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which part of the event model creates the event?",
+      "options": [
+        "The source",
+        "The listener",
+        "The layout manager"
+      ],
+      "answer": 0,
+      "why": "A button is a source. The listener reacts."
+    },
+    {
+      "question": "Which method belongs to ActionListener?",
+      "options": [
+        "actionPressed()",
+        "actionPerformed()",
+        "buttonClicked()"
+      ],
+      "answer": 1,
+      "why": "It receives an ActionEvent."
+    },
+    {
+      "question": "You forgot addActionListener(). What happens when the button is pressed?",
+      "options": [
+        "An exception",
+        "The program does not compile",
+        "Nothing"
+      ],
+      "answer": 2,
+      "why": "Nobody is registered, so nobody is told."
+    },
+    {
+      "question": "What does an adapter class such as WindowAdapter give you?",
+      "options": [
+        "Empty versions of all listener methods",
+        "A ready window",
+        "A faster listener"
+      ],
+      "answer": 0,
+      "why": "You override only the methods that you need."
+    },
+    {
+      "question": "Which layout has five regions?",
+      "options": [
+        "FlowLayout",
+        "BorderLayout",
+        "GridLayout"
+      ],
+      "answer": 1,
+      "why": "NORTH, SOUTH, EAST, WEST and CENTER."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "JPanel p = new JPanel();\nSystem.out.println(p.getLayout() instanceof FlowLayout);",
+      "options": [
+        "false",
+        "It does not compile",
+        "true"
+      ],
+      "answer": 2,
+      "why": "FlowLayout is the default of a JPanel."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "JPanel p = new JPanel(new GridLayout(2, 3));\nfor (int i = 0; i < 6; i++) p.add(new JButton(\"\" + i));\nGridLayout g = (GridLayout) p.getLayout();\nSystem.out.println(g.getRows() + \" x \" + g.getColumns() + \" \" + p.getComponentCount());",
+      "options": [
+        "2 x 3 6",
+        "3 x 2 6",
+        "2 x 3 1"
+      ],
+      "answer": 0,
+      "why": "The first number is rows and the second is columns."
+    },
+    {
+      "question": "Two buttons are added to the same region of a BorderLayout. What do you see?",
+      "options": [
+        "Both, side by side",
+        "Only the last one",
+        "Only the first one"
+      ],
+      "answer": 1,
+      "why": "Each region shows one component."
+    },
+    {
+      "question": "Which class is heavyweight?",
+      "options": [
+        "javax.swing.JButton",
+        "javax.swing.JLabel",
+        "java.awt.Button"
+      ],
+      "answer": 2,
+      "why": "AWT parts use the operating system."
+    },
+    {
+      "question": "Which statement makes a program end when its window is closed?",
+      "options": [
+        "setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)",
+        "setVisible(false)",
+        "setSize(0, 0)"
+      ],
+      "answer": 0,
+      "why": "Without it, the window hides, but the program goes on."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "JButton b = new JButton(\"Sell\");\nb.addActionListener(e -> System.out.print(e.getActionCommand() + \" \"));\nb.doClick();\nb.setText(\"Buy\");\nb.doClick();",
+      "options": [
+        "Sell Sell",
+        "Sell Buy",
+        "Buy Buy"
+      ],
+      "answer": 1,
+      "why": "The action command is the text of the button, if you do not set another one."
+    },
+    {
+      "question": "How do you read the text of a JTextField as a number?",
+      "options": [
+        "field.getInt()",
+        "(int) field",
+        "Integer.parseInt(field.getText())"
+      ],
+      "answer": 2,
+      "why": "getText() always returns a String."
+    },
+    {
+      "question": "A JTextArea has no scroll bars. What do you do?",
+      "options": [
+        "Put it into a JScrollPane",
+        "Call setScroll(true)",
+        "Use a JTextField"
+      ],
+      "answer": 0,
+      "why": "add(new JScrollPane(area))"
+    },
+    {
+      "question": "What does this program print?",
+      "code": "JComboBox<String> c = new JComboBox<String>(new String[] {\"Normal\", \"VIP\"});\nSystem.out.println(c.getSelectedItem() + \" \" + c.getItemCount());",
+      "options": [
+        "null 2",
+        "Normal 2",
+        "VIP 2"
+      ],
+      "answer": 1,
+      "why": "A combo box selects its first item at the start."
+    },
+    {
+      "question": "What does getSelectedValue() of a JList return if nothing is chosen?",
+      "options": [
+        "The first item",
+        "An empty String",
+        "null"
+      ],
+      "answer": 2,
+      "why": "So test for null first."
+    },
+    {
+      "question": "In which order do you build a menu?",
+      "options": [
+        "Items into a menu, menu into the bar, bar into the frame",
+        "Bar into an item, item into the frame",
+        "Menu into the frame, frame into the bar"
+      ],
+      "answer": 0,
+      "why": "At the end, call frame.setJMenuBar(bar)."
+    },
+    {
+      "question": "Which JOptionPane method asks yes or no?",
+      "options": [
+        "showMessageDialog()",
+        "showConfirmDialog()",
+        "showInputDialog()"
+      ],
+      "answer": 1,
+      "why": "Compare the result with JOptionPane.YES_OPTION."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(new String[] {\"A\", \"B\"}, 0);\nm.addRow(new Object[] {\"x\", 5});\nSystem.out.println(m.getRowCount() + \" \" + m.getColumnCount() + \" \" + m.getValueAt(0, 1));",
+      "options": [
+        "2 1 5",
+        "1 2 x",
+        "1 2 5"
+      ],
+      "answer": 2,
+      "why": "One row, two columns. Row 0, column 1 holds 5."
+    },
+    {
+      "question": "Why does a JTable need a JScrollPane?",
+      "options": [
+        "To scroll, and to show the column names",
+        "To store its data",
+        "To change the font"
+      ],
+      "answer": 0,
+      "why": "Without it, the headings do not appear."
+    },
+    {
+      "question": "A JInternalFrame does not appear. Which reason is not possible?",
+      "options": [
+        "setVisible(true) is missing",
+        "The JFrame has a title",
+        "Its size is 0"
+      ],
+      "answer": 1,
+      "why": "It also has to be added to the JDesktopPane."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "JTabbedPane t = new JTabbedPane();\nt.addTab(\"One\", new JLabel(\"1\"));\nt.addTab(\"Two\", new JLabel(\"2\"));\nt.setSelectedIndex(1);\nSystem.out.println(t.getTitleAt(t.getSelectedIndex()));",
+      "options": [
+        "One",
+        "1",
+        "Two"
+      ],
+      "answer": 2,
+      "why": "Positions start at 0, so 1 is the second tab."
+    },
+    {
+      "question": "Which method runs a SELECT?",
+      "options": [
+        "executeQuery()",
+        "executeUpdate()",
+        "openQuery()"
+      ],
+      "answer": 0,
+      "why": "It returns a ResultSet."
+    },
+    {
+      "question": "What does executeUpdate() return?",
+      "options": [
+        "A ResultSet",
+        "The number of changed rows",
+        "true or false"
+      ],
+      "answer": 1,
+      "why": "For an INSERT of one row, it returns 1."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "Connection c = DriverManager.getConnection(\"jdbc:hsqldb:mem:q1\", \"sa\", \"\");\nStatement s = c.createStatement();\ns.executeUpdate(\"CREATE TABLE t (n INT)\");\ns.executeUpdate(\"INSERT INTO t VALUES (3), (9), (4)\");\nResultSet r = s.executeQuery(\"SELECT MAX(n), COUNT(*) FROM t\");\nr.next();\nSystem.out.println(r.getInt(1) + \" \" + r.getInt(2));\nc.close();",
+      "options": [
+        "3 9",
+        "4 3",
+        "9 3"
+      ],
+      "answer": 2,
+      "why": "Column 1 is the largest value and column 2 is the number of rows."
+    },
+    {
+      "question": "Why is PreparedStatement safer than Statement?",
+      "options": [
+        "Values are sent separately from the SQL text",
+        "It hides the password",
+        "It closes itself"
+      ],
+      "answer": 0,
+      "why": "So a value cannot change the meaning of the SQL."
+    },
+    {
+      "question": "Which URL is for MySQL?",
+      "options": [
+        "jdbc:oracle:thin:@localhost:1521:xe",
+        "jdbc:mysql://localhost:3306/fest",
+        "http://localhost/mysql"
+      ],
+      "answer": 1,
+      "why": "Each driver has its own form of URL, and all begin with jdbc:."
+    }
+  ]
+}

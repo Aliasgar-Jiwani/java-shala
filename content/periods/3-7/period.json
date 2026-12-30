@@ -1,0 +1,92 @@
+{
+  "id": "3-7",
+  "unit": 3,
+  "order": 7,
+  "title": "Seat count broadcast",
+  "short": "UDP broadcast",
+  "minutes": 18,
+  "syllabusTopics": [
+    "DatagramSocket class",
+    "DatagramPacket class"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "helper",
+  "helperNote": "Browsers do not allow raw sockets. Here the packets travel inside the memory of your browser. The Java code is the same as on a PC.",
+  "brief": "Three display boards show the seats that are left. Send them the new number each time it changes. If one message is lost, that is fine, because the next one comes soon.",
+  "lesson": {
+    "paragraphs": [
+      "**UDP** is like a postcard. There is no connection. You write the address on each packet and send it. It is fast, but a packet may be lost, arrive twice, or arrive in another order. It suits live scores, video calls and games.",
+      "A `DatagramSocket` sends and receives. The receiver gives a port number: `new DatagramSocket(6000)`. The sender may leave it out.",
+      "A `DatagramPacket` is one postcard. For sending, it needs the bytes, their length, the address and the port. For receiving, it needs only an empty byte array.",
+      "`receive()` waits for a packet. Afterwards use `getLength()`, because the array is usually bigger than the message: `new String(p.getData(), 0, p.getLength())`."
+    ],
+    "example": "DatagramSocket board = new DatagramSocket(6100);\nDatagramSocket sender = new DatagramSocket();\nbyte[] text = \"Gate 2 open\".getBytes();\nsender.send(new DatagramPacket(text, text.length, InetAddress.getByName(\"localhost\"), 6100));\n\nDatagramPacket p = new DatagramPacket(new byte[50], 50);\nboard.receive(p);\nSystem.out.println(new String(p.getData(), 0, p.getLength()) + \" (\" + p.getLength() + \" bytes)\");\nsender.close();\nboard.close();",
+    "exampleOutput": "Gate 2 open (11 bytes)",
+    "diagram": "flow: DatagramSocket | DatagramPacket (data, address, port) | Network, no connection | DatagramSocket.receive()"
+  },
+  "predict": {
+    "code": "DatagramSocket s = new DatagramSocket();\nbyte[] b = \"Hi\".getBytes();\ns.send(new DatagramPacket(b, b.length, InetAddress.getByName(\"localhost\"), 6999));\nSystem.out.println(\"Sent\");\ns.close();",
+    "options": [
+      {
+        "text": "Sent",
+        "correct": true,
+        "why": "Nobody listens on port 6999, but UDP does not check. The packet is simply lost."
+      },
+      {
+        "text": "A ConnectException",
+        "why": "That happens with TCP, which needs a connection first."
+      },
+      {
+        "text": "The program waits for ever",
+        "why": "send() does not wait for an answer."
+      }
+    ],
+    "prints": "Sent"
+  },
+  "files": [
+    {
+      "name": "SeatBoard.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "send",
+      "label": "Sends the right text",
+      "failHelp": "The packet needs data, data.length, address and port."
+    },
+    {
+      "id": "all",
+      "label": "Every board gets the message",
+      "failHelp": "Send one packet for each port in the array."
+    },
+    {
+      "id": "receive",
+      "label": "Reads the number from a packet",
+      "failHelp": "Use getLength(), or the text will have empty characters at the end."
+    },
+    {
+      "id": "prints",
+      "label": "All three boards show 42",
+      "failHelp": "Start with the check above that fails first."
+    }
+  ],
+  "hints": [
+    "Each board needs its own packet, because the port is written on the packet.",
+    "Use socket.send(packet) in a loop, and socket.receive(packet) once. Then make a String with getLength().",
+    "for (int port : ports) { socket.send(new DatagramPacket(data, data.length, address, port)); }\n...\nsocket.receive(packet);\nString text = new String(packet.getData(), 0, packet.getLength());\nreturn Integer.parseInt(text.substring(6).trim());"
+  ],
+  "exam": {
+    "definition": "A **datagram** is an independent message sent with UDP, without a connection and without a guarantee that it arrives.",
+    "question": "Explain DatagramSocket and DatagramPacket. How is UDP different from TCP?",
+    "answer": "DatagramSocket is a socket that sends and receives UDP packets with send(packet) and receive(packet). DatagramPacket holds one message: its bytes, their length, and for sending the address and port. Receiver: `DatagramSocket s = new DatagramSocket(6000); DatagramPacket p = new DatagramPacket(new byte[100], 100); s.receive(p);`. Sender: `s.send(new DatagramPacket(b, b.length, address, 6000));`. TCP needs a connection, delivers data completely and in order, and is slower. UDP has no connection, does not guarantee delivery or order, and is faster with less overhead. TCP suits web pages, email and file transfer. UDP suits live video, voice, DNS and games."
+  },
+  "pcLabSheet": "**You need:** JDK 8 or newer.\n1. Save SeatBoard.java and Main.java in one folder, compile with `javac *.java`, and run `java Main`.\n2. For two computers, write a receiver that opens `new DatagramSocket(6001)` and calls receive() in a loop.\n3. In the sender, change \"localhost\" to the address of the other computer.\n4. Start the sender without the receiver. It gives no error. That is UDP.\n5. If nothing arrives, allow Java in the firewall for UDP."
+}

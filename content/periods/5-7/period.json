@@ -1,0 +1,87 @@
+{
+  "id": "5-7",
+  "unit": 5,
+  "order": 7,
+  "title": "Keep the cart",
+  "short": "Session cart",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Session tracking"
+  ],
+  "outcomes": [
+    "CO5"
+  ],
+  "mode": "helper",
+  "helperNote": "Here we use a practice server. The table under the page shows the cookie JSESSIONID and what the server keeps in the session.",
+  "brief": "Students choose events on different pages. Now the cart is empty after every click. Worse, last year everybody saw the same cart. Each student needs a cart of their own.",
+  "lesson": {
+    "paragraphs": [
+      "**Session tracking** means: recognize the same user over many requests. There are four ways: cookies, **hidden form fields**, **URL rewriting** (the ID is added to each link), and the **HttpSession** object. HttpSession is the usual way.",
+      "`request.getSession()` returns the session of this visitor, or makes a new one. The data stays on the **server**. The browser gets only an ID, in a cookie named **JSESSIONID**.",
+      "Store an object with `session.setAttribute(\"cart\", list)`. Read it with `(List) session.getAttribute(\"cart\")`. It is null the first time.",
+      "A session ends after a time without requests (30 minutes in Tomcat), or when you call `session.invalidate()`, for example at logout.",
+      "Never keep one visitor's data in a field of the servlet. All visitors share that object."
+    ],
+    "example": "class Count extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        HttpSession s = q.getSession();\n        Integer n = (Integer) s.getAttribute(\"n\");\n        s.setAttribute(\"n\", n == null ? 1 : n + 1);\n        a.getWriter().print(\"Visit \" + s.getAttribute(\"n\"));\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer.Browser b = new in.javashala.lab.PracticeServer().add(\"/n\", new Count()).browser();\nb.get(\"/n\");\nSystem.out.println(b.get(\"/n\").body);",
+    "exampleOutput": "Visit 2",
+    "diagram": "flow: First request | Server makes a session and an ID | Cookie JSESSIONID=S1 | Next request with S1 | Server finds the same cart"
+  },
+  "predict": {
+    "code": "class Who extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(q.getSession().isNew() + \" \");\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer server = new in.javashala.lab.PracticeServer().add(\"/w\", new Who());\nin.javashala.lab.PracticeServer.Browser aarti = server.browser(), rahul = server.browser();\nSystem.out.println(aarti.get(\"/w\").body + aarti.get(\"/w\").body + rahul.get(\"/w\").body);",
+    "options": [
+      {
+        "text": "true false true",
+        "correct": true,
+        "why": "Aarti's second request brings her ID. Rahul uses another browser, so he gets a new session."
+      },
+      {
+        "text": "true false false",
+        "why": "Rahul's browser has no ID yet, so the server cannot know him."
+      },
+      {
+        "text": "true true true",
+        "why": "The second request of the same browser finds the old session."
+      }
+    ],
+    "prints": "true false true"
+  },
+  "files": [
+    {
+      "name": "CartServlet.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "page",
+  "page": "/fest/cart",
+  "checks": [
+    {
+      "id": "keeps",
+      "label": "The cart keeps two events",
+      "failHelp": "Store the list in the session with setAttribute(\"cart\", cart)."
+    },
+    {
+      "id": "own",
+      "label": "Two students have two carts",
+      "failHelp": "Do not use a field of the servlet. Use request.getSession()."
+    },
+    {
+      "id": "clear",
+      "label": "\"Empty the cart\" ends the session",
+      "failHelp": "Call session.invalidate(), and also make cart a new, empty list."
+    }
+  ],
+  "hints": [
+    "The list is new in every request. It must come from the session.",
+    "Use session.getAttribute(\"cart\"). If it is null, create the list and call setAttribute().",
+    "HttpSession session = request.getSession();\nList<String> cart = (List<String>) session.getAttribute(\"cart\");\nif (cart == null) {\n    cart = new ArrayList<String>();\n    session.setAttribute(\"cart\", cart);\n}\n...\nsession.invalidate();\ncart = new ArrayList<String>();"
+  ],
+  "exam": {
+    "definition": "**Session tracking** is a way to keep information about one user over many HTTP requests. **HttpSession** keeps it on the server and identifies the user by an ID.",
+    "question": "What is session tracking? Explain its techniques, with an example of HttpSession.",
+    "answer": "HTTP is stateless, so the server does not remember earlier requests. Session tracking keeps the state of a user. Techniques: (1) cookies, a small text stored in the browser. (2) Hidden form fields, `<input type=\"hidden\" name=\"id\" value=\"7\">`, which work only with forms. (3) URL rewriting, where the ID is added to each URL, which works even without cookies. (4) HttpSession, where the data stays on the server and only the ID JSESSIONID goes to the browser. Example: `HttpSession s = request.getSession(); s.setAttribute(\"user\", \"Asha\"); String u = (String) s.getAttribute(\"user\"); s.setMaxInactiveInterval(600); s.invalidate();`. getSession(false) returns null if there is no session. HttpSession can store any object and is safer than cookies, but it uses memory on the server."
+  }
+}

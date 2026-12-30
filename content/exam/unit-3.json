@@ -1,0 +1,443 @@
+{
+  "unit": 3,
+  "notes": [
+    {
+      "title": "Files and streams",
+      "points": [
+        "`File` describes a path. It does not create or read the file.",
+        "**Byte streams**: InputStream, OutputStream. For all data. **Character streams**: Reader, Writer. For text.",
+        "`read()` gives one byte (0 to 255), or **-1** at the end.",
+        "Buffer: `while ((n = in.read(buf)) != -1) out.write(buf, 0, n);`",
+        "`new FileOutputStream(\"a.txt\", true)` adds at the end. Always `close()`.",
+        "`BufferedReader.readLine()` gives a line, or **null** at the end."
+      ]
+    },
+    {
+      "title": "Serialization",
+      "points": [
+        "`implements Serializable` is a mark without methods. All parts must be serializable too.",
+        "`ObjectOutputStream.writeObject()` saves, `ObjectInputStream.readObject()` loads.",
+        "`transient` and static fields are not saved."
+      ]
+    },
+    {
+      "title": "Network basics",
+      "points": [
+        "IP address = computer. **Port** (0 to 65535) = program. DNS finds the address for a name.",
+        "`InetAddress`: getByName(), getLocalHost(), getHostName(), getHostAddress(). No constructor.",
+        "`URL` parts: protocol, host, port, file. `openConnection()` gives a **URLConnection**."
+      ]
+    },
+    {
+      "title": "Sockets",
+      "points": [
+        "**TCP**: connection, complete, in order. `ServerSocket.accept()` waits, `Socket` carries data.",
+        "**UDP**: no connection, may be lost, fast. `DatagramSocket` sends and receives `DatagramPacket`.",
+        "TCP server: ServerSocket, accept, streams, close. TCP client: Socket, streams, close."
+      ]
+    },
+    {
+      "title": "RMI",
+      "points": [
+        "Remote interface `extends Remote`, methods `throws RemoteException`.",
+        "Class extends `UnicastRemoteObject`. Server: `Naming.rebind()`. Client: `Naming.lookup()`.",
+        "**Stub** = stand-in at the client. Registry port **1099**."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "marks": 2,
+      "question": "What is a stream? Name its two types in Java.",
+      "answer": "A stream is an ordered flow of data between a program and a source or destination. The types are byte streams (InputStream, OutputStream) and character streams (Reader, Writer).",
+      "checklist": [
+        "flow of data",
+        "two types"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the use of the transient keyword?",
+      "answer": "A transient field is not saved during serialization. After reading, it has its default value. It is used for passwords and for data that has no meaning later.",
+      "checklist": [
+        "not saved",
+        "one use"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a port number?",
+      "answer": "It is a number from 0 to 65535 that identifies a program or service on a computer. For example, HTTP uses 80 and the RMI registry uses 1099.",
+      "checklist": [
+        "identifies a program",
+        "example"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What does the accept() method do?",
+      "answer": "accept() of ServerSocket waits until a client connects. Then it returns a Socket for the talk with this client.",
+      "checklist": [
+        "waits for a client",
+        "returns a Socket"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a datagram?",
+      "answer": "A datagram is an independent message sent with UDP. It carries its own address, and its arrival and order are not guaranteed.",
+      "checklist": [
+        "independent message",
+        "no guarantee"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a stub in RMI?",
+      "answer": "A stub is a client-side stand-in for the remote object. It sends the method call and arguments to the server and returns the result.",
+      "checklist": [
+        "client-side stand-in",
+        "sends the call"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "3-2",
+      "question": "Write a program to copy the content of one file to another with FileInputStream and FileOutputStream. Explain it.",
+      "answer": "Program: `import java.io.*; class Copy { public static void main(String[] a) throws IOException { FileInputStream in = new FileInputStream(\"one.txt\"); FileOutputStream out = new FileOutputStream(\"two.txt\"); int b; while ((b = in.read()) != -1) { out.write(b); } in.close(); out.close(); System.out.println(\"Copied\"); } }`. FileInputStream opens the source, and a FileNotFoundException occurs if it does not exist. FileOutputStream creates the target or empties an old one. read() returns the next byte as an int, or -1 at the end. Each byte is written with write(). At the end both streams are closed to free system resources. A buffer makes the copy faster.",
+      "checklist": [
+        "classes used",
+        "loop until -1",
+        "closing the streams",
+        "correct program"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "3-3",
+      "question": "What is serialization? Explain the use of the Serializable interface and the transient keyword.",
+      "answer": "Serialization writes the state of an object as a stream of bytes, so it can be stored in a file or sent over a network. The class must implement java.io.Serializable, a marker interface without methods. ObjectOutputStream.writeObject(obj) serializes, and ObjectInputStream.readObject() deserializes. All objects inside must be serializable too, or a NotSerializableException occurs. Fields marked transient, and static fields, are not saved. After deserialization a transient field has its default value. Example: `class User implements Serializable { String name; transient String password; }`. After reading, name is restored and password is null.",
+      "checklist": [
+        "definition",
+        "Serializable interface",
+        "writeObject and readObject",
+        "transient, with example"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "3-7",
+      "question": "Explain DatagramSocket and DatagramPacket. How is UDP different from TCP?",
+      "answer": "DatagramSocket is a socket that sends and receives UDP packets with send(packet) and receive(packet). DatagramPacket holds one message: its bytes, their length, and for sending the address and port. Receiver: `DatagramSocket s = new DatagramSocket(6000); DatagramPacket p = new DatagramPacket(new byte[100], 100); s.receive(p);`. Sender: `s.send(new DatagramPacket(b, b.length, address, 6000));`. TCP needs a connection, delivers data completely and in order, and is slower. UDP has no connection, does not guarantee delivery or order, and is faster with less overhead. TCP suits web pages, email and file transfer. UDP suits live video, voice, DNS and games.",
+      "checklist": [
+        "DatagramSocket",
+        "DatagramPacket",
+        "code for sending or receiving",
+        "two differences from TCP"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "3-5",
+      "question": "Explain the URL and URLConnection classes. Write a program that reads a web page.",
+      "answer": "The class URL represents a web address. It breaks the address into parts with getProtocol(), getHost(), getPort() and getFile(). openStream() opens the content. URLConnection is an abstract class that is returned by url.openConnection(). It gives details, such as getContentType(), getContentLength() and getDate(), and streams with getInputStream() and getOutputStream(). Program: `URL u = new URL(\"http://example.com/\"); URLConnection c = u.openConnection(); System.out.println(c.getContentType()); BufferedReader in = new BufferedReader(new InputStreamReader(c.getInputStream())); String s; while ((s = in.readLine()) != null) System.out.println(s); in.close();`. A wrong address causes a MalformedURLException.",
+      "checklist": [
+        "parts of a URL",
+        "methods of URLConnection",
+        "program",
+        "MalformedURLException"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain the I/O stream classes of Java. Write programs to copy a file and to save and read an object.",
+      "answer": "**Streams.** A stream carries data between a program and a file, the keyboard, memory or a network. The package java.io has two families.\n\n**Byte streams** work with 8-bit bytes and suit all data. The base classes are InputStream and OutputStream. Important subclasses: FileInputStream and FileOutputStream for files, BufferedInputStream for speed, DataInputStream for primitive types, and ObjectInputStream for objects.\n\n**Character streams** work with 16-bit Unicode characters and suit text. The base classes are Reader and Writer. Important subclasses: FileReader, FileWriter, BufferedReader with readLine(), and PrintWriter. InputStreamReader is the bridge from bytes to characters.\n\n**Copy a file:** `FileInputStream in = new FileInputStream(\"a.txt\"); FileOutputStream out = new FileOutputStream(\"b.txt\"); byte[] buf = new byte[1024]; int n; while ((n = in.read(buf)) != -1) { out.write(buf, 0, n); } in.close(); out.close();`\n\nread() returns the number of bytes, or -1 at the end.\n\n**Save and read an object:** `class Student implements Serializable { String name; transient String password; Student(String n, String p) { name = n; password = p; } }`\n`ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(\"s.dat\")); out.writeObject(new Student(\"Asha\", \"123\")); out.close();`\n`ObjectInputStream in = new ObjectInputStream(new FileInputStream(\"s.dat\")); Student s = (Student) in.readObject(); System.out.println(s.name + \" \" + s.password); in.close();`\n\n**Output:** Asha null. The password is transient, so it is not saved.",
+      "checklist": [
+        "byte streams (2)",
+        "character streams (2)",
+        "copy program (3)",
+        "object program (2)",
+        "output with transient (1)"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "Explain client and server programming with TCP sockets. Write a server and a client that exchange messages. Compare TCP and UDP.",
+      "answer": "**Sockets.** A socket is one end of a connection between two programs. TCP sockets are connection oriented: data arrives complete and in order.\n\n**Server steps:** create a ServerSocket with a port, call accept() to wait for a client, get the input and output streams of the Socket, exchange data, and close.\n**Client steps:** create a Socket with the host and the port, get its streams, exchange data, and close.\n\n**Server:** `ServerSocket ss = new ServerSocket(5000); Socket s = ss.accept(); BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream())); PrintWriter out = new PrintWriter(s.getOutputStream(), true); String name = in.readLine(); out.println(\"Hello \" + name); s.close(); ss.close();`\n\n**Client:** `Socket s = new Socket(\"localhost\", 5000); PrintWriter out = new PrintWriter(s.getOutputStream(), true); BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream())); out.println(\"Asha\"); System.out.println(in.readLine()); s.close();`\n\n**Output of the client:** Hello Asha. The server must start first, or the client gets a ConnectException. To serve many clients, the server calls accept() in a loop and starts a thread for each socket.\n\n**TCP and UDP.** TCP makes a connection first, but UDP does not. TCP guarantees delivery and order, but UDP does not. TCP is slower with more overhead, and UDP is faster. TCP uses Socket and ServerSocket, and UDP uses DatagramSocket and DatagramPacket. TCP suits web pages and files, and UDP suits live video and games.",
+      "checklist": [
+        "meaning of a socket (1)",
+        "steps (2)",
+        "server (2)",
+        "client (2)",
+        "comparison (3)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does new File(\"a.txt\") do?",
+      "options": [
+        "It describes a path, without creating a file",
+        "It creates an empty file",
+        "It opens the file for reading"
+      ],
+      "answer": 0,
+      "why": "Use createNewFile() or an output stream to create the file."
+    },
+    {
+      "question": "Which class suits copying a picture?",
+      "options": [
+        "FileReader",
+        "FileInputStream",
+        "BufferedReader"
+      ],
+      "answer": 1,
+      "why": "A picture is not text, so it needs a byte stream."
+    },
+    {
+      "question": "What does read() return at the end of a file?",
+      "options": [
+        "0",
+        "null",
+        "-1"
+      ],
+      "answer": 2,
+      "why": "0 is a valid byte. readLine() is the method that returns null."
+    },
+    {
+      "question": "What does readLine() return at the end of a file?",
+      "options": [
+        "null",
+        "-1",
+        "An empty String"
+      ],
+      "answer": 0,
+      "why": "An empty String means an empty line in the file."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "ByteArrayInputStream in = new ByteArrayInputStream(new byte[] {65, 66});\nSystem.out.println(in.read() + \" \" + (char) in.read());",
+      "options": [
+        "A B",
+        "65 B",
+        "65 66"
+      ],
+      "answer": 1,
+      "why": "read() returns an int. Only the second one is changed to a char."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "StringWriter w = new StringWriter();\nw.write(\"Fest\");\nw.write(33);\nSystem.out.println(w);",
+      "options": [
+        "Fest33",
+        "Fest",
+        "Fest!"
+      ],
+      "answer": 2,
+      "why": "write(int) writes the character with this code. 33 is the sign !."
+    },
+    {
+      "question": "What does the second value in new FileWriter(\"a.txt\", true) mean?",
+      "options": [
+        "New text is added at the end",
+        "The file is read-only",
+        "The text is written at once"
+      ],
+      "answer": 0,
+      "why": "Without true, the old content is deleted."
+    },
+    {
+      "question": "Which interface must a class implement to be saved as an object?",
+      "options": [
+        "Closeable",
+        "Serializable",
+        "Cloneable"
+      ],
+      "answer": 1,
+      "why": "It is a marker interface without methods."
+    },
+    {
+      "question": "Which fields are not serialized?",
+      "options": [
+        "private fields",
+        "final fields",
+        "transient and static fields"
+      ],
+      "answer": 2,
+      "why": "Private and final fields are saved as usual."
+    },
+    {
+      "question": "A Serializable class has a field whose class is not Serializable. What happens in writeObject()?",
+      "options": [
+        "A NotSerializableException",
+        "The field is left out",
+        "The program does not compile"
+      ],
+      "answer": 0,
+      "why": "The compiler does not test this. The exception names the class."
+    },
+    {
+      "question": "What is the value of a transient int after deserialization?",
+      "options": [
+        "-1",
+        "0",
+        "The old value"
+      ],
+      "answer": 1,
+      "why": "Fields that were not saved get the default value of their type."
+    },
+    {
+      "question": "Which method finds the IP address for a name?",
+      "options": [
+        "new InetAddress()",
+        "URL.getAddress()",
+        "InetAddress.getByName()"
+      ],
+      "answer": 2,
+      "why": "InetAddress has no public constructor."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "InetAddress a = InetAddress.getByAddress(\"lab\", new byte[] {10, 0, 0, 7});\nSystem.out.println(a.getHostName() + \" \" + a.getHostAddress());",
+      "options": [
+        "lab 10.0.0.7",
+        "10.0.0.7 lab",
+        "lab/10.0.0.7"
+      ],
+      "answer": 0,
+      "why": "The slash appears only if you print the object itself."
+    },
+    {
+      "question": "Which address always means \"this computer\"?",
+      "options": [
+        "192.168.0.1",
+        "127.0.0.1",
+        "0.0.0.255"
+      ],
+      "answer": 1,
+      "why": "It is the loopback address, also called localhost."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "URL u = new URL(\"http://fest.college:8080/book.html\");\nSystem.out.println(u.getPort() + \" \" + u.getFile());",
+      "options": [
+        "80 book.html",
+        "8080 book.html",
+        "8080 /book.html"
+      ],
+      "answer": 2,
+      "why": "getPort() gives the port that is written. getFile() starts with a slash."
+    },
+    {
+      "question": "new URL(\"fest.college\") gives",
+      "options": [
+        "a MalformedURLException",
+        "an UnknownHostException",
+        "a normal URL"
+      ],
+      "answer": 0,
+      "why": "The protocol, such as http://, is missing."
+    },
+    {
+      "question": "Which class waits for TCP clients?",
+      "options": [
+        "Socket",
+        "ServerSocket",
+        "DatagramSocket"
+      ],
+      "answer": 1,
+      "why": "Its method accept() returns a Socket for each client."
+    },
+    {
+      "question": "A client connects to a port where nobody listens. What happens?",
+      "options": [
+        "The client waits for ever",
+        "The server starts",
+        "A ConnectException"
+      ],
+      "answer": 2,
+      "why": "TCP refuses the connection at once."
+    },
+    {
+      "question": "Why do we write new PrintWriter(out, true)?",
+      "options": [
+        "println() then sends the data at once",
+        "It adds text at the end of a file",
+        "It makes the connection safe"
+      ],
+      "answer": 0,
+      "why": "true means auto flush."
+    },
+    {
+      "question": "Which protocol has no connection?",
+      "options": [
+        "TCP",
+        "UDP",
+        "HTTP"
+      ],
+      "answer": 1,
+      "why": "HTTP uses TCP."
+    },
+    {
+      "question": "A UDP packet is lost. What does the sender notice?",
+      "options": [
+        "An exception",
+        "An automatic second try",
+        "Nothing"
+      ],
+      "answer": 2,
+      "why": "UDP does not check the arrival."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "byte[] data = \"OK\".getBytes();\nDatagramPacket p = new DatagramPacket(new byte[10], 10);\np.setData(data);\nSystem.out.println(p.getLength());",
+      "options": [
+        "2",
+        "10",
+        "0"
+      ],
+      "answer": 0,
+      "why": "setData() also sets the length to the length of the new array."
+    },
+    {
+      "question": "For a live cricket score, which one suits best?",
+      "options": [
+        "TCP, because order never matters",
+        "UDP, because a lost message is soon replaced",
+        "Serialization"
+      ],
+      "answer": 1,
+      "why": "Speed matters more than a single lost message."
+    },
+    {
+      "question": "What must a remote interface extend?",
+      "options": [
+        "java.io.Serializable",
+        "java.rmi.Naming",
+        "java.rmi.Remote"
+      ],
+      "answer": 2,
+      "why": "And its methods must throw RemoteException."
+    },
+    {
+      "question": "Which port does the RMI registry normally use?",
+      "options": [
+        "1099",
+        "8080",
+        "3306"
+      ],
+      "answer": 0,
+      "why": "8080 is usual for Tomcat, and 3306 for MySQL."
+    },
+    {
+      "question": "Which call gives the client the remote object?",
+      "options": [
+        "Naming.rebind()",
+        "Naming.lookup()",
+        "accept()"
+      ],
+      "answer": 1,
+      "why": "The server uses rebind() to give the object a name."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "2-6",
+  "unit": 2,
+  "order": 6,
+  "title": "Wait for the counters",
+  "short": "join and stop",
+  "minutes": 18,
+  "syllabusTopics": [
+    "isAlive()",
+    "join()",
+    "Thread priorities",
+    "suspend()",
+    "resume()",
+    "stop()"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "legacyNote": "suspend(), resume() and stop() are unsafe and deprecated, and current Java no longer supports them. New programs use a flag or interrupt().",
+  "brief": "We print the day's total before the counters finish, so it is always wrong. Please wait for both counters. We also need a safe way to close a counter.",
+  "lesson": {
+    "paragraphs": [
+      "`t.join()` makes the current thread wait until `t` has ended. `t.isAlive()` tells you if a thread was started and has not ended yet.",
+      "**Priority** is a number from 1 to 10, and 5 is normal: `t.setPriority(Thread.MAX_PRIORITY)`. It is only a request to the scheduler. Never depend on it for the right order.",
+      "Old Java had `suspend()`, `resume()` and `stop()`. `stop()` could end a thread in the middle of a change and leave wrong data. `suspend()` could hold a lock for ever and cause a deadlock.",
+      "The safe way is a **flag**: a `volatile boolean` that the thread tests in its loop. `volatile` makes sure other threads see the new value. For a sleeping thread, call `interrupt()`."
+    ],
+    "example": "Thread t = new Thread(new Runnable() {\n    public void run() { System.out.println(\"Counting money\"); }\n});\nSystem.out.println(t.isAlive());\nt.start();\nt.join();\nSystem.out.println(t.isAlive() + \", priority \" + t.getPriority());",
+    "exampleOutput": "false\nCounting money\nfalse, priority 5"
+  },
+  "predict": {
+    "code": "class Work extends Thread {\n    int sum = 0;\n    public void run() { for (int i = 1; i <= 4; i++) sum += i; }\n}\n// in main:\nWork w = new Work();\nw.start();\nw.join();\nSystem.out.println(w.sum);",
+    "options": [
+      {
+        "text": "10, always",
+        "correct": true,
+        "why": "join() waits for the end of the thread, so the loop has finished. 1 + 2 + 3 + 4 = 10."
+      },
+      {
+        "text": "Any number from 0 to 10",
+        "why": "That could happen without join()."
+      },
+      {
+        "text": "0, always",
+        "why": "The main thread waits at join(), so it does not print too early."
+      }
+    ],
+    "prints": "10"
+  },
+  "files": [
+    {
+      "name": "Clerk.java"
+    },
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "sells",
+      "label": "An open counter still sells",
+      "failHelp": "Keep the loop running while open is true."
+    },
+    {
+      "id": "close",
+      "label": "close() ends the counter safely",
+      "failHelp": "The while condition must test open, and close() must set it to false."
+    },
+    {
+      "id": "wait",
+      "label": "dayTotal() waits for both counters",
+      "failHelp": "Call join() on a and on b before return."
+    },
+    {
+      "id": "safe",
+      "label": "The total does not change afterwards",
+      "failHelp": "If it changes, a thread was still selling."
+    }
+  ],
+  "hints": [
+    "The flag open already exists, but nobody reads it or changes it.",
+    "Add open && to the while condition. Set open = false in close(). Use join() twice in Main.",
+    "while (open && sold < 1000) { ... }\nvoid close() { open = false; }\n...\na.join();\nb.join();"
+  ],
+  "exam": {
+    "definition": "**join()** makes the calling thread wait until another thread ends. **isAlive()** returns true while a started thread has not ended.",
+    "question": "Explain isAlive(), join() and thread priorities. Why are suspend(), resume() and stop() deprecated?",
+    "answer": "isAlive() returns true if the thread has been started and has not ended. join() makes the calling thread wait for another thread to finish. It can also take a time limit in milliseconds. Priority is a value from 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY), with 5 as NORM_PRIORITY. setPriority() gives a hint to the scheduler, but the order is not guaranteed. stop() ends a thread at any point and releases its locks, so shared data may be left half changed. suspend() keeps the locks while the thread is paused, so other threads can wait for ever. resume() is useful only with suspend(). For this reason all three are deprecated. The safe way is a volatile flag or interrupt()."
+  }
+}

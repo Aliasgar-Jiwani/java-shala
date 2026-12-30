@@ -1,0 +1,95 @@
+{
+  "id": "4-5",
+  "unit": 4,
+  "order": 5,
+  "title": "Menu and messages",
+  "short": "Menu, dialogs",
+  "minutes": 16,
+  "syllabusTopics": [
+    "JMenu",
+    "JToolBar",
+    "JDialog",
+    "JOptionPane"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "The window is full of buttons. Put New day and About in a menu, and add a toolbar button for the total. Before New day clears everything, the program must ask first.",
+  "lesson": {
+    "paragraphs": [
+      "A menu has three levels. The **JMenuBar** belongs to the frame: `frame.setJMenuBar(bar)`. It holds **JMenu** objects such as \"File\", and each menu holds **JMenuItem** objects. A menu item is a kind of button, so it uses an ActionListener too. A **JToolBar** is a bar of buttons for frequent jobs. It usually sits in the NORTH.",
+      "A **JDialog** is a small extra window that belongs to a frame. A **modal** dialog blocks the main window until it is closed.",
+      "**JOptionPane** has ready dialogs: `showMessageDialog()` tells something, `showConfirmDialog()` asks yes or no, and `showInputDialog()` asks for text. A confirm dialog returns `JOptionPane.YES_OPTION` if the user presses Yes."
+    ],
+    "example": "JMenuBar bar = new JMenuBar();\nJMenu file = new JMenu(\"File\");\nJMenuItem save = new JMenuItem(\"Save\");\nsave.addActionListener(e -> System.out.println(\"Saved\"));\nfile.add(save);\nfile.addSeparator();\nfile.add(new JMenuItem(\"Exit\"));\nbar.add(file);\nSystem.out.println(bar.getMenuCount() + \" menu, \" + file.getItemCount() + \" entries\");\nsave.doClick();",
+    "exampleOutput": "1 menu, 3 entries\nSaved",
+    "diagram": "tree: JFrame | JMenuBar ; JToolBar | JMenu | JMenuItem"
+  },
+  "predict": {
+    "code": "JMenuBar bar = new JMenuBar();\nJMenu a = new JMenu(\"File\"), b = new JMenu(\"Help\");\nbar.add(a);\na.add(b);\nSystem.out.println(bar.getMenuCount() + \" \" + a.getItemCount());",
+    "options": [
+      {
+        "text": "1 1",
+        "correct": true,
+        "why": "Help was added to File, so it is a submenu. The bar itself has only File."
+      },
+      {
+        "text": "2 0",
+        "why": "That needs bar.add(b)."
+      },
+      {
+        "text": "2 1",
+        "why": "A menu has one place only. Here it is inside File."
+      }
+    ],
+    "prints": "1 1"
+  },
+  "files": [
+    {
+      "name": "CounterMenu.java"
+    },
+    {
+      "name": "Messages.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "menu",
+      "label": "The menu \"Counter\" has New day and About",
+      "failHelp": "Add the items to the menu, and the menu to the bar."
+    },
+    {
+      "id": "total",
+      "label": "The toolbar button tells the total",
+      "failHelp": "messages.tell(\"Sold today: \" + sold)"
+    },
+    {
+      "id": "yes",
+      "label": "\"Yes\" clears the sales",
+      "failHelp": "Set sold = 0 inside the if."
+    },
+    {
+      "id": "no",
+      "label": "\"No\" keeps the sales",
+      "failHelp": "ask() returns false for No. Then change nothing."
+    }
+  ],
+  "hints": [
+    "Look at how about works. total is almost the same.",
+    "Inside newDay's listener, use if (CounterMenu.this.messages.ask(\"...\")) { sold = 0; }.",
+    "total.addActionListener(new ActionListener() {\n    public void actionPerformed(ActionEvent e) { CounterMenu.this.messages.tell(\"Sold today: \" + sold); }\n});\nJMenu menu = new JMenu(\"Counter\");\nmenu.add(newDay); menu.add(about);\nbar.add(menu);"
+  ],
+  "exam": {
+    "definition": "**JOptionPane** gives ready-made dialogs for messages, questions and input. A **modal** dialog blocks its parent window until it is closed.",
+    "question": "How do you create a menu in Swing? Explain JToolBar, JDialog and JOptionPane.",
+    "answer": "A menu needs a JMenuBar, JMenu objects and JMenuItem objects. Create the items, add them to a menu, add the menu to the bar, and set the bar with frame.setJMenuBar(bar). Each item creates an ActionEvent. Code: `JMenuBar bar = new JMenuBar(); JMenu file = new JMenu(\"File\"); JMenuItem open = new JMenuItem(\"Open\"); file.add(open); bar.add(file); setJMenuBar(bar);`. JToolBar is a bar of buttons for common actions, and the user can drag it. JDialog is a window that belongs to a frame and can be modal or modeless. JOptionPane shows standard dialogs with static methods: showMessageDialog() for information, showConfirmDialog() for yes, no and cancel, showInputDialog() for text, and showOptionDialog() for your own buttons."
+  }
+}

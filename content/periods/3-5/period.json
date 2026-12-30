@@ -1,0 +1,86 @@
+{
+  "id": "3-5",
+  "unit": 3,
+  "order": 5,
+  "title": "Read the fest page",
+  "short": "Read a page",
+  "minutes": 15,
+  "syllabusTopics": [
+    "URL",
+    "URLConnection"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "helper",
+  "helperNote": "A browser does not let Java open every website. Here http://fest.college is a small practice site inside JavaShala. On your PC the same code opens real websites.",
+  "brief": "The fest website shows how many seats are left. Our counter should read that page by itself, find the number, and not wait for a phone call.",
+  "lesson": {
+    "paragraphs": [
+      "A **URL** is the address of something on the web. `http://fest.college:80/notice.txt` has a protocol, a host, a port and a file. The class `URL` gives you each part: `getProtocol()`, `getHost()`, `getPort()` and `getFile()`. If no port is written, `getPort()` returns -1. A wrong format gives a **MalformedURLException**.",
+      "`url.openStream()` is the short way to read the page. `url.openConnection()` returns a **URLConnection**, which tells you more: `getContentType()`, `getContentLength()` and `getLastModified()`. Its `getInputStream()` gives the content.",
+      "The content arrives as bytes. Put an `InputStreamReader` and a `BufferedReader` around it, and read lines as you did with a file."
+    ],
+    "example": "URL u = new URL(\"http://fest.college/notice.txt\");\nSystem.out.println(u.getProtocol() + \" \" + u.getHost() + \" \" + u.getFile());\nSystem.out.println(\"Port \" + u.getPort() + \", usually \" + u.getDefaultPort());\nURLConnection c = u.openConnection();\nSystem.out.println(c.getContentType());\nBufferedReader in = new BufferedReader(new InputStreamReader(c.getInputStream()));\nSystem.out.println(in.readLine());\nin.close();",
+    "exampleOutput": "http fest.college /notice.txt\nPort -1, usually 80\ntext/plain\nCollege Fest 2026",
+    "diagram": "flow: URL | openConnection() | URLConnection | getInputStream() | BufferedReader"
+  },
+  "predict": {
+    "code": "try {\n    URL u = new URL(\"fest.college/notice.txt\");\n    System.out.println(u.getHost());\n} catch (MalformedURLException e) {\n    System.out.println(\"Wrong address\");\n}",
+    "options": [
+      {
+        "text": "Wrong address",
+        "correct": true,
+        "why": "The protocol, such as http://, is missing. The constructor throws a MalformedURLException."
+      },
+      {
+        "text": "fest.college",
+        "why": "Without a protocol, Java cannot read the address."
+      },
+      {
+        "text": "An empty line",
+        "why": "The constructor fails before getHost() is called."
+      }
+    ],
+    "prints": "Wrong address"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "seats",
+      "label": "Finds the number 42",
+      "failHelp": "The number starts after 12 characters: line.substring(12)."
+    },
+    {
+      "id": "none",
+      "label": "Returns -1 if the line is not there",
+      "failHelp": "Do not change seats for other lines."
+    },
+    {
+      "id": "missing",
+      "label": "A missing page gives an exception",
+      "failHelp": "Let the exception go to the caller. Do not hide it."
+    },
+    {
+      "id": "prints",
+      "label": "The program prints the result",
+      "failHelp": "Run it and read the output."
+    }
+  ],
+  "hints": [
+    "Read it like a file: a while loop with readLine().",
+    "Use line.startsWith(\"Seats left: \"), line.substring(12) and Integer.parseInt().",
+    "String line;\nwhile ((line = in.readLine()) != null) {\n    if (line.startsWith(\"Seats left: \")) {\n        seats = Integer.parseInt(line.substring(12).trim());\n    }\n}"
+  ],
+  "exam": {
+    "definition": "A **URL** (Uniform Resource Locator) is the address of a resource on the web. **URLConnection** is a connection to that resource, for reading its content and details.",
+    "question": "Explain the URL and URLConnection classes. Write a program that reads a web page.",
+    "answer": "The class URL represents a web address. It breaks the address into parts with getProtocol(), getHost(), getPort() and getFile(). openStream() opens the content. URLConnection is an abstract class that is returned by url.openConnection(). It gives details, such as getContentType(), getContentLength() and getDate(), and streams with getInputStream() and getOutputStream(). Program: `URL u = new URL(\"http://example.com/\"); URLConnection c = u.openConnection(); System.out.println(c.getContentType()); BufferedReader in = new BufferedReader(new InputStreamReader(c.getInputStream())); String s; while ((s = in.readLine()) != null) System.out.println(s); in.close();`. A wrong address causes a MalformedURLException."
+  }
+}

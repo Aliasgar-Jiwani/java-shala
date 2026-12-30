@@ -1,0 +1,95 @@
+{
+  "id": "1-4",
+  "unit": 1,
+  "order": 4,
+  "title": "The Ticket class",
+  "short": "Ticket class",
+  "minutes": 18,
+  "syllabusTopics": [
+    "Class",
+    "Object",
+    "Constructor",
+    "this keyword",
+    "Garbage collection",
+    "finalize() method"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "legacyNote": "finalize() is deprecated and was never sure to run. Know it for the exam. New programs close files and connections themselves.",
+  "brief": "We write names and prices on loose paper. Please make a Ticket class, so every ticket keeps its own name and price, and we always know how many were sold.",
+  "lesson": {
+    "paragraphs": [
+      "A **class** is a plan. An **object** is a real thing made from that plan with `new`. Each object has its own copy of the fields.",
+      "A **constructor** has the same name as the class and no return type. It runs once, when the object is made. If a parameter has the same name as a field, `this.name` means the field of this object.",
+      "A `static` field belongs to the class, so all objects share one copy.",
+      "When no variable points to an object, the **garbage collector** may remove it from memory. `System.gc()` is only a request. The old method `finalize()` was called before removal, but Java never promised when, or if, it would run."
+    ],
+    "example": "class Event {\n    String title;\n    static int made = 0;\n    Event(String title) {\n        this.title = title;\n        made++;\n    }\n}\n// in main:\nEvent a = new Event(\"Dance\"), b = new Event(\"Drama\");\nSystem.out.println(a.title + \" \" + b.title + \" \" + Event.made);",
+    "exampleOutput": "Dance Drama 2",
+    "diagram": "flow: Ticket t (reference) | Ticket object on the heap | t = null | No reference left | Garbage collector may remove it"
+  },
+  "predict": {
+    "code": "class Box {\n    int size;\n    Box(int size) { size = size; }\n}\n// in main:\nSystem.out.println(new Box(5).size);",
+    "options": [
+      {
+        "text": "0",
+        "correct": true,
+        "why": "Both words \"size\" mean the parameter. The field is never changed, so it stays 0. It needs this.size = size."
+      },
+      {
+        "text": "5",
+        "why": "That needs this.size = size. Without this, the parameter is copied to itself."
+      },
+      {
+        "text": "It does not compile",
+        "why": "It compiles. That is why this mistake is hard to find."
+      }
+    ],
+    "prints": "0"
+  },
+  "files": [
+    {
+      "name": "Ticket.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "fields",
+      "label": "The constructor stores the name and price",
+      "failHelp": "Write this.name = name. Without this, the field stays empty."
+    },
+    {
+      "id": "own",
+      "label": "Every ticket keeps its own values",
+      "failHelp": "name and price must not be static."
+    },
+    {
+      "id": "label",
+      "label": "label() gives \"Zoya - Rs 99.5\"",
+      "failHelp": "Check the spaces around the dash."
+    },
+    {
+      "id": "sold",
+      "label": "Every new ticket is counted",
+      "failHelp": "Add 1 to sold inside the constructor."
+    }
+  ],
+  "hints": [
+    "The parameter and the field have the same name. Which word means \"this object\"?",
+    "In the constructor, use this.name, this.price and sold++. In label(), join the parts with +.",
+    "this.name = name;\nthis.price = price;\nsold++;\n...\nreturn name + \" - Rs \" + price;"
+  ],
+  "exam": {
+    "definition": "A **constructor** is a special member with the class name and no return type. It runs when an object is created and gives the object its first values.",
+    "question": "What is a constructor? Explain the this keyword and garbage collection with an example.",
+    "answer": "A constructor has the same name as its class and no return type. It runs automatically with new. The keyword this refers to the current object. It separates a field from a parameter with the same name: `Ticket(String name) { this.name = name; }`. Garbage collection frees the memory of objects that no reference can reach. After `Ticket t = new Ticket(\"Asha\"); t = null;` the object can be collected. System.gc() requests collection but does not force it. finalize() was called by the collector before removal. It is deprecated, because the time of the call is not guaranteed."
+  }
+}

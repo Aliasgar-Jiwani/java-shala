@@ -1,0 +1,97 @@
+{
+  "id": "4-4",
+  "unit": 4,
+  "order": 4,
+  "title": "Booking form",
+  "short": "Booking form",
+  "minutes": 18,
+  "syllabusTopics": [
+    "JTextField",
+    "JTextArea",
+    "JScrollPane",
+    "JComboBox",
+    "JList"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "Volunteers need a form: the student's name, the ticket type, the event, and a list of all bookings below it. An empty name must not be accepted.",
+  "lesson": {
+    "paragraphs": [
+      "**JTextField** takes one line: `new JTextField(12)`. Read it with `getText()`. The result is always text, so change it with `Integer.parseInt()` when you need a number.",
+      "**JTextArea** takes many lines: `new JTextArea(4, 20)`. `append(text)` adds at the end. It has no scroll bars by itself. Put it inside a **JScrollPane**: `add(new JScrollPane(area))`. Tables and lists need the same.",
+      "**JComboBox** is a drop-down list with one choice: `getSelectedItem()`. **JList** shows several items at once, and the user may choose more than one: `getSelectedValue()` gives null if nothing is chosen. Your syllabus prints JList as \"JListBox\". The real class name is `JList`.",
+      "Always check the input before you use it."
+    ],
+    "example": "JTextField name = new JTextField(12);\nname.setText(\"  Zoya \");\nJComboBox<String> type = new JComboBox<String>(new String[] {\"Normal\", \"VIP\"});\ntype.setSelectedIndex(1);\nJTextArea area = new JTextArea(3, 20);\narea.append(name.getText().trim() + \", \" + type.getSelectedItem() + \"\\n\");\nJScrollPane scroll = new JScrollPane(area);\nSystem.out.print(area.getText());\nSystem.out.println(\"Lines: \" + area.getLineCount());",
+    "exampleOutput": "Zoya, VIP\nLines: 2"
+  },
+  "predict": {
+    "code": "JList<String> events = new JList<String>(new String[] {\"Dance\", \"Drama\"});\nSystem.out.print(events.getSelectedValue() + \" \");\nevents.setSelectedIndex(0);\nSystem.out.println(events.getSelectedValue());",
+    "options": [
+      {
+        "text": "null Dance",
+        "correct": true,
+        "why": "Nothing is chosen at first, so the value is null. Position 0 is Dance."
+      },
+      {
+        "text": "Dance Dance",
+        "why": "A JList starts without a choice. A JComboBox starts with the first item."
+      },
+      {
+        "text": "null Drama",
+        "why": "Positions start at 0, so 0 is the first item."
+      }
+    ],
+    "prints": "null Dance"
+  },
+  "files": [
+    {
+      "name": "BookingForm.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "scroll",
+      "label": "The list of bookings can scroll",
+      "failHelp": "add(new JScrollPane(bookings));"
+    },
+    {
+      "id": "book",
+      "label": "A booking shows name, type and event",
+      "failHelp": "Use getSelectedItem() for the combo box and getSelectedValue() for the list."
+    },
+    {
+      "id": "two",
+      "label": "Each booking has its own line",
+      "failHelp": "End the text with \"\\n\", and use append(), not setText()."
+    },
+    {
+      "id": "empty",
+      "label": "An empty name is refused",
+      "failHelp": "Use trim() and isEmpty(), then return."
+    },
+    {
+      "id": "clear",
+      "label": "The name field is empty again",
+      "failHelp": "name.setText(\"\") at the end."
+    }
+  ],
+  "hints": [
+    "Read the three inputs, check the name, and then add one line.",
+    "name.getText().trim() gives the name. If it is empty, return. Then use bookings.append(...).",
+    "add(new JScrollPane(bookings));\n...\nString who = name.getText().trim();\nif (who.isEmpty()) { return; }\nbookings.append(who + \", \" + type.getSelectedItem() + \", \" + event.getSelectedValue() + \"\\n\");\nname.setText(\"\");"
+  ],
+  "exam": {
+    "definition": "**JTextField** takes one line of text, **JTextArea** many lines, **JComboBox** offers one choice from a drop-down list, and **JList** shows several items to choose from.",
+    "question": "Write a Swing program with a text field, a combo box and a text area that shows the entered details when a button is pressed.",
+    "answer": "Program: `class Form extends JFrame implements ActionListener { JTextField name = new JTextField(12); JComboBox<String> city = new JComboBox<String>(new String[] {\"Nagpur\", \"Pune\"}); JTextArea out = new JTextArea(5, 20); JButton show = new JButton(\"Show\"); Form() { setLayout(new FlowLayout()); add(name); add(city); add(show); add(new JScrollPane(out)); show.addActionListener(this); setSize(300, 200); setVisible(true); } public void actionPerformed(ActionEvent e) { out.append(name.getText() + \" from \" + city.getSelectedItem() + \"\\n\"); } public static void main(String[] a) { new Form(); } }`. getText() reads the field and getSelectedItem() reads the combo box. JTextArea has no scroll bars, so it is placed in a JScrollPane."
+  }
+}

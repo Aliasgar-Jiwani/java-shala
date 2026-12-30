@@ -1,0 +1,87 @@
+{
+  "id": "3-1",
+  "unit": 3,
+  "order": 1,
+  "title": "Find the bookings file",
+  "short": "Find the file",
+  "minutes": 15,
+  "syllabusTopics": [
+    "File class",
+    "I/O classes and interfaces",
+    "Stream classes"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "real",
+  "brief": "Every evening we save bookings in a text file. Before we open it, we want to know: is the file there, how big is it, and how many bookings does it hold?",
+  "lesson": {
+    "paragraphs": [
+      "The class **File** describes a file or folder by its path. Making a File object does **not** create a file on the disk. Useful methods: `exists()`, `getName()`, `length()`, `isDirectory()`, `list()`, `mkdir()`, `createNewFile()` and `delete()`.",
+      "To read or write the content you need a **stream**. The package `java.io` has two families. **Byte streams** (InputStream, OutputStream) carry any data, such as pictures. **Character streams** (Reader, Writer) carry text.",
+      "`FileReader` reads characters from a file. Put a `BufferedReader` around it, and you can read a whole line with `readLine()`. It returns `null` at the end of the file.",
+      "Important interfaces are `Closeable`, for things you must close, and `Serializable`, for objects you can save."
+    ],
+    "example": "File f = new File(\"menu.txt\");\nSystem.out.println(f.exists());\nFileWriter out = new FileWriter(f);\nout.write(\"Samosa\\nChai\\n\");\nout.close();\nSystem.out.println(f.getName() + \" \" + f.length() + \" bytes\");\nBufferedReader in = new BufferedReader(new FileReader(f));\nSystem.out.println(in.readLine());\nin.close();\nf.delete();",
+    "exampleOutput": "false\nmenu.txt 12 bytes\nSamosa",
+    "diagram": "tree: Streams | Byte streams: InputStream, OutputStream ; Character streams: Reader, Writer"
+  },
+  "predict": {
+    "code": "File f = new File(\"ghost.txt\");\nSystem.out.println(f.getName() + \" \" + f.exists() + \" \" + f.length());",
+    "options": [
+      {
+        "text": "ghost.txt false 0",
+        "correct": true,
+        "why": "new File() only describes a path. The file is not created, and its length is reported as 0."
+      },
+      {
+        "text": "ghost.txt true 0",
+        "why": "The constructor does not create a file. createNewFile() would."
+      },
+      {
+        "text": "A FileNotFoundException",
+        "why": "You get that when you try to read the file, not when you describe it."
+      }
+    ],
+    "prints": "ghost.txt false 0"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "size",
+      "label": "Shows the name and the size",
+      "failHelp": "Join getName(), \": \", length() and \" bytes\"."
+    },
+    {
+      "id": "missing",
+      "label": "Says \"not found\" for a missing file",
+      "failHelp": "Test file.exists() first."
+    },
+    {
+      "id": "count",
+      "label": "Counts the bookings",
+      "failHelp": "Use while (in.readLine() != null)."
+    },
+    {
+      "id": "empty",
+      "label": "An empty file has 0 bookings",
+      "failHelp": "Do not count before you have read a line."
+    }
+  ],
+  "hints": [
+    "File answers questions about the file. BufferedReader reads its lines.",
+    "Return early if the file does not exist. For counting, call readLine() inside the while condition.",
+    "if (!file.exists()) { return file.getName() + \": not found\"; }\nreturn file.getName() + \": \" + file.length() + \" bytes\";\n...\nwhile (in.readLine() != null) { count++; }"
+  ],
+  "exam": {
+    "definition": "A **stream** is an ordered flow of data between a program and a source or destination such as a file. The **File** class describes files and folders, not their content.",
+    "question": "What is a stream? Explain byte streams and character streams. List five methods of the File class.",
+    "answer": "A stream is a sequence of data that moves from a source to a program (input) or from a program to a destination (output). Byte streams handle data in 8-bit bytes and suit images, audio and all other files. Their base classes are InputStream and OutputStream, for example FileInputStream. Character streams handle 16-bit Unicode characters and suit text. Their base classes are Reader and Writer, for example FileReader. Five methods of File: exists() tells if the file is there, getName() gives its name, length() gives the size in bytes, isDirectory() tests for a folder, and delete() removes it."
+  }
+}

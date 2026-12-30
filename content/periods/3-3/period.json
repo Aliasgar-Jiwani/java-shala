@@ -1,0 +1,98 @@
+{
+  "id": "3-3",
+  "unit": 3,
+  "order": 3,
+  "title": "Bookings will not save",
+  "short": "Will not save",
+  "minutes": 15,
+  "syllabusTopics": [
+    "Serialization",
+    "transient keyword"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "real",
+  "bugHunt": true,
+  "brief": "We save the whole booking object to a file, but the program ends with NotSerializableException. Also, please never save the student's one-time password (OTP).",
+  "lesson": {
+    "paragraphs": [
+      "**Serialization** changes an object into bytes, so you can save it or send it. `ObjectOutputStream.writeObject()` does this, and `ObjectInputStream.readObject()` builds the object again. That second step is called **deserialization**.",
+      "The class must say `implements Serializable`. This interface has no methods. It is only a mark that says \"you may save me\". **Every object inside** must be serializable too, or you get a NotSerializableException that names the class at fault.",
+      "A field marked `transient` is not saved. After reading, it has its default value: `null`, `0` or `false`. Use it for passwords and for things that make no sense later, such as an open connection.",
+      "Static fields are not saved, because they belong to the class."
+    ],
+    "example": "class Seat implements Serializable { int number = 50; transient String note = \"window\"; }\n// in main:\nByteArrayOutputStream bytes = new ByteArrayOutputStream();\nObjectOutputStream out = new ObjectOutputStream(bytes);\nout.writeObject(new Seat());\nout.close();\nObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()));\nSeat s = (Seat) in.readObject();\nSystem.out.println(s.number + \" \" + s.note);",
+    "exampleOutput": "50 null"
+  },
+  "predict": {
+    "code": "class Item implements Serializable { transient int price = 80; String name = \"Chai\"; }\n// in main:\nByteArrayOutputStream bytes = new ByteArrayOutputStream();\nnew ObjectOutputStream(bytes).writeObject(new Item());\nItem i = (Item) new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray())).readObject();\nSystem.out.println(i.name + \" \" + i.price);",
+    "options": [
+      {
+        "text": "Chai 0",
+        "correct": true,
+        "why": "price is transient, so it was not saved. An int without a value is 0. The constructor does not run again."
+      },
+      {
+        "text": "Chai 80",
+        "why": "The value 80 was set when the first object was made. It is not set again while reading."
+      },
+      {
+        "text": "null 0",
+        "why": "name is a normal field, so it was saved."
+      }
+    ],
+    "prints": "Chai 0"
+  },
+  "files": [
+    {
+      "name": "Student.java"
+    },
+    {
+      "name": "Booking.java",
+      "readOnly": true
+    },
+    {
+      "name": "Store.java",
+      "readOnly": true
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "saves",
+      "label": "The booking can be saved and loaded",
+      "failHelp": "The exception names the class that is not Serializable."
+    },
+    {
+      "id": "name",
+      "label": "The student's name is saved",
+      "failHelp": "name must be a normal field."
+    },
+    {
+      "id": "otp",
+      "label": "The OTP is never saved",
+      "failHelp": "One keyword before a field keeps it out of the file."
+    },
+    {
+      "id": "keeps",
+      "label": "The OTP still works in memory",
+      "failHelp": "Do not delete the field. Only keep it out of the file."
+    }
+  ],
+  "hints": [
+    "Read the exception. It names the class that cannot be saved.",
+    "Student needs implements Serializable. The otp field needs the keyword transient.",
+    "import java.io.Serializable;\nclass Student implements Serializable {\n    String name;\n    transient String otp;"
+  ],
+  "exam": {
+    "definition": "**Serialization** converts an object's state into a byte stream. **Deserialization** builds the object again. A **transient** field is left out.",
+    "question": "What is serialization? Explain the use of the Serializable interface and the transient keyword.",
+    "answer": "Serialization writes the state of an object as a stream of bytes, so it can be stored in a file or sent over a network. The class must implement java.io.Serializable, a marker interface without methods. ObjectOutputStream.writeObject(obj) serializes, and ObjectInputStream.readObject() deserializes. All objects inside must be serializable too, or a NotSerializableException occurs. Fields marked transient, and static fields, are not saved. After deserialization a transient field has its default value. Example: `class User implements Serializable { String name; transient String password; }`. After reading, name is restored and password is null."
+  }
+}

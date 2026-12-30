@@ -1,0 +1,7 @@
+[
+  { "unit": 1, "title": "Concept of Object Oriented Programming", "short": "OOP", "adds": "The Ticket, VIPTicket and payment classes", "outcome": "CO1: Write Java programs with classes, objects, inheritance, interfaces and packages.", "game": "memory" },
+  { "unit": 2, "title": "Exception Handling and Multithreading", "short": "Exceptions and Threads", "adds": "Bad bookings are refused, and two counters sell safely at once", "outcome": "CO2: Handle exceptions and write programs with several threads.", "game": "lastseat" },
+  { "unit": 3, "title": "File Handling and Java Networking", "short": "Files and Networking", "adds": "Bookings are saved in files, and counters talk over a network", "outcome": "CO3: Read and write files, and connect programs over a network.", "game": "packet" },
+  { "unit": 4, "title": "Standalone Software Development", "short": "Desktop App", "adds": "A Swing booking counter that is connected to a database", "outcome": "CO4: Build a desktop program with Swing and JDBC.", "game": "layout" },
+  { "unit": 5, "title": "Website Development", "short": "Website", "adds": "The booking website with servlets, cookies and sessions", "outcome": "CO5: Build web pages with servlets, and know the modern tools.", "game": "request" }
+]

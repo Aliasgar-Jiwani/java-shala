@@ -1,0 +1,661 @@
+{
+ "units": [
+  {
+   "unit": 1,
+   "title": "Concept of Object Oriented Programming",
+   "short": "OOP",
+   "adds": "The Ticket, VIPTicket and payment classes",
+   "outcome": "CO1: Write Java programs with classes, objects, inheritance, interfaces and packages.",
+   "game": "memory"
+  },
+  {
+   "unit": 2,
+   "title": "Exception Handling and Multithreading",
+   "short": "Exceptions and Threads",
+   "adds": "Bad bookings are refused, and two counters sell safely at once",
+   "outcome": "CO2: Handle exceptions and write programs with several threads.",
+   "game": "lastseat"
+  },
+  {
+   "unit": 3,
+   "title": "File Handling and Java Networking",
+   "short": "Files and Networking",
+   "adds": "Bookings are saved in files, and counters talk over a network",
+   "outcome": "CO3: Read and write files, and connect programs over a network.",
+   "game": "packet"
+  },
+  {
+   "unit": 4,
+   "title": "Standalone Software Development",
+   "short": "Desktop App",
+   "adds": "A Swing booking counter that is connected to a database",
+   "outcome": "CO4: Build a desktop program with Swing and JDBC.",
+   "game": "layout"
+  },
+  {
+   "unit": 5,
+   "title": "Website Development",
+   "short": "Website",
+   "adds": "The booking website with servlets, cookies and sessions",
+   "outcome": "CO5: Build web pages with servlets, and know the modern tools.",
+   "game": "request"
+  }
+ ],
+ "periods": [
+  {
+   "id": "1-1",
+   "unit": 1,
+   "order": 1,
+   "title": "From .java to JVM",
+   "short": "Java to JVM",
+   "minutes": 12,
+   "bugHunt": false,
+   "topics": [
+    "Features of Java",
+    "Byte code",
+    "Java Virtual Machine (JVM)",
+    "main() method"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-2",
+   "unit": 1,
+   "order": 2,
+   "title": "Ticket price calculator",
+   "short": "Price calculator",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "Data types",
+    "Variables",
+    "Control statements"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-3",
+   "unit": 1,
+   "order": 3,
+   "title": "Seat list",
+   "short": "Seat list",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "Arrays",
+    "Vector"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-4",
+   "unit": 1,
+   "order": 4,
+   "title": "The Ticket class",
+   "short": "Ticket class",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Class",
+    "Object",
+    "Constructor",
+    "this keyword",
+    "Garbage collection",
+    "finalize() method"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-5",
+   "unit": 1,
+   "order": 5,
+   "title": "Make a ticket code",
+   "short": "Ticket code",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "String",
+    "StringBuffer"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-6",
+   "unit": 1,
+   "order": 6,
+   "title": "VIP tickets",
+   "short": "VIP tickets",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Inheritance",
+    "super keyword",
+    "Calling superclass constructor",
+    "Passing parameters to superclass constructor"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-7",
+   "unit": 1,
+   "order": 7,
+   "title": "Wrong price printed",
+   "short": "Wrong price",
+   "minutes": 15,
+   "bugHunt": true,
+   "topics": [
+    "Method overriding",
+    "Dynamic method dispatch",
+    "final keyword",
+    "Abstract class"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "1-8",
+   "unit": 1,
+   "order": 8,
+   "title": "Payment methods",
+   "short": "Payments",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Interface",
+    "Package",
+    "Classpath"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-1",
+   "unit": 2,
+   "order": 1,
+   "title": "Read a crash report",
+   "short": "Crash report",
+   "minutes": 12,
+   "bugHunt": false,
+   "topics": [
+    "Exception types",
+    "Uncaught exceptions",
+    "Stack trace"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-2",
+   "unit": 2,
+   "order": 2,
+   "title": "Survive bad input",
+   "short": "Bad input",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "try",
+    "catch",
+    "finally"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-3",
+   "unit": 2,
+   "order": 3,
+   "title": "Refuse a booking",
+   "short": "throw and throws",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "throw",
+    "throws",
+    "Throwable class",
+    "Exception classes"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-4",
+   "unit": 2,
+   "order": 4,
+   "title": "SeatNotAvailableException",
+   "short": "Own exception",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Creating own exception subclasses"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-5",
+   "unit": 2,
+   "order": 5,
+   "title": "Two counters open",
+   "short": "Two threads",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Thread class",
+    "Runnable interface",
+    "Creating multiple threads"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-6",
+   "unit": 2,
+   "order": 6,
+   "title": "Wait for the counters",
+   "short": "join and stop",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "isAlive()",
+    "join()",
+    "Thread priorities",
+    "suspend()",
+    "resume()",
+    "stop()"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-7",
+   "unit": 2,
+   "order": 7,
+   "title": "The last seat sold twice",
+   "short": "Last seat twice",
+   "minutes": 15,
+   "bugHunt": true,
+   "topics": [
+    "Synchronization"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "2-8",
+   "unit": 2,
+   "order": 8,
+   "title": "Printer and counter",
+   "short": "wait and notify",
+   "minutes": 20,
+   "bugHunt": false,
+   "topics": [
+    "Inter-thread communication",
+    "wait()",
+    "notify()",
+    "notifyAll()",
+    "Deadlock"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "3-1",
+   "unit": 3,
+   "order": 1,
+   "title": "Find the bookings file",
+   "short": "Find the file",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "File class",
+    "I/O classes and interfaces",
+    "Stream classes"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "3-2",
+   "unit": 3,
+   "order": 2,
+   "title": "Back up the bookings",
+   "short": "Backup copy",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "InputStream",
+    "OutputStream",
+    "FileInputStream",
+    "FileOutputStream"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "3-3",
+   "unit": 3,
+   "order": 3,
+   "title": "Bookings will not save",
+   "short": "Will not save",
+   "minutes": 15,
+   "bugHunt": true,
+   "topics": [
+    "Serialization",
+    "transient keyword"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "3-4",
+   "unit": 3,
+   "order": 4,
+   "title": "Who is on the network?",
+   "short": "Network names",
+   "minutes": 14,
+   "bugHunt": false,
+   "topics": [
+    "Networking classes and interfaces",
+    "InetAddress class"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "3-5",
+   "unit": 3,
+   "order": 5,
+   "title": "Read the fest page",
+   "short": "Read a page",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "URL",
+    "URLConnection"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "3-6",
+   "unit": 3,
+   "order": 6,
+   "title": "Booking server and client",
+   "short": "Server and client",
+   "minutes": 20,
+   "bugHunt": false,
+   "topics": [
+    "TCP/IP sockets",
+    "Socket class",
+    "ServerSocket class"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "3-7",
+   "unit": 3,
+   "order": 7,
+   "title": "Seat count broadcast",
+   "short": "UDP broadcast",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "DatagramSocket class",
+    "DatagramPacket class"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "3-8",
+   "unit": 3,
+   "order": 8,
+   "title": "Call a method on another machine",
+   "short": "RMI",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Distributed applications",
+    "Remote Method Invocation (RMI)"
+   ],
+   "mode": "simulated"
+  },
+  {
+   "id": "4-1",
+   "unit": 4,
+   "order": 1,
+   "title": "A button that listens",
+   "short": "Button events",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "AWT",
+    "Delegation event model",
+    "Event sources",
+    "Event classes",
+    "Event listeners"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-2",
+   "unit": 4,
+   "order": 2,
+   "title": "Arrange the counter",
+   "short": "Layouts",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Layout managers",
+    "setLayout() method"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-3",
+   "unit": 4,
+   "order": 3,
+   "title": "The Swing counter",
+   "short": "Swing counter",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Swing over AWT",
+    "JFrame",
+    "JPanel",
+    "JLabel",
+    "JButton"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-4",
+   "unit": 4,
+   "order": 4,
+   "title": "Booking form",
+   "short": "Booking form",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "JTextField",
+    "JTextArea",
+    "JScrollPane",
+    "JComboBox",
+    "JList"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-5",
+   "unit": 4,
+   "order": 5,
+   "title": "Menu and messages",
+   "short": "Menu, dialogs",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "JMenu",
+    "JToolBar",
+    "JDialog",
+    "JOptionPane"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-6",
+   "unit": 4,
+   "order": 6,
+   "title": "Bookings table",
+   "short": "Table and tabs",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "JTable",
+    "JTabbedPane",
+    "JSplitPane"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-7",
+   "unit": 4,
+   "order": 7,
+   "title": "The window that never appears",
+   "short": "Lost window",
+   "minutes": 15,
+   "bugHunt": true,
+   "topics": [
+    "JDesktopPane",
+    "JInternalFrame"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "4-8",
+   "unit": 4,
+   "order": 8,
+   "title": "Save to a database",
+   "short": "JDBC",
+   "minutes": 20,
+   "bugHunt": false,
+   "topics": [
+    "JDBC",
+    "Steps to connect to a database",
+    "Oracle",
+    "MySQL",
+    "MS Access"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-1",
+   "unit": 5,
+   "order": 1,
+   "title": "The fest banner applet",
+   "short": "Banner applet",
+   "minutes": 15,
+   "bugHunt": false,
+   "topics": [
+    "Applet class",
+    "Applet architecture",
+    "Applet skeleton",
+    "Applet life cycle"
+   ],
+   "mode": "real"
+  },
+  {
+   "id": "5-2",
+   "unit": 5,
+   "order": 2,
+   "title": "Change the banner from HTML",
+   "short": "Applet from HTML",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "APPLET tag",
+    "Passing parameters to applets",
+    "getDocumentBase()",
+    "getCodeBase()",
+    "AppletContext interface",
+    "showDocument()"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-3",
+   "unit": 5,
+   "order": 3,
+   "title": "Choose a server",
+   "short": "Servers",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Tomcat and JBoss overview",
+    "Installation",
+    "Configuration",
+    "Comparison of Tomcat and JBoss"
+   ],
+   "mode": "simulated"
+  },
+  {
+   "id": "5-4",
+   "unit": 5,
+   "order": 4,
+   "title": "First servlet",
+   "short": "First servlet",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Servlet background",
+    "Servlet life cycle",
+    "Simple servlet"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-5",
+   "unit": 5,
+   "order": 5,
+   "title": "The empty booking form",
+   "short": "Empty form",
+   "minutes": 15,
+   "bugHunt": true,
+   "topics": [
+    "ServletRequest and ServletResponse interfaces",
+    "HttpServletRequest",
+    "HttpServletResponse",
+    "Reading servlet parameters"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-6",
+   "unit": 5,
+   "order": 6,
+   "title": "Remember the student",
+   "short": "Cookies",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "Cookies"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-7",
+   "unit": 5,
+   "order": 7,
+   "title": "Keep the cart",
+   "short": "Session cart",
+   "minutes": 18,
+   "bugHunt": false,
+   "topics": [
+    "Session tracking"
+   ],
+   "mode": "helper"
+  },
+  {
+   "id": "5-8",
+   "unit": 5,
+   "order": 8,
+   "title": "What came next",
+   "short": "What came next",
+   "minutes": 16,
+   "bugHunt": false,
+   "topics": [
+    "EJB",
+    "Struts",
+    "Hibernate",
+    "Spring",
+    "JSP",
+    "JSF",
+    "AJAX"
+   ],
+   "mode": "simulated"
+  }
+ ]
+}

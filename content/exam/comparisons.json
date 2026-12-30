@@ -1,0 +1,361 @@
+[
+  {
+    "id": "string-stringbuffer",
+    "unit": 1,
+    "title": "String and StringBuffer",
+    "columns": [
+      "String",
+      "StringBuffer"
+    ],
+    "rows": [
+      [
+        "Can it change?",
+        "No, it is immutable",
+        "Yes, it is mutable"
+      ],
+      [
+        "A change makes",
+        "a new object",
+        "no new object"
+      ],
+      [
+        "Many changes",
+        "Slow, uses more memory",
+        "Fast"
+      ],
+      [
+        "Thread safe",
+        "Yes, because it never changes",
+        "Yes, its methods are synchronized"
+      ],
+      [
+        "equals()",
+        "Compares the text",
+        "Compares the reference"
+      ],
+      [
+        "Example",
+        "`\"Fest\".concat(\"26\")`",
+        "`sb.append(\"26\")`"
+      ]
+    ]
+  },
+  {
+    "id": "abstract-interface",
+    "unit": 1,
+    "title": "Abstract class and interface",
+    "columns": [
+      "Abstract class",
+      "Interface"
+    ],
+    "rows": [
+      [
+        "Keyword",
+        "extends",
+        "implements"
+      ],
+      [
+        "How many",
+        "Only one superclass",
+        "Many interfaces"
+      ],
+      [
+        "Methods",
+        "Abstract and normal ones",
+        "Abstract ones (default and static ones since Java 8)"
+      ],
+      [
+        "Fields",
+        "Any kind",
+        "Always public static final"
+      ],
+      [
+        "Constructor",
+        "Yes",
+        "No"
+      ],
+      [
+        "Use it when",
+        "classes are closely related and share code",
+        "different classes make the same promise"
+      ]
+    ]
+  },
+  {
+    "id": "throw-throws",
+    "unit": 2,
+    "title": "throw and throws",
+    "columns": [
+      "throw",
+      "throws"
+    ],
+    "rows": [
+      [
+        "Job",
+        "Throws one exception",
+        "Declares possible exceptions"
+      ],
+      [
+        "Place",
+        "Inside the method body",
+        "In the method heading"
+      ],
+      [
+        "Followed by",
+        "an object: `new IOException()`",
+        "class names: `IOException, SQLException`"
+      ],
+      [
+        "How many",
+        "One at a time",
+        "Several"
+      ],
+      [
+        "Example",
+        "`throw new Exception(\"Full\");`",
+        "`void book() throws Exception`"
+      ]
+    ]
+  },
+  {
+    "id": "thread-runnable",
+    "unit": 2,
+    "title": "Thread and Runnable",
+    "columns": [
+      "extends Thread",
+      "implements Runnable"
+    ],
+    "rows": [
+      [
+        "Kind",
+        "Class",
+        "Interface with run()"
+      ],
+      [
+        "Another superclass",
+        "Not possible",
+        "Possible"
+      ],
+      [
+        "Start",
+        "`new Clerk().start()`",
+        "`new Thread(new Clerk()).start()`"
+      ],
+      [
+        "Sharing one object",
+        "Each thread is its own object",
+        "Many threads can share one object"
+      ],
+      [
+        "Usual choice",
+        "Small examples",
+        "Most programs"
+      ]
+    ]
+  },
+  {
+    "id": "tcp-udp",
+    "unit": 3,
+    "title": "TCP and UDP",
+    "columns": [
+      "TCP",
+      "UDP"
+    ],
+    "rows": [
+      [
+        "Connection",
+        "Needed first",
+        "None"
+      ],
+      [
+        "Delivery",
+        "Guaranteed",
+        "Not guaranteed"
+      ],
+      [
+        "Order",
+        "Kept",
+        "May change"
+      ],
+      [
+        "Speed",
+        "Slower",
+        "Faster"
+      ],
+      [
+        "Java classes",
+        "Socket, ServerSocket",
+        "DatagramSocket, DatagramPacket"
+      ],
+      [
+        "Used for",
+        "Web pages, email, files",
+        "Live video, voice, games, DNS"
+      ]
+    ]
+  },
+  {
+    "id": "awt-swing",
+    "unit": 4,
+    "title": "AWT and Swing",
+    "columns": [
+      "AWT",
+      "Swing"
+    ],
+    "rows": [
+      [
+        "Package",
+        "java.awt",
+        "javax.swing"
+      ],
+      [
+        "Components",
+        "Heavyweight, from the operating system",
+        "Lightweight, drawn by Java"
+      ],
+      [
+        "Look",
+        "Different on each system",
+        "Same everywhere, can be changed"
+      ],
+      [
+        "Number of parts",
+        "Few",
+        "Many: JTable, JTree, JTabbedPane"
+      ],
+      [
+        "Names",
+        "Button, Frame",
+        "JButton, JFrame"
+      ],
+      [
+        "MVC",
+        "No",
+        "Yes"
+      ]
+    ]
+  },
+  {
+    "id": "tomcat-jboss",
+    "unit": 5,
+    "title": "Tomcat and JBoss",
+    "columns": [
+      "Tomcat",
+      "JBoss (WildFly)"
+    ],
+    "rows": [
+      [
+        "Kind",
+        "Servlet container",
+        "Full application server"
+      ],
+      [
+        "Runs",
+        "Servlets and JSP",
+        "Servlets, JSP, EJB, JMS"
+      ],
+      [
+        "Memory",
+        "Little",
+        "More"
+      ],
+      [
+        "Setup",
+        "Easy",
+        "More settings"
+      ],
+      [
+        "Made by",
+        "Apache",
+        "Red Hat and the community"
+      ],
+      [
+        "Suits",
+        "Small and medium web programs",
+        "Large enterprise systems"
+      ]
+    ]
+  },
+  {
+    "id": "cookies-sessions",
+    "unit": 5,
+    "title": "Cookies and sessions",
+    "columns": [
+      "Cookies",
+      "Sessions"
+    ],
+    "rows": [
+      [
+        "Stored",
+        "In the browser",
+        "On the server"
+      ],
+      [
+        "Size",
+        "About 4 KB each",
+        "Limited only by server memory"
+      ],
+      [
+        "Data",
+        "Text only",
+        "Any object"
+      ],
+      [
+        "Safety",
+        "The user can see and change them",
+        "Only the ID leaves the server"
+      ],
+      [
+        "Life",
+        "Until the maximum age",
+        "Until a time without requests, or invalidate()"
+      ],
+      [
+        "Java",
+        "`response.addCookie(c)`",
+        "`request.getSession()`"
+      ]
+    ]
+  },
+  {
+    "id": "servlet-jsp",
+    "unit": 5,
+    "title": "Servlet and JSP",
+    "columns": [
+      "Servlet",
+      "JSP"
+    ],
+    "rows": [
+      [
+        "Looks like",
+        "Java with HTML inside",
+        "HTML with Java inside"
+      ],
+      [
+        "Good for",
+        "Control and logic",
+        "Showing pages"
+      ],
+      [
+        "Compile",
+        "By the programmer",
+        "By the container, at the first request"
+      ],
+      [
+        "After a change",
+        "Compile and deploy again",
+        "The container notices it"
+      ],
+      [
+        "Role in MVC",
+        "Controller",
+        "View"
+      ],
+      [
+        "Inside",
+        "A class",
+        "Becomes a servlet"
+      ]
+    ]
+  }
+]

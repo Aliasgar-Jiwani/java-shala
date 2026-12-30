@@ -1,0 +1,94 @@
+{
+  "id": "4-8",
+  "unit": 4,
+  "order": 8,
+  "title": "Save to a database",
+  "short": "JDBC",
+  "minutes": 20,
+  "syllabusTopics": [
+    "JDBC",
+    "Steps to connect to a database",
+    "Oracle",
+    "MySQL",
+    "MS Access"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "helper",
+  "helperNote": "Here we use HSQLDB, a small database in the memory of your browser. On your PC, only the driver and the URL change. The table below lists them.",
+  "brief": "Files are fine for one counter. Now three counters must see the same bookings. Please save them in a database, and count how many VIP tickets were sold.",
+  "lesson": {
+    "paragraphs": [
+      "**JDBC** connects Java to a database. The steps are always the same:\n1. Load the driver: `Class.forName(\"...\")`. New drivers load by themselves.\n2. Connect: `DriverManager.getConnection(url, user, password)`.\n3. Create a `Statement` or a `PreparedStatement`.\n4. Run SQL. Use `executeUpdate()` for INSERT, UPDATE and DELETE, and `executeQuery()` for SELECT.\n5. Read the `ResultSet` with `while (rs.next())`.\n6. Close everything.",
+      "URLs: MySQL `jdbc:mysql://localhost:3306/fest`, Oracle `jdbc:oracle:thin:@localhost:1521:xe`, MS Access `jdbc:ucanaccess://C:/fest.accdb`. The old JDBC-ODBC bridge for Access was removed in Java 8.",
+      "Use a **PreparedStatement** with `?` for values. It is faster when repeated, and it protects you from **SQL injection**."
+    ],
+    "example": "Connection con = DriverManager.getConnection(\"jdbc:hsqldb:mem:demo\", \"sa\", \"\");\nStatement st = con.createStatement();\nst.executeUpdate(\"CREATE TABLE event (id INT, name VARCHAR(20))\");\nint rows = st.executeUpdate(\"INSERT INTO event VALUES (1, 'Dance'), (2, 'Drama')\");\nSystem.out.println(rows + \" rows added\");\nResultSet rs = st.executeQuery(\"SELECT name FROM event ORDER BY id\");\nwhile (rs.next()) System.out.println(rs.getString(\"name\"));\ncon.close();",
+    "exampleOutput": "2 rows added\nDance\nDrama",
+    "diagram": "flow: Load driver | getConnection(url) | PreparedStatement | executeUpdate / executeQuery | ResultSet | close()"
+  },
+  "predict": {
+    "code": "Connection con = DriverManager.getConnection(\"jdbc:hsqldb:mem:quiz\", \"sa\", \"\");\nStatement st = con.createStatement();\nst.executeUpdate(\"CREATE TABLE t (n INT)\");\nst.executeUpdate(\"INSERT INTO t VALUES (5)\");\nResultSet rs = st.executeQuery(\"SELECT n FROM t\");\ntry { System.out.println(rs.getInt(1)); }\ncatch (SQLException e) { System.out.println(\"Call next() first\"); }",
+    "options": [
+      {
+        "text": "Call next() first",
+        "correct": true,
+        "why": "A ResultSet starts before the first row. next() moves to it and tells you if there is one."
+      },
+      {
+        "text": "5",
+        "why": "The cursor is still before the first row, so there is nothing to read."
+      },
+      {
+        "text": "0",
+        "why": "You would not get a default value, but an SQLException."
+      }
+    ],
+    "prints": "Call next() first"
+  },
+  "files": [
+    {
+      "name": "BookingStore.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "insert",
+      "label": "A booking becomes a row in the table",
+      "failHelp": "Set all three values, then call executeUpdate()."
+    },
+    {
+      "id": "quote",
+      "label": "Names such as D'Souza work",
+      "failHelp": "Do not join the name into the SQL text. Use ? and setString()."
+    },
+    {
+      "id": "count",
+      "label": "count() gives the right number",
+      "failHelp": "Call rs.next() before rs.getInt(1)."
+    },
+    {
+      "id": "none",
+      "label": "count() is 0 when nothing fits",
+      "failHelp": "COUNT(*) always returns one row."
+    }
+  ],
+  "hints": [
+    "The ? marks are numbered from 1. Give each one a value.",
+    "Use setString(1, ...), setString(2, ...), setInt(3, ...), and then executeUpdate(). For SELECT use executeQuery().",
+    "PreparedStatement ps = con.prepareStatement(\"INSERT INTO booking VALUES (?, ?, ?)\");\nps.setString(1, name); ps.setString(2, type); ps.setInt(3, price);\nps.executeUpdate(); ps.close();\n...\nps.setString(1, type);\nResultSet rs = ps.executeQuery();\nif (rs.next()) { result = rs.getInt(1); }"
+  ],
+  "exam": {
+    "definition": "**JDBC** (Java Database Connectivity) is the Java API for connecting to databases and running SQL.",
+    "question": "Explain the steps to connect a Java program to a database with JDBC. Write a program that reads records from a MySQL table.",
+    "answer": "Steps: (1) import java.sql. (2) Load the driver with Class.forName(). (3) Open a connection with DriverManager.getConnection(url, user, password). (4) Create a Statement or PreparedStatement. (5) Run the SQL with executeQuery() or executeUpdate(). (6) Process the ResultSet. (7) Close the ResultSet, statement and connection. Program: `Class.forName(\"com.mysql.cj.jdbc.Driver\"); Connection c = DriverManager.getConnection(\"jdbc:mysql://localhost:3306/college\", \"root\", \"password\"); Statement s = c.createStatement(); ResultSet r = s.executeQuery(\"SELECT roll, name FROM student\"); while (r.next()) { System.out.println(r.getInt(\"roll\") + \" \" + r.getString(\"name\")); } c.close();`. For Oracle, the driver is oracle.jdbc.driver.OracleDriver, and the URL is jdbc:oracle:thin:@localhost:1521:xe. PreparedStatement is safer, because values are passed separately from the SQL."
+  },
+  "pcLabSheet": "**MySQL.** You need JDK 8 or newer, a MySQL 8 server, and the file mysql-connector-j (version 8) from the MySQL website.\n1. In MySQL: `CREATE DATABASE fest;`\n2. Save BookingStore.java and Main.java. In Main.java, change the driver to `com.mysql.cj.jdbc.Driver` and the URL to `jdbc:mysql://localhost:3306/fest`, with your user and password.\n3. Compile: `javac *.java`\n4. Run on Windows: `java -cp .;mysql-connector-j-8.x.jar Main`. On Linux, use `:` in place of `;`.\n**Oracle.** Use ojdbc8.jar, the driver `oracle.jdbc.OracleDriver` and the URL `jdbc:oracle:thin:@localhost:1521:xe`. Oracle versions before 23c do not know DROP TABLE IF EXISTS, so remove that line.\n**MS Access.** The JDBC-ODBC bridge was removed in Java 8. Use the free UCanAccess driver with all its jar files, and the URL `jdbc:ucanaccess://C:/data/fest.accdb`."
+}

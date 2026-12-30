@@ -1,0 +1,90 @@
+{
+  "id": "2-5",
+  "unit": 2,
+  "order": 5,
+  "title": "Two counters open",
+  "short": "Two threads",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Thread class",
+    "Runnable interface",
+    "Creating multiple threads"
+  ],
+  "outcomes": [
+    "CO2"
+  ],
+  "mode": "real",
+  "brief": "One counter is too slow, and the queue reaches the gate. Please open two counters that sell at the same time.",
+  "lesson": {
+    "paragraphs": [
+      "A **thread** is one path of work inside a program. The JVM starts the thread `main` for you. You can start more, and they take turns or run at the same time.",
+      "There are two ways to write one. You can **extend Thread** and override `run()`. Or you can **implement Runnable** and give the object to a Thread: `new Thread(clerk)`. Runnable is usually better, because your class can still extend another class, and several threads can share one object.",
+      "Always call `start()`. It creates the new thread, which then calls `run()`. If you call `run()` yourself, no new thread starts, and the work is done one after the other.",
+      "Nobody can promise the order of output from two threads."
+    ],
+    "example": "class Guard implements Runnable {\n    public void run() {\n        System.out.println(\"Thread: \" + Thread.currentThread().getName());\n    }\n}\n// in main:\nThread t = new Thread(new Guard(), \"Gate 1\");\nt.start();\nt.join();\nSystem.out.println(\"Thread: \" + Thread.currentThread().getName());",
+    "exampleOutput": "Thread: Gate 1\nThread: main",
+    "diagram": "flow: New | Runnable (start) | Running | Waiting or sleeping | Finished"
+  },
+  "predict": {
+    "code": "class Bell extends Thread {\n    public void run() { System.out.print(getName().equals(\"main\") + \" \"); System.out.println(Thread.currentThread().getName()); }\n}\n// in main:\nBell b = new Bell();\nb.setName(\"bell\");\nb.run();",
+    "options": [
+      {
+        "text": "false, then main",
+        "correct": true,
+        "why": "run() was called like a normal method, so the current thread is still main. Only start() makes a new thread."
+      },
+      {
+        "text": "false, then bell",
+        "why": "That needs b.start(). Calling run() does not start a thread."
+      },
+      {
+        "text": "It does not compile",
+        "why": "Calling run() is allowed. That is why this mistake is easy to make."
+      }
+    ],
+    "prints": "false main"
+  },
+  "files": [
+    {
+      "name": "Clerk.java"
+    },
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "run",
+      "label": "A clerk sells tickets 1 to 3",
+      "failHelp": "Use a for loop from 1 to 3 inside run()."
+    },
+    {
+      "id": "count",
+      "label": "A clerk prints exactly three lines",
+      "failHelp": "Print one line in each round."
+    },
+    {
+      "id": "both",
+      "label": "Both counters sell",
+      "failHelp": "Create a Thread for a and another for b."
+    },
+    {
+      "id": "threads",
+      "label": "Each counter has its own thread",
+      "failHelp": "Call start(), not run()."
+    }
+  ],
+  "hints": [
+    "First write the loop in Clerk. Then open Main.java and use the Thread class.",
+    "new Thread(a) makes a thread for clerk a. start() makes it run.",
+    "for (int i = 1; i <= 3; i++) { System.out.println(name + \" sold ticket \" + i); }\n...\nnew Thread(a).start();\nnew Thread(b).start();"
+  ],
+  "exam": {
+    "definition": "A **thread** is the smallest unit of execution in a program. **Multithreading** means that several threads run in one program at the same time.",
+    "question": "What is a thread? Explain the two ways to create a thread in Java. Which one is better, and why?",
+    "answer": "A thread is a separate path of execution within a process. Threads share the memory of the process. Way 1: extend Thread and override run(), then call start() on the object. `class A extends Thread { public void run() { } } new A().start();`. Way 2: implement Runnable and pass the object to a Thread. `class B implements Runnable { public void run() { } } new Thread(new B()).start();`. Runnable is better, because Java allows only one superclass, so the class can still extend another one. It also separates the work from the thread, and many threads can share one Runnable object. start() creates a new thread. A direct call to run() does not."
+  }
+}

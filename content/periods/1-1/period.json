@@ -1,0 +1,83 @@
+{
+  "id": "1-1",
+  "unit": 1,
+  "order": 1,
+  "title": "From .java to JVM",
+  "short": "Java to JVM",
+  "minutes": 12,
+  "syllabusTopics": [
+    "Features of Java",
+    "Byte code",
+    "Java Virtual Machine (JVM)",
+    "main() method"
+  ],
+  "outcomes": [
+    "CO1"
+  ],
+  "mode": "real",
+  "brief": "The fest committee needs a welcome message on the big screen. Print three lines: the fest name, \"Booking is open\", and the Java version that is running.",
+  "lesson": {
+    "paragraphs": [
+      "You write Java in a file such as **Main.java**. The compiler, `javac`, turns it into **bytecode** in `Main.class`. Bytecode is not for one kind of computer. It is for the **Java Virtual Machine (JVM)**, a program that runs bytecode on Windows, Linux or a phone. This is why people say \"write once, run anywhere\".",
+      "Every program starts at `public static void main(String[] args)`. `public` lets the JVM call it, `static` means no object is needed, and `void` means it returns nothing.",
+      "`System.out.println()` prints a line and moves to the next one. `System.out.print()` stays on the same line.",
+      "Other features of Java: object oriented, strongly typed, secure, multithreaded, and memory is cleaned automatically."
+    ],
+    "example": "public class Main {\n    public static void main(String[] args) {\n        System.out.print(\"Seats: \");\n        System.out.println(120);\n        System.out.println(\"Gate \" + 'B');\n    }\n}",
+    "exampleOutput": "Seats: 120\nGate B",
+    "diagram": "flow: Main.java | javac (compiler) | Main.class (bytecode) | JVM | Output"
+  },
+  "predict": {
+    "code": "System.out.print(\"Fest\");\nSystem.out.println(2026);\nSystem.out.println(\"Open\");",
+    "options": [
+      {
+        "text": "Fest2026, then Open on the next line",
+        "correct": true,
+        "why": "print() stays on the line, so 2026 joins Fest. println() then ends the line."
+      },
+      {
+        "text": "Fest, 2026 and Open on three lines",
+        "why": "Only println() ends a line. The first call is print()."
+      },
+      {
+        "text": "Fest 2026, then Open on the next line",
+        "why": "Java does not add a space by itself."
+      }
+    ],
+    "prints": "Fest2026\nOpen"
+  },
+  "files": [
+    {
+      "name": "Main.java"
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "open",
+      "label": "Prints \"Booking is open\"",
+      "failHelp": "Look at line 5. The text must be inside double quotes."
+    },
+    {
+      "id": "version",
+      "label": "Prints the Java version",
+      "failHelp": "Join the text and the variable with +. Do not put version inside the quotes."
+    },
+    {
+      "id": "lines",
+      "label": "Prints exactly three lines",
+      "failHelp": "Use println() once for each line."
+    }
+  ],
+  "hints": [
+    "You need two more println() lines.",
+    "Under comment 1, write System.out.println(...) with the text in double quotes.",
+    "System.out.println(\"Booking is open\");\nSystem.out.println(\"Java version: \" + version);"
+  ],
+  "exam": {
+    "definition": "**Bytecode** is the platform-independent code that javac creates from a .java file. The JVM runs it.",
+    "question": "Explain how a Java program is compiled and run. Why is Java called platform independent?",
+    "answer": "The programmer writes a .java file. The compiler javac checks it and creates a .class file that holds bytecode. The JVM loads the class, verifies the bytecode, and runs it by interpreting it or by compiling busy parts to machine code (JIT). The bytecode is the same on every system. Only the JVM is different for each system. So the same .class file runs on Windows, Linux and macOS, and Java is called platform independent."
+  }
+}

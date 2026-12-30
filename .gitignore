@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/content/
+*.log
+*.zip
+.vercel/
+Claude outputs/

@@ -1,0 +1,92 @@
+{
+  "id": "4-3",
+  "unit": 4,
+  "order": 3,
+  "title": "The Swing counter",
+  "short": "Swing counter",
+  "minutes": 16,
+  "syllabusTopics": [
+    "Swing over AWT",
+    "JFrame",
+    "JPanel",
+    "JLabel",
+    "JButton"
+  ],
+  "outcomes": [
+    "CO4"
+  ],
+  "mode": "real",
+  "brief": "The first window looks different on each computer. Please rebuild it with Swing, and add a minus button, because volunteers press plus too often.",
+  "lesson": {
+    "paragraphs": [
+      "**Swing** is the newer window library, in `javax.swing`. AWT uses the buttons of the operating system, so they are called **heavyweight**. Swing draws its parts itself in Java, so they are **lightweight** and look the same everywhere. Swing also has more parts, such as tables, tabs and icons on buttons. It still uses AWT's events and layouts.",
+      "A **JFrame** is the window. A **JPanel** is a box to group parts. A **JLabel** shows text or a picture. A **JButton** can be pressed.",
+      "Three habits: call `setDefaultCloseOperation(...)`, or the program keeps running after the window closes. Set the size and call `setVisible(true)` last. Start the window with `SwingUtilities.invokeLater`, because Swing parts must be used from one special thread."
+    ],
+    "example": "JPanel panel = new JPanel();\nJLabel label = new JLabel(\"Seats: 5\");\nJButton button = new JButton(\"Book\");\nbutton.addActionListener(e -> label.setText(\"Seats: 4\"));\npanel.add(label);\npanel.add(button);\nbutton.doClick();\nSystem.out.println(label.getText() + \", parts: \" + panel.getComponentCount());",
+    "exampleOutput": "Seats: 4, parts: 2",
+    "diagram": "tree: JFrame | content pane | JPanel | JLabel ; JButton + ; JButton -"
+  },
+  "predict": {
+    "code": "JButton b = new JButton(\"Book\");\nb.addActionListener(e -> System.out.print(\"X\"));\nb.setEnabled(false);\nb.doClick();\nb.setEnabled(true);\nb.doClick();",
+    "options": [
+      {
+        "text": "X",
+        "correct": true,
+        "why": "A disabled button does not react. Only the second click works."
+      },
+      {
+        "text": "XX",
+        "why": "While setEnabled(false) is active, clicks are ignored."
+      },
+      {
+        "text": "Nothing",
+        "why": "The button is enabled again before the second click."
+      }
+    ],
+    "prints": "X"
+  },
+  "files": [
+    {
+      "name": "CounterPanel.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "window",
+  "checks": [
+    {
+      "id": "parts",
+      "label": "The panel shows both buttons and the label",
+      "failHelp": "Call add() for each part."
+    },
+    {
+      "id": "plus",
+      "label": "Plus adds a ticket and shows the price",
+      "failHelp": "Change tickets, then call showTotal()."
+    },
+    {
+      "id": "minus",
+      "label": "Minus takes a ticket away",
+      "failHelp": "Add a second listener for minus."
+    },
+    {
+      "id": "zero",
+      "label": "The number never goes below 0",
+      "failHelp": "Test tickets > 0 before you subtract."
+    }
+  ],
+  "hints": [
+    "Three small jobs: add the parts, react to two buttons, and change the text.",
+    "Each button gets its own addActionListener with an anonymous class. label.setText() changes the text.",
+    "plus.addActionListener(new ActionListener() {\n    public void actionPerformed(ActionEvent e) { tickets++; showTotal(); }\n});\nlabel.setText(tickets + \" tickets, Rs \" + tickets * 150);"
+  ],
+  "exam": {
+    "definition": "**Swing** is a set of lightweight GUI components written in Java, in the package javax.swing. It is built on top of AWT.",
+    "question": "What are the advantages of Swing over AWT? Explain JFrame, JPanel, JLabel and JButton.",
+    "answer": "AWT components are heavyweight. They depend on the operating system, look different on each platform, and are few. Swing components are lightweight and drawn by Java, so they look the same everywhere. Swing has more components, such as JTable, JTree and JTabbedPane. It has a pluggable look and feel, supports icons, tooltips and borders, and follows the MVC design. JFrame is the main window, with a title, borders and a content pane. JPanel is a container that groups components and has FlowLayout by default. JLabel shows text or an image and does not react to clicks. JButton is a push button that creates an ActionEvent. Example: `JFrame f = new JFrame(\"Demo\"); f.add(new JButton(\"OK\")); f.setSize(200, 100); f.setVisible(true);`."
+  }
+}

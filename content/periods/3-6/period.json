@@ -1,0 +1,96 @@
+{
+  "id": "3-6",
+  "unit": 3,
+  "order": 6,
+  "title": "Booking server and client",
+  "short": "Server and client",
+  "minutes": 20,
+  "syllabusTopics": [
+    "TCP/IP sockets",
+    "Socket class",
+    "ServerSocket class"
+  ],
+  "outcomes": [
+    "CO3"
+  ],
+  "mode": "helper",
+  "helperNote": "Browsers do not allow raw sockets. Here the network is inside the memory of your browser. The Java code is the same as on a PC.",
+  "brief": "The office keeps the seat count, and the counters are in other rooms. A counter should send \"BOOK Aarti\" to the office and get an answer.",
+  "lesson": {
+    "paragraphs": [
+      "**TCP** is like a phone call. Both sides are connected first, and then data arrives complete and in order.",
+      "The **server** makes a `ServerSocket` with a port number. `accept()` waits until a client calls, and then returns a `Socket` for that client. The **client** makes `new Socket(\"host\", port)`. If no server listens there, it gets a `ConnectException`.",
+      "Now both sides have a Socket with two streams. What one side writes to `getOutputStream()`, the other reads from `getInputStream()`.",
+      "For text, use a `BufferedReader` to read lines and a `PrintWriter` to write them. Write `new PrintWriter(out, true)`. The `true` means **auto flush**: println() sends the line at once. Without it, both sides may wait for ever."
+    ],
+    "example": "ServerSocket server = new ServerSocket(7000);\nnew Thread(() -> {\n    try (Socket s = server.accept()) {\n        new PrintWriter(s.getOutputStream(), true).println(\"Welcome to the fest\");\n    } catch (IOException e) { }\n}).start();\nSocket client = new Socket(\"localhost\", 7000);\nSystem.out.println(new BufferedReader(new InputStreamReader(client.getInputStream())).readLine());\nclient.close();\nserver.close();",
+    "exampleOutput": "Welcome to the fest",
+    "diagram": "flow: ServerSocket.accept() | Socket.connect() | Client sends BOOK | Server replies OK | close()"
+  },
+  "predict": {
+    "code": "try {\n    Socket s = new Socket(\"localhost\", 7999);\n    System.out.println(\"Connected\");\n} catch (ConnectException e) {\n    System.out.println(\"Nobody is listening\");\n}",
+    "options": [
+      {
+        "text": "Nobody is listening",
+        "correct": true,
+        "why": "No ServerSocket uses port 7999, so the connection is refused."
+      },
+      {
+        "text": "Connected",
+        "why": "A client can connect only if a server listens on that port."
+      },
+      {
+        "text": "The program waits for ever",
+        "why": "accept() waits. A client is refused at once."
+      }
+    ],
+    "prints": "Nobody is listening"
+  },
+  "files": [
+    {
+      "name": "BookingServer.java"
+    },
+    {
+      "name": "BookingClient.java"
+    },
+    {
+      "name": "Main.java",
+      "readOnly": true
+    }
+  ],
+  "mainClass": "Main",
+  "output": "console",
+  "checks": [
+    {
+      "id": "server",
+      "label": "The server confirms a booking",
+      "failHelp": "Send \"OK \" and the name: line.substring(5)."
+    },
+    {
+      "id": "full",
+      "label": "The server says FULL when no seat is left",
+      "failHelp": "Take one seat away for each booking."
+    },
+    {
+      "id": "client",
+      "label": "The client sends the name and reads the answer",
+      "failHelp": "println() sends the line. readLine() gets the answer."
+    },
+    {
+      "id": "together",
+      "label": "Server and client work together",
+      "failHelp": "Start with the check above that fails first."
+    }
+  ],
+  "hints": [
+    "The server already reads the line. Decide what to answer with out.println().",
+    "The client needs the same two objects as the server: a PrintWriter and a BufferedReader on the socket's streams.",
+    "Server: if (line.startsWith(\"BOOK \") && seats > 0) { seats--; out.println(\"OK \" + line.substring(5)); } else { out.println(\"FULL\"); }\nClient: new PrintWriter(socket.getOutputStream(), true).println(\"BOOK \" + name);\nanswer = new BufferedReader(new InputStreamReader(socket.getInputStream())).readLine();"
+  ],
+  "exam": {
+    "definition": "A **socket** is one end of a two-way connection between two programs on a network. **ServerSocket** waits for clients, and **Socket** carries the data.",
+    "question": "Explain TCP socket programming in Java. Write a simple server and client.",
+    "answer": "TCP is connection oriented and reliable. Steps on the server: create `ServerSocket ss = new ServerSocket(5000);`, call `Socket s = ss.accept();` to wait for a client, use the streams of s, and close it. Steps on the client: create `Socket s = new Socket(\"localhost\", 5000);`, use its streams, and close it. Server code: `BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream())); PrintWriter out = new PrintWriter(s.getOutputStream(), true); out.println(\"Hello \" + in.readLine());`. Client code: `out.println(\"Asha\"); System.out.println(in.readLine());`. The client prints Hello Asha. The server must start first. A multithreaded server starts a new thread for each accepted socket."
+  },
+  "pcLabSheet": "**You need:** JDK 8 or newer, and one or two computers on the same Wi-Fi.\n1. Make a folder and save BookingServer.java, BookingClient.java and Main.java in it. Use \"Copy code for your PC\".\n2. Compile: `javac *.java`\n3. Run: `java Main`. You should see two OK answers and one FULL.\n4. Now use two computers. On the server computer, find its address with `ipconfig` (Windows) or `ip addr` (Linux).\n5. In BookingClient.java, change \"localhost\" to that address. Write a small main method for each side.\n6. Start the server first, then the client. If it does not connect, allow Java in the firewall."
+}

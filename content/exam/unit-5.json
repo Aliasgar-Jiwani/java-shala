@@ -1,0 +1,459 @@
+{
+  "unit": 5,
+  "notes": [
+    {
+      "title": "Applets (for the exam)",
+      "points": [
+        "An applet extends `java.applet.Applet`, has no main(), and ran in a browser. Browsers dropped applets, and Java removed the API.",
+        "Life cycle: `init()` once, `start()` at each visit, `paint()` draws, `stop()` when leaving, `destroy()` once.",
+        "`<applet code=\"A.class\" width=\"300\" height=\"100\"><param name=\"n\" value=\"5\"></applet>`",
+        "`getParameter(\"n\")` gives a String or null. `getDocumentBase()` = page, `getCodeBase()` = class folder.",
+        "`getAppletContext().showDocument(url)` opens another page."
+      ]
+    },
+    {
+      "title": "Servers",
+      "points": [
+        "**Tomcat**: servlet container, small, port 8080. Folders bin, conf, webapps, logs.",
+        "**JBoss**: full application server with EJB. Community version **WildFly**, paid version JBoss EAP.",
+        "**web.xml**: servlet (name, class) and servlet-mapping (name, url-pattern).",
+        "Tomcat 9: `javax.servlet`. Tomcat 10 and newer: `jakarta.servlet`."
+      ]
+    },
+    {
+      "title": "Servlets",
+      "points": [
+        "One object, one thread for each request. `init()` once, `service()` for each request (doGet, doPost), `destroy()` once.",
+        "`response.setContentType(\"text/html\")`, `response.getWriter()`.",
+        "`request.getParameter(\"name\")` uses the `name` of the HTML field. It is a String or null.",
+        "**GET**: data in the address. **POST**: data in the body."
+      ]
+    },
+    {
+      "title": "State",
+      "points": [
+        "HTTP has no memory. **Cookie**: small text in the browser. `response.addCookie(c)`, `request.getCookies()` (may be null), `setMaxAge(seconds)`.",
+        "**HttpSession**: data on the server, only the ID JSESSIONID in the browser. getSession(), setAttribute(), getAttribute(), invalidate().",
+        "Four ways: cookies, hidden fields, URL rewriting, HttpSession."
+      ]
+    },
+    {
+      "title": "What came next",
+      "points": [
+        "JSP: HTML with Java. Struts: MVC. JSF: page components. EJB: server objects with transactions. Hibernate: objects to tables (ORM). Spring: dependency injection. AJAX: data without reloading the page."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "marks": 2,
+      "question": "Name the life cycle methods of an applet.",
+      "answer": "init(), start(), paint(), stop() and destroy(). init() and destroy() run once. start() and stop() run at each visit.",
+      "checklist": [
+        "names",
+        "how often"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the use of the PARAM tag?",
+      "answer": "It passes a value from the HTML page to an applet. The applet reads it with getParameter(name), which returns a String.",
+      "checklist": [
+        "passes values",
+        "getParameter()"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is web.xml?",
+      "answer": "It is the deployment descriptor of a web program, in the folder WEB-INF. It gives servlets a name and maps them to addresses.",
+      "checklist": [
+        "deployment descriptor",
+        "mapping"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is the difference between doGet() and doPost()?",
+      "answer": "doGet() answers GET requests, where the data is in the address and limited in length. doPost() answers POST requests, where the data is in the body and not visible in the address.",
+      "checklist": [
+        "data in the address",
+        "data in the body"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is a cookie?",
+      "answer": "A cookie is a small text that the server stores in the browser. The browser sends it back with each later request.",
+      "checklist": [
+        "small text in the browser",
+        "sent back"
+      ]
+    },
+    {
+      "marks": 2,
+      "question": "What is AJAX?",
+      "answer": "AJAX (Asynchronous JavaScript and XML) lets a page exchange data with the server in the background and change a part of the page without a reload.",
+      "checklist": [
+        "in the background",
+        "no reload"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "5-1",
+      "question": "What is an applet? Explain the applet life cycle with a skeleton program.",
+      "answer": "An applet is a small Java program that is embedded in a web page and run by a browser. It extends java.applet.Applet and has no main() method. Life cycle: init() is called once when the applet is loaded and sets the first values. start() is called after init() and each time the user returns to the page. paint(Graphics g) draws the output, and repaint() requests it again. stop() is called when the user leaves the page. destroy() is called once before the applet is removed from memory. Skeleton: `public class Demo extends Applet { public void init() { } public void start() { } public void paint(Graphics g) { g.drawString(\"Hello\", 20, 20); } public void stop() { } public void destroy() { } }`. Applets are no longer supported by browsers.",
+      "checklist": [
+        "definition of an applet",
+        "init and start",
+        "paint, stop and destroy",
+        "skeleton"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "5-3",
+      "question": "Compare Tomcat and JBoss. Write the steps to install and configure Tomcat.",
+      "answer": "Tomcat is a servlet container from Apache. It supports servlets and JSP, uses little memory, starts fast, and is easy to configure. JBoss is an application server that supports the full Java EE platform, with EJB, JMS and transactions. It contains a servlet container too, but needs more memory and settings. Its community version is WildFly, and the paid one is JBoss EAP. Tomcat suits small and medium web programs, and JBoss suits large enterprise systems. Steps for Tomcat: (1) install a JDK and set JAVA_HOME. (2) Download the zip from tomcat.apache.org and extract it. (3) If needed, change the port in conf/server.xml. (4) Run bin/startup. (5) Open http://localhost:8080. (6) Copy your program or .war file to webapps. (7) Stop with bin/shutdown.",
+      "checklist": [
+        "Tomcat",
+        "JBoss",
+        "two differences",
+        "steps to install"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "5-5",
+      "question": "Explain the request and response interfaces of servlets. How does a servlet read form parameters?",
+      "answer": "ServletRequest and ServletResponse are general interfaces in javax.servlet. HttpServletRequest and HttpServletResponse extend them for HTTP. The container creates both objects for each request and passes them to service(), doGet() or doPost(). Request methods: getParameter(name) returns one value or null, getParameterValues(name) returns all values of a name, getParameterNames() returns all names, and getMethod(), getHeader(), getCookies() and getSession() give HTTP details. Response methods: setContentType(), getWriter(), getOutputStream(), sendRedirect(), sendError() and addCookie(). For a form with `<input name=\"roll\">`, the servlet uses `String roll = request.getParameter(\"roll\");`. The value is always a String and must be changed with Integer.parseInt() for calculations. GET sends the data in the URL, and POST sends it in the body.",
+      "checklist": [
+        "request interface with methods",
+        "response interface with methods",
+        "getParameter()",
+        "example"
+      ]
+    },
+    {
+      "marks": 5,
+      "period": "5-6",
+      "question": "What are cookies? Write servlet code to create a cookie and to read it. State their advantages and limits.",
+      "answer": "A cookie is a name and value pair that the server sends in the response. The browser stores it and returns it with each later request, so the server can recognize the user. Types: a session cookie ends when the browser closes, and a persistent cookie lasts until its maximum age. Create: `Cookie c = new Cookie(\"user\", \"Asha\"); c.setMaxAge(3600); response.addCookie(c);`. Read: `Cookie[] all = request.getCookies(); if (all != null) for (Cookie k : all) if (k.getName().equals(\"user\")) out.println(k.getValue());`. Delete it with setMaxAge(0). Advantages: simple, stored on the client, and no memory needed on the server. Limits: the user can disable or change them, they hold only about 4 KB of text, and they are not safe for secret data.",
+      "checklist": [
+        "meaning and types",
+        "code to create",
+        "code to read",
+        "advantages and limits"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "What is a servlet? Explain its life cycle and architecture. Write a servlet that reads a form and greets the user. State the advantages over CGI.",
+      "answer": "A **servlet** is a Java class that runs in a web container, receives requests and creates dynamic responses.\n\n**Architecture.** The browser sends an HTTP request to the web server. The container (for example Tomcat) finds the servlet with web.xml, creates the request and response objects, and calls the servlet in a thread. The servlet may use a database and writes HTML to the response. The container sends it to the browser.\n\n**Life cycle.** (1) Loading: the class is loaded, and one object is created. (2) init() runs once. (3) service() runs for each request and calls doGet() or doPost(). (4) destroy() runs once before the servlet is removed.\n\n**HTML form:** `<form method=\"post\" action=\"greet\"><input name=\"user\"><input type=\"submit\"></form>`\n\n**Servlet:** `public class Greet extends HttpServlet { protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException { res.setContentType(\"text/html\"); PrintWriter out = res.getWriter(); String user = req.getParameter(\"user\"); if (user == null || user.trim().isEmpty()) out.println(\"<p>Please write your name</p>\"); else out.println(\"<h1>Welcome \" + user + \"</h1>\"); } }`\n\n**web.xml:** `<servlet><servlet-name>g</servlet-name><servlet-class>Greet</servlet-class></servlet> <servlet-mapping><servlet-name>g</servlet-name><url-pattern>/greet</url-pattern></servlet-mapping>`\n\n**Advantages over CGI.** CGI starts a new process for each request, but a servlet uses a thread, so it is faster and needs less memory. The object stays in memory. Servlets are platform independent, safer, and can use the whole Java library.",
+      "checklist": [
+        "definition and architecture (3)",
+        "life cycle (3)",
+        "servlet and mapping (3)",
+        "advantages (1)"
+      ]
+    },
+    {
+      "marks": 10,
+      "question": "What is session tracking? Explain its four techniques. Write a servlet that counts the visits of each user with HttpSession. Compare cookies and sessions.",
+      "answer": "HTTP is stateless: each request is independent. **Session tracking** keeps information about one user over many requests, for example a login or a shopping cart.\n\n**Techniques.** (1) **Cookies:** the server sends a small name and value pair, and the browser returns it each time. The user can block them. (2) **Hidden form fields:** `<input type=\"hidden\" name=\"id\" value=\"7\">`. They work only when a form is sent. (3) **URL rewriting:** the ID is added to every link, such as page?id=7. It works without cookies, but the ID is visible. (4) **HttpSession:** the server keeps an object for each user and sends only an ID, JSESSIONID, to the browser.\n\n**Servlet:** `public class Visits extends HttpServlet { protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException { HttpSession s = req.getSession(); Integer n = (Integer) s.getAttribute(\"count\"); n = (n == null) ? 1 : n + 1; s.setAttribute(\"count\", n); res.setContentType(\"text/html\"); res.getWriter().println(\"<h1>Your visit number \" + n + \"</h1>\"); } }`\n\nEach browser has its own session, so each user sees an own number. s.invalidate() ends the session, and setMaxInactiveInterval(seconds) sets its time limit.\n\n**Cookies and sessions.** Cookies are stored in the browser, and sessions on the server. Cookies hold only about 4 KB of text, and sessions hold any object. The user can change cookies, so sessions are safer. Cookies can last for months, and a session ends after a time without requests. Sessions use memory on the server.",
+      "checklist": [
+        "need for tracking (1)",
+        "four techniques (4)",
+        "servlet (3)",
+        "comparison (2)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which method of an applet runs only once at the beginning?",
+      "options": [
+        "init()",
+        "start()",
+        "paint()"
+      ],
+      "answer": 0,
+      "why": "start() runs at each visit, and paint() at each drawing."
+    },
+    {
+      "question": "The user leaves the page of an applet. Which method runs?",
+      "options": [
+        "destroy()",
+        "stop()",
+        "init()"
+      ],
+      "answer": 1,
+      "why": "destroy() comes only when the applet is removed."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "class A extends Applet {\n    public void init() { System.out.print(\"i\"); }\n    public void start() { System.out.print(\"s\"); }\n    public void stop() { System.out.print(\"t\"); }\n}\n// in main:\nA a = new A();\na.init(); a.start(); a.stop(); a.start();",
+      "options": [
+        "isti",
+        "isist",
+        "ists"
+      ],
+      "answer": 2,
+      "why": "init() is not called again when the user comes back."
+    },
+    {
+      "question": "What does getParameter() return for a name that is not in the page?",
+      "options": [
+        "null",
+        "An empty String",
+        "0"
+      ],
+      "answer": 0,
+      "why": "So have a default value ready."
+    },
+    {
+      "question": "Which method gives the address of the HTML page?",
+      "options": [
+        "getCodeBase()",
+        "getDocumentBase()",
+        "getParameter()"
+      ],
+      "answer": 1,
+      "why": "getCodeBase() gives the folder of the class file."
+    },
+    {
+      "question": "Which call opens another page from an applet?",
+      "options": [
+        "openPage(url)",
+        "repaint(url)",
+        "getAppletContext().showDocument(url)"
+      ],
+      "answer": 2,
+      "why": "AppletContext is the applet's connection to the browser."
+    },
+    {
+      "question": "Can you use applets in current browsers?",
+      "options": [
+        "No, browsers dropped them",
+        "Yes, in all browsers",
+        "Yes, but only on a phone"
+      ],
+      "answer": 0,
+      "why": "Java also removed the Applet API. It is for the exam only."
+    },
+    {
+      "question": "What is Tomcat?",
+      "options": [
+        "A database",
+        "A servlet container",
+        "A full application server with EJB"
+      ],
+      "answer": 1,
+      "why": "JBoss is an application server."
+    },
+    {
+      "question": "What is the community version of JBoss called today?",
+      "options": [
+        "Tomcat",
+        "Eclipse",
+        "WildFly"
+      ],
+      "answer": 2,
+      "why": "Red Hat sells the supported version, JBoss EAP."
+    },
+    {
+      "question": "Which port does Tomcat use at first?",
+      "options": [
+        "8080",
+        "3306",
+        "1099"
+      ],
+      "answer": 0,
+      "why": "You can change it in conf/server.xml."
+    },
+    {
+      "question": "Your program is in webapps/shop, and the pattern is /cart. What is the address?",
+      "options": [
+        "http://localhost:8080/cart",
+        "http://localhost:8080/shop/cart",
+        "http://localhost:8080/webapps/shop/cart"
+      ],
+      "answer": 1,
+      "why": "Server, port, name of the program, and then the pattern."
+    },
+    {
+      "question": "What must be the same in servlet and servlet-mapping?",
+      "options": [
+        "servlet-class",
+        "url-pattern",
+        "servlet-name"
+      ],
+      "answer": 2,
+      "why": "The name connects the two parts."
+    },
+    {
+      "question": "Which package does Tomcat 10 use?",
+      "options": [
+        "jakarta.servlet",
+        "javax.servlet",
+        "java.servlet"
+      ],
+      "answer": 0,
+      "why": "Tomcat 9 still uses javax.servlet."
+    },
+    {
+      "question": "How many objects of a servlet does the container normally create?",
+      "options": [
+        "One for each request",
+        "One",
+        "One for each user"
+      ],
+      "answer": 1,
+      "why": "Each request gets a thread, not a new object."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "class S extends HttpServlet {\n    int n = 0;\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(++n);\n    }\n}\n// in main:\nin.javashala.lab.PracticeServer s = new in.javashala.lab.PracticeServer().add(\"/s\", new S());\ns.browser().get(\"/s\");\nSystem.out.println(s.browser().get(\"/s\").body);",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": 2,
+      "why": "Two different browsers use the same servlet object, so they share n."
+    },
+    {
+      "question": "Which method answers a form with method=\"post\"?",
+      "options": [
+        "doPost()",
+        "doGet()",
+        "init()"
+      ],
+      "answer": 0,
+      "why": "service() looks at the method and calls the right one."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "class S extends HttpServlet {\n    protected void doGet(HttpServletRequest q, HttpServletResponse a) throws IOException {\n        a.getWriter().print(q.getParameter(\"x\") + q.getParameter(\"y\"));\n    }\n}\n// in main:\nSystem.out.println(new in.javashala.lab.PracticeServer().add(\"/s\", new S()).browser().get(\"/s?x=4&y=1\").body);",
+      "options": [
+        "5",
+        "41",
+        "null"
+      ],
+      "answer": 1,
+      "why": "Parameters are text, so + joins them."
+    },
+    {
+      "question": "The field is <input id=\"roll\">. What does getParameter(\"roll\") return?",
+      "options": [
+        "The value that was typed",
+        "\"roll\"",
+        "null"
+      ],
+      "answer": 2,
+      "why": "Only fields with a name attribute are sent."
+    },
+    {
+      "question": "Which call must come before you print HTML?",
+      "options": [
+        "response.setContentType(\"text/html\")",
+        "request.getSession()",
+        "response.close()"
+      ],
+      "answer": 0,
+      "why": "It tells the browser how to read the answer."
+    },
+    {
+      "question": "Where is a cookie stored?",
+      "options": [
+        "On the server",
+        "In the browser",
+        "In web.xml"
+      ],
+      "answer": 1,
+      "why": "The server sends it, and the browser keeps it."
+    },
+    {
+      "question": "What does getCookies() return if there are no cookies?",
+      "options": [
+        "An empty array",
+        "An exception",
+        "null"
+      ],
+      "answer": 2,
+      "why": "So test for null before the loop."
+    },
+    {
+      "question": "How do you delete a cookie?",
+      "options": [
+        "Send it again with setMaxAge(0)",
+        "cookie.delete()",
+        "cookie = null"
+      ],
+      "answer": 0,
+      "why": "The browser removes it when the age is 0."
+    },
+    {
+      "question": "What does this program print?",
+      "code": "Cookie c = new Cookie(\"user\", \"Asha\");\nc.setMaxAge(60 * 60);\nSystem.out.println(c.getName() + \" \" + c.getMaxAge());",
+      "options": [
+        "Asha 3600",
+        "user 3600",
+        "user 60"
+      ],
+      "answer": 1,
+      "why": "The age is in seconds."
+    },
+    {
+      "question": "What does the browser hold when HttpSession is used?",
+      "options": [
+        "All data of the session",
+        "Nothing",
+        "Only the session ID"
+      ],
+      "answer": 2,
+      "why": "The ID travels in the cookie JSESSIONID."
+    },
+    {
+      "question": "Which call ends a session?",
+      "options": [
+        "session.invalidate()",
+        "session.stop()",
+        "session.close()"
+      ],
+      "answer": 0,
+      "why": "Use it for logout."
+    },
+    {
+      "question": "Which technique adds the ID to each link?",
+      "options": [
+        "Hidden form fields",
+        "URL rewriting",
+        "Cookies"
+      ],
+      "answer": 1,
+      "why": "It works even if the browser blocks cookies."
+    },
+    {
+      "question": "What is Hibernate used for?",
+      "options": [
+        "Drawing windows",
+        "Running servlets",
+        "Mapping objects to database tables"
+      ],
+      "answer": 2,
+      "why": "This is called ORM, object-relational mapping."
+    },
+    {
+      "question": "What is Spring's main idea?",
+      "options": [
+        "Dependency injection",
+        "Applets",
+        "Heavyweight components"
+      ],
+      "answer": 0,
+      "why": "A class receives its helpers and does not create them."
+    }
+  ]
+}

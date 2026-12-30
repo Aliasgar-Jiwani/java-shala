@@ -1,0 +1,22 @@
+[
+  { "title": "Buttons in a row", "intro": "Rebuild the window on the left. Choose a layout manager for it.", "tip": "The buttons keep their own size and stand in the middle of the row.", "width": 240, "height": 90, "choices": ["GridLayout", "FlowLayout"],
+    "parts": [ { "id": "a", "label": "New", "w": 56, "h": 28 }, { "id": "b", "label": "Open", "w": 60, "h": 28 }, { "id": "c", "label": "Save", "w": 58, "h": 28 } ],
+    "answer": { "window": { "manager": "FlowLayout", "rows": 1, "cols": 1, "regions": {} } } },
+  { "title": "Seat plan", "intro": "Six seats of the same size. Choose the layout, and the number of rows and columns.", "tip": "Equal cells mean GridLayout. Count the rows first.", "width": 240, "height": 140, "choices": ["FlowLayout", "GridLayout"],
+    "parts": [ { "id": "a", "label": "1", "w": 40, "h": 28 }, { "id": "b", "label": "2", "w": 40, "h": 28 }, { "id": "c", "label": "3", "w": 40, "h": 28 }, { "id": "d", "label": "4", "w": 40, "h": 28 }, { "id": "e", "label": "5", "w": 40, "h": 28 }, { "id": "f", "label": "6", "w": 40, "h": 28 } ],
+    "answer": { "window": { "manager": "GridLayout", "rows": 2, "cols": 3, "regions": {} } } },
+  { "title": "Title, list, total", "intro": "A title above, a total below, and a list that takes the rest.", "tip": "BorderLayout: each part needs its own region.", "width": 240, "height": 170, "choices": ["FlowLayout", "GridLayout", "BorderLayout"],
+    "parts": [ { "id": "a", "label": "Bookings", "w": 90, "h": 30 }, { "id": "b", "label": "List", "w": 90, "h": 60 }, { "id": "c", "label": "Total: 42", "w": 90, "h": 28 } ],
+    "answer": { "window": { "manager": "BorderLayout", "rows": 1, "cols": 1, "regions": { "a": "NORTH", "b": "CENTER", "c": "SOUTH" } } } },
+  { "title": "Five regions", "intro": "Use every region of a BorderLayout.", "tip": "NORTH and SOUTH take the full width. WEST and EAST share the rest with CENTER.", "width": 260, "height": 180, "choices": ["GridLayout", "FlowLayout", "BorderLayout"],
+    "parts": [ { "id": "a", "label": "Map", "w": 60, "h": 30 }, { "id": "b", "label": "Menu", "w": 56, "h": 26 }, { "id": "c", "label": "News", "w": 60, "h": 30 }, { "id": "d", "label": "Status", "w": 60, "h": 24 }, { "id": "e", "label": "Tools", "w": 52, "h": 30 } ],
+    "answer": { "window": { "manager": "BorderLayout", "rows": 1, "cols": 1, "regions": { "a": "CENTER", "b": "NORTH", "c": "EAST", "d": "SOUTH", "e": "WEST" } } } },
+  { "title": "A panel inside", "intro": "The buttons are in a panel of their own. The window and the panel have different layouts.", "tip": "The panel sits in the CENTER of the window, and its cells are equal.", "width": 260, "height": 190, "choices": ["FlowLayout", "BorderLayout", "GridLayout"],
+    "parts": [ { "id": "a", "label": "Choose a ticket", "w": 120, "h": 30 }, { "id": "b", "label": "Total: Rs 0", "w": 100, "h": 28 } ],
+    "panel": { "id": "p", "label": "panel", "parts": [ { "id": "c", "label": "Dance", "w": 60, "h": 28 }, { "id": "d", "label": "Drama", "w": 60, "h": 28 }, { "id": "e", "label": "Music", "w": 60, "h": 28 }, { "id": "f", "label": "Quiz", "w": 60, "h": 28 } ] },
+    "answer": { "window": { "manager": "BorderLayout", "rows": 1, "cols": 1, "regions": { "a": "NORTH", "b": "SOUTH", "p": "CENTER" } }, "panel": { "manager": "GridLayout", "rows": 2, "cols": 2, "regions": {} } } },
+  { "title": "Dialog buttons", "intro": "A text area that grows, and two buttons below it that keep their size.", "tip": "The panel with the buttons is in the SOUTH. Inside it, the buttons keep their own size.", "width": 260, "height": 180, "choices": ["GridLayout", "BorderLayout", "FlowLayout"],
+    "parts": [ { "id": "a", "label": "Text", "w": 100, "h": 60 } ],
+    "panel": { "id": "p", "label": "panel", "parts": [ { "id": "b", "label": "OK", "w": 50, "h": 28 }, { "id": "c", "label": "Cancel", "w": 70, "h": 28 } ] },
+    "answer": { "window": { "manager": "BorderLayout", "rows": 1, "cols": 1, "regions": { "a": "CENTER", "p": "SOUTH" } }, "panel": { "manager": "FlowLayout", "rows": 1, "cols": 1, "regions": {} } } }
+]
