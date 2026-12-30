@@ -1,6 +1,7 @@
 import { Download, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { GAMES, PERIODS, periodsOf, UNITS } from '../app/content';
+import { makePdf } from '../app/report-pdf';
 import { link, useScrollMemory } from '../app/router';
 import { EMPTY, getState, repair, replaceAll, update, updateSettings, useStore, type State } from '../app/store';
 import { save } from '../app/zip';
@@ -28,33 +29,6 @@ export function advice(s: State): { text: string; to: string } {
   return next ? { text: `Go on with Period ${next.id.replace('-', '.')}, ${next.title}.`, to: link('period', next.id, 'learn') } : { text: 'You passed every period. Start your own project now.', to: link('project') };
 }
 
-async function makePdf(s: State) {
-  const { jsPDF } = await import('jspdf');
-  const d = new jsPDF({ unit: 'mm', format: 'a4' });
-  const safe = (t: string) => t.normalize('NFKD').replace(/[^\x20-\x7e]/g, '');
-  const rows = summary(s);
-  let y = 22;
-  const text = (t: string, x: number, size = 11, style: 'normal' | 'bold' = 'normal', max = 175) => { d.setFont('helvetica', style); d.setFontSize(size); const lines = d.splitTextToSize(safe(t), max) as string[]; d.text(lines, x, y); y += lines.length * size * 0.45; };
-  d.setTextColor(23, 33, 63);
-  text('JavaShala Report Card', 18, 20, 'bold'); y += 3;
-  text('Self-reported practice record. It is not an official result.', 18, 11); y += 4;
-  for (const [k, v] of [['Name', s.student.name], ['Roll number', s.student.roll], ['Section', s.student.section], ['Course', 'SMC3TE2002 Java Programming, MCA'], ['Date', new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })]] as const) { d.setFont('helvetica', 'bold'); d.setFontSize(11); d.text(k, 18, y); d.setFont('helvetica', 'normal'); d.text(safe(v || '-'), 52, y); y += 6.5; }
-  y += 4;
-  text(`Periods passed: ${rows.reduce((n, r) => n + r.passed, 0)} of 40`, 18, 13, 'bold'); y += 4;
-  const cols = [18, 34, 48, 120, 140, 156, 174];
-  const line = (cells: string[], bold = false) => { d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(10); cells.forEach((c, i) => d.text(safe(c), cols[i]!, y)); d.setDrawColor(180, 195, 215); d.line(18, y + 2, 192, y + 2); y += 7.5; };
-  line(['Unit', 'CO', 'Title', 'Passed', 'Hints', 'Solved', 'Quiz'], true);
-  rows.forEach((r) => line([String(r.unit), r.co, r.title, `${r.passed} of 8`, String(r.hints), String(r.solutions), r.quiz ? `${r.quiz.best} of ${r.quiz.of}` : '-']));
-  y += 2; text('"Solved" is the number of periods in which the solution was opened.', 18, 9); y += 5;
-  text('Passed periods', 18, 13, 'bold'); y += 3;
-  const list = PERIODS.filter((p) => s.periods[p.id]?.passed);
-  if (!list.length) text('None yet.', 18, 10);
-  for (const p of list) { if (y > 280) { d.addPage(); y = 20; } const when = new Date(s.periods[p.id]!.passed!).toLocaleDateString('en-IN'); d.setFont('helvetica', 'normal'); d.setFontSize(10); d.text(safe(`${p.id.replace('-', '.')}  ${p.title}`), 18, y); d.text(when, 192, y, { align: 'right' }); y += 5.6; }
-  y += 5; if (y > 270) { d.addPage(); y = 20; }
-  text(`Next step: ${advice(s).text}`, 18, 10);
-  d.save(`JavaShala-${safe(s.student.roll || s.student.name || 'report').replace(/[^\w-]+/g, '-')}.pdf`);
-}
-
 export default function Report() {
   const s = useStore((x) => x);
   const input = useRef<HTMLInputElement>(null);
@@ -74,7 +48,7 @@ export default function Report() {
         <tbody>{rows.map((r) => <tr key={r.unit} className={`u${r.unit}`}><th scope="row"><a href={link('unit', r.unit)}>{r.unit}. {r.title}</a> <small>{r.co}</small></th><td><span className="pips" aria-hidden>{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} className={i < r.passed ? 'on' : ''} />)}</span> {r.passed} of 8</td><td>{r.hints}</td><td>{r.solutions}</td><td>{r.quiz ? `${r.quiz.best} of ${r.quiz.of}` : '–'}</td><td>{r.game || '–'}</td></tr>)}</tbody></table></div>
 
       <div className="settings-grid">
-      <section><h2>Download as PDF</h2><p>The PDF says "Self-reported practice record". Your name stays in this browser and is not sent anywhere.</p>
+      <section><h2>Download as PDF</h2><p>The report shows your progress in all 40 periods. It has a place for remarks and signatures. Your name stays in this browser and is not sent anywhere.</p>
         <form className="student" onSubmit={async (e) => { e.preventDefault(); setNote('Making the PDF…'); try { await makePdf(getState()); setNote('The PDF is in your downloads.'); } catch { setNote('The PDF could not be made. Check the internet connection and try again.'); } }}>
           <label className="field">Name<input required value={s.student.name} onChange={set('name')} autoComplete="name" /></label>
           <label className="field">Roll number<input required value={s.student.roll} onChange={set('roll')} /></label>
